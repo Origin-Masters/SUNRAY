@@ -1,6 +1,6 @@
 # sunray
 
-Eine Webanwedung zur Bestimmung von Sonnenposition und Sonnenstrahlungsenergie
+Eine Webanwendung zur Bestimmung von Sonnenposition und Sonnenstrahlungsenergie
 
 ## Deploy URL
 
