@@ -24,9 +24,13 @@ if ! git diff-index --quiet HEAD --; then
     echo "Please commit your change!"
     exit 1
 fi
- 
+
+# create the $DIST directory if it does not exist
+mkdir -p $DIST
+# create the file $DIST/version.txt with the last two commits
 git log --format="%H %cI (%D) \"%s\"" -n 2 > $DIST/version.txt
 
+# Copy everything in $DIST into remote HTTPS static-Server
 echo "copy ${DIST}/* to remote ${REMOTE_HOST}:${REMOTE_SSH_PORT}"
 scp -i ${HOME}/.ssh/id_ed25519 -v -P ${REMOTE_SSH_PORT} ${DIST}/* ${REMOTE_HOST}:${REMOTE_TARGET}
  
