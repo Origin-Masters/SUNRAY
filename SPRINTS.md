@@ -21,10 +21,20 @@
 nvm install --lts
 nvm use --lts
 # output in Terminal: Now using node v22.14.0 (npm v10.9.2)
+npm --version; node --version
+# output in Terminal: 10.9.2 v22.14.0
 ```
-3. Initialisieren Sie diesen Ordner mit `npm init`.
-4. Konfigurieren Sie das Build-System (=Bundler) `vite` in `package.json`,
-   dass es einem Paar von Dateien `src/index.{html|js}` mit einfachem Inhalt bündelt und in Order `dist` ablegt.
-5. Führen Sie ein Deployment der neuen Webseite aus und überprüfen Sie das Ergebnis.   
+3. Initialisieren Sie diesen Ordner (`sunray`) mit:
 
+```shell
+npm init
+```
+4. Konfigurieren Sie das Build-System (=Bundler) [vite](https://vite.dev/guide/#manual-installation) in `package.json`,
+   dass es einem Paar von Dateien `src/index.{html|js}` mit einfachem Inhalt bündelt und in Order `dist` ablegt.
+5. Führen Sie ein Deployment der neuen Webseite aus und überprüfen Sie das Ergebnis.
+6. Adoptieren Sie die beiden folgenden Dateien in TypeScript mit Typisierung in Parameter jeweiliger Funktionen: 
+  * `sunposition.js` (→ `index.ts`)
+  * `jpl.js` (→ `jpl.ts`)
+  
+Überprüfen Sie, ob die vite noch funktioniert, sonst konfigurieren Sie vite damit es mit TypeScript auch funktioniert.
 
