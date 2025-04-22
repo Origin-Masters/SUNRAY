@@ -1,6 +1,20 @@
 # Sprints
 (umgekehrt chronologisch zu führen)
 
+## KW 18-19
+
+### Aktuellen Stand
+(Vorlag zur Ausfüllung)
+
+### Feedback vom Auftraggeber
+(Vorlag zur Ausfüllung)
+
+## Ziel
+
+* Vite einstellen für deploy von sunposition.html
+* HTML; CSS Tailwind  lernen
+* JSXGraph
+
 ## KW 17-18
 
 ### Aktuellen Stand
