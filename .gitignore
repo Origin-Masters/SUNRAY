@@ -2,5 +2,5 @@ dist/
 autodeploy.sh
 
 node_modules/
-./.idea
+.idea
 
