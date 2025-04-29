@@ -6,14 +6,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const okBtn = document.getElementById("ok");
 
     okBtn.addEventListener("click", () => {
-
         const azimuth = document.getElementById("azimuth").value;
         const altitude = document.getElementById("altitude").value;
         const coordinate = parseSunposition({azi: azimuth, alt: altitude});
-        //  console.log({azimuth, alititude});
+        console.log(coordinate);
 
         const {x, y} = convertCoordination(coordinate);
-
+        console.log({x, y});
         const el = document.getElementById("result");
         el.textContent = `${x}, ${y}`;
 
@@ -24,7 +23,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // testParseSunposition();
 
-    testConvertCoordination();
+    // testConvertCoordination();
 
 
     //convertCoordination();

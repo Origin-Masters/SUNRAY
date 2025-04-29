@@ -14,6 +14,7 @@
 * Vite einstellen für deploy von sunposition.html
 * HTML; CSS Tailwind  lernen
 * JSXGraph
+* Zeiterfassung
 
 ## KW 17-18
 
