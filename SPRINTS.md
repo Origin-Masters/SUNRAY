@@ -1,6 +1,22 @@
 # Sprints
 (umgekehrt chronologisch zu führen)
 
+## KW 10-20
+
+### Aktuellen Stand
+
+### Feedback vom Auftraggeber
+
+### Zielsetzung
+
+* Untersuchung die Möglichkeit, mit cloudflare einen HTTPS-Proxy kostenlos zu treiben
+  [cloudflare-cors-anywhere](https://github.com/Zibri/cloudflare-cors-anywhere)
+* Untersuchen unterschiedlichen Datenquellen von Sonnen-Energie, u.a.
+  * [Copernicus](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land?tab=download)
+  * [PHOTOVOLTAIC GEOGRAPHICAL INFORMATION SYSTEM](https://re.jrc.ec.europa.eu/pvg_tools/en/)
+  * [The Joint Research Centre: EU Science Hub](https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis/pvgis-data-download/nsrdb-solar-radiation_en)
+  * [Global Solar Atlas](https://globalsolaratlas.info/download/europe-and-central-asia)
+
 ## KW 18-19
 
 ### Aktuellen Stand
