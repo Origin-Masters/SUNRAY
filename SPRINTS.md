@@ -1,6 +1,32 @@
 # Sprints
 (umgekehrt chronologisch zu führen)
 
+## KW 19-20
+
+### Aktuellen Stand
+
+* CSS 
+* JSXGraph Basic
+* Vite
+* Autodeploy funktioniert
+
+### Feedback vom Auftraggeber
+
+* Kommunikation
+
+### Zielsetzung
+
+
+* Untersuchen unterschiedlichen Datenquellen von Sonnen-Energie, u.a.
+  * [Copernicus](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land?tab=download)
+  * [PHOTOVOLTAIC GEOGRAPHICAL INFORMATION SYSTEM](https://re.jrc.ec.europa.eu/pvg_tools/en/)
+  * [The Joint Research Centre: EU Science Hub](https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis/pvgis-data-download/nsrdb-solar-radiation_en)
+  * [Global Solar Atlas](https://globalsolaratlas.info/download/europe-and-central-asia)
+
+* GUI-Konzept (Diagram/JSXGraph, ect..)
+
+* Benutzer-eingabe
+
 ## KW 18-19
 
 ### Aktuellen Stand
