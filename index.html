@@ -1,32 +1,30 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <style>
-        .header-one {
-            color: darkorange;
-            font-size: 48px;
-            text-align: center;
-            text-transform: uppercase;
-            font-family: 'Arial', sans-serif;
-        }
-    </style>
     <meta charset="UTF-8">
     <title>Sunray ☀️</title>
+    <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 <h1 class="header-one">҉Hello from Sunray Project҉</h1>
-<p>Successfully deployed, by Sunray Team ✨</p>
+<p>Successfully deployed by Sunray Team ✨</p>
 
-<label for="azimuth">Please insert Azimuth:</label>
-<input id="azimuth" type="number"/><br><br>
+<script type="module" src="/src/sunposition.js"></script>
 
-<label for="altitude">Please insert Altitude:</label>
-<input id="altitude" type="number"/><br><br>
 
-<button id="ok">Konvertierung</button>
-<br><br>
+<div class="input-box">
+    <label for="azimuth">Please insert Azimuth:</label>
+    <input id="azimuth" type="number"/><br><br>
 
-<span>(X,Y) = </span><span id="result"></span>
+    <label for="altitude">Please insert Altitude:</label>
+    <input id="altitude" type="number"/><br><br>
+
+    <button id="ok">Konvertierung</button>
+    <br><br>
+
+    <span>(X,Y) = </span><span id="result"></span>
+</div>
+
 
 <script type="module" src="src/sunposition.js"></script>
 
