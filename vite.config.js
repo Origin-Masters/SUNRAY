@@ -9,7 +9,7 @@ export default defineConfig({
     base : "./" ,
     build: {
         rollupOptions: {
-            input: {
+             input: {
                 main: 'index.html',
                 circle : 'circle.html'
             }
