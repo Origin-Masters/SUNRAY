@@ -1,4 +1,6 @@
-/* Core styles - basic setup and variables */
+/*--------------------------------------------------------------
+# Variables & Base Setup
+--------------------------------------------------------------*/
 :root {
     --primary: #ff7700;
     --background: #f0f4f8;
@@ -6,9 +8,12 @@
     --text-light: white;
     --text-dark: black;
     --border-radius: 8px;
+    --button-background: rgba(255, 255, 255, 0.1);
 }
 
-/* Page layout */
+/*--------------------------------------------------------------
+# Layout & Page Structure
+--------------------------------------------------------------*/
 body {
     background-color: var(--background);
     font-family: 'Inter', sans-serif;
@@ -19,7 +24,9 @@ body {
     color: var(--text-dark);
 }
 
-/* Heading styles */
+/*--------------------------------------------------------------
+# Typography
+--------------------------------------------------------------*/
 .header-one {
     color: var(--primary);
     font-size: 48px;
@@ -28,13 +35,33 @@ body {
     text-transform: uppercase;
 }
 
-/* Paragraph styles */
+.subtitle {
+    color: var(--text-dark);
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
 p {
     font-size: 20px;
     text-align: center;
 }
 
-/* Input container box */
+.txt {
+    color: var(--text-light);
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+.section-title {
+    color: var(--text-light);
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+/*--------------------------------------------------------------
+# Container Components
+--------------------------------------------------------------*/
 .input-box {
     background-color: var(--box-bg);
     border-radius: var(--border-radius);
@@ -45,7 +72,27 @@ p {
     text-align: center;
 }
 
-/* Form elements */
+.input-section {
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.input-section:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.location-section {
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/*--------------------------------------------------------------
+# Form Elements
+--------------------------------------------------------------*/
 label {
     display: block;
     margin-bottom: 10px;
@@ -60,7 +107,53 @@ input {
     width: 200px;
 }
 
-button {
+#address {
+    width: 100%;
+    max-width: none;
+    margin-bottom: 10px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.field-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.field-row label {
+    width: 80px;
+    margin-bottom: 0;
+    text-align: right;
+}
+
+.field-row input {
+    flex: 1;
+}
+
+.button-group {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 8px;
+}
+
+.time-inputs {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+}
+
+/*--------------------------------------------------------------
+# Buttons
+--------------------------------------------------------------*/
+.btn {
     background-color: dimgrey;
     color: var(--text-light);
     border: none;
@@ -72,15 +165,36 @@ button {
     margin-top: 10px;
 }
 
-button:hover {
+.btn:hover {
     background-color: #ff7700;
     transform: translateY(-2px);
 }
 
-/* Result display */
+/*--------------------------------------------------------------
+# Display Elements
+--------------------------------------------------------------*/
+.result-display {
+    margin-top: 15px;
+    text-align: center;
+}
+
+.coordinates-display {
+    margin-top: 12px;
+    color: var(--text-light);
+    font-size: 14px;
+}
+
 #result {
     color: var(--text-light);
     margin-top: 5px;
     font-size: 18px;
     display: inline-block;
+}
+
+/*--------------------------------------------------------------
+# Helper Classes
+--------------------------------------------------------------*/
+#detect-location svg {
+    margin-right: 4px;
+    vertical-align: middle;
 }
