@@ -4,21 +4,8 @@ import {convertCoordination} from "./jpl";
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    const board = JXG.JSXGraph.initBoard('box', {
-        boundingbox: [-100, 100, 100, -100],
-        axis: true,
-        showNavigation: true,
-    });
-
-    // const center = board.create('point', [0, 0], { name: 'Center' });
-    // const pointOnCircle = board.create('point', [3, 0], { name: 'Radius Point' });
-
-    //board.create('circle', [center, pointOnCircle], { strokeColor: 'blue' });
-
-    //const degToRad = (deg) => (deg * Math.PI) / 180;
-
-    // Sample data: [azimuth in degrees, elevation, time label]
-    const data= [
+    // Sample Daten: [azimuth in Grad, Höhe, UhrZeit]
+    const sampleDaten= [
         [105, 10, '07:44'],
         [108, 15, '08:00'],
         [120, 25, '10:00'],
@@ -28,6 +15,31 @@ document.addEventListener("DOMContentLoaded", () => {
         [255, 25, '18:00'],
         [258, 20, '18:53']
     ];
+
+    const board = JXG.JSXGraph.initBoard('box', {
+        boundingbox: [-1.5, 1.5, 1.5, -1.5],
+        axis: true,
+        showNavigation: true,
+    });
+
+    // sun position array
+    const sunPositions = [];
+
+    // Create points on the circle
+    for (const data of sampleDaten) {
+        const {x, y} = convertCoordination({azimuth: data[0], altitude: data[1]});
+        const point =  board.create('point', [x, y], { name: data[2] });
+      sunPositions.push(point);
+    }
+
+    //console.log("Points coordinates:", sunPositions.map(p => [p.X(), p.Y()]));
+
+    // Create a line connecting all points
+    board.create('cardinalspline', [sunPositions, 0.5, 'uniform'], {
+        strokeColor: 'red',
+        strokeWidth: 2 ,
+        highlight : true ,
+    });
 
 
 
