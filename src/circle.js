@@ -70,6 +70,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
         // calculate two points for tick mark
         // tick-mark points are both inside and outside the circle
+        // multiplying by 0.95 and 1.05
+        // to be slightly inside or outside
+
 
         // x coordninate of point on UC
         const x1 = 0.95 * Math.sin(rad);
@@ -79,18 +82,20 @@ document.addEventListener("DOMContentLoaded", () => {
         const y2 = 1.05 * Math.cos(rad);
 
         // Draw tick mark
+        // [x1, y1] and [x2, y2] represent two points
         board.create('line', [[x1, y1], [x2, y2]], {
             straightFirst: false,
             straightLast: false,
-            strokeWidth: 1,
-            strokeColor: '#666',
+            strokeWidth: 2,
+            strokeColor: '#0c3d69',
             fixed: true
         });
 
 
-        // Place angle label slightly farther out
+        // Place angle label slightly farther out, 15 % from UC
         const labelX = 1.15 * Math.sin(rad);
         const labelY = 1.15 * Math.cos(rad);
+
         board.create('text', [labelX, labelY, `${angle}°`], {
             fontSize: 10,
             fixed: true,
