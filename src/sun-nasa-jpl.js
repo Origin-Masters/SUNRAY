@@ -98,7 +98,7 @@ function makeRequestParameter({ start, stop, step, timezone }, { longitude, lati
 }
 
 /**
- * read body of response as a stream of characters line by line,
+ * read body of response as a stream of characters line by line ,
  * credit: https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch#processing_a_text_file_line_by_line
  *
  * Usage:
