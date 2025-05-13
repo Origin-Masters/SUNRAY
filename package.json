@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "test": "vitest",
+    "coverage": "npx vitest run --coverage",
     "build": "vite build",
     "preview": "vite preview",
     "clean": "rm -rf dist coverage",

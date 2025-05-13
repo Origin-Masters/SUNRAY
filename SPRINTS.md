@@ -1,7 +1,7 @@
 # Sprints
 (umgekehrt chronologisch zu führen)
 
-## KW 20-21
+## KW 20-22
 
 * Test driven development praktizieren (= Unittest während der Entwicklung schreiben, nicht nachher)
 * Repository aufräumen, alle Source Code in jegliche Form in Unterordner `src` platzieren.
