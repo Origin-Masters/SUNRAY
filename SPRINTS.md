@@ -3,9 +3,28 @@
 
 ## KW 20-22
 
+### Aktuellen Stand
+(Von Auftragnehmer auszufüllen!)
+
+### Feedback vom Auftraggeber
+
+1. Zum JSX: 
+   * CSS-Datei von JSX kann man auch von `node_modules` importieren, dann muss man keine link zum CSS von externen Server in HTML verweisen.
+   * Einige Algorithmen zum Thema Curve Interpolation: Hobby Curve, Spiro Curve  
+2. Zum UI: Nutzen Sie die verfügbare Fläche sinnvoll, damit der Benutzer wichtige/richtige Information an der richtigen Stelle finden.   
+   (Prinzip Don't make me think; me = User)
+3. Zum API für Sonnenstrahl-Energie: Rechechieren Sie die API, welche Werte sie liefert. Wir wollen die Energie in Form von Watt/Quadratmeter/(Zeit-Periode) visualisieren.
+   (Einfache) fachliche Literatur dazu: https://www.energieatlas-bw.de/hilfe/energieatlas-lexikon/-/asset_publisher/xfug/content/egal?p_r_p_assetEntryId=209895&q=
+   (Erster Absatz)
+4. Allgemeine: Modularisierung, Aufgabe analysieren.
+
+
+### Zielsetzung
+
 * Test driven development praktizieren (= Unittest während der Entwicklung schreiben, nicht nachher)
 * Repository aufräumen, alle Source Code in jegliche Form in Unterordner `src` platzieren.
   Setzt `root: 'src'` in vite.config.js
+* (Weitere Ziele)
  
 ## KW 19-20
 
