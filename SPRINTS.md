@@ -10,7 +10,7 @@
 
 1. Zum JSX: 
    * CSS-Datei von JSX kann man auch von `node_modules` importieren, dann muss man keine link zum CSS von externen Server in HTML verweisen.
-   * Einige Algorithmen zum Thema Curve Interpolation: Hobby Curve, Spiro Curve  
+   * Einige Algorithmen zum Thema Curve Interpolation: Hobby Curve, Spiro Curve (zum Weiterlesen) 
 2. Zum UI: Nutzen Sie die verfügbare Fläche sinnvoll, damit der Benutzer wichtige/richtige Information an der richtigen Stelle finden.   
    (Prinzip Don't make me think; me = User)
 3. Zum API für Sonnenstrahl-Energie: Recherchieren Sie die API, welche Werte sie liefert. Wir wollen die Energie in Form von Watt/Quadratmeter/(Zeit-Periode) visualisieren.
