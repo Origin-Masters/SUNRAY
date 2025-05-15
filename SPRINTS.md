@@ -16,6 +16,12 @@
 * Vitest-Test-coverage erweitern – Verbesserung der Codequalität durch mehr Tests
 * API-Abfragen optimieren – Zeitraum-basierte Datenabfrage und grafische Darstellung integrieren
 
+## KW 20-21
+
+* Test driven development praktizieren (= Unittest während der Entwicklung schreiben, nicht nachher)
+* Repository aufräumen, alle Source Code in jegliche Form in Unterordner `src` platzieren.
+  Setzt `root: 'src'` in vite.config.js
+ 
 ## KW 19-20
 
 ### Aktuellen Stand

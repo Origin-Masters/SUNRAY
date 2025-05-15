@@ -1,4 +1,4 @@
-//49Â°14'06.6"N 6Â°58'21.9"E HTW Platz vor Bibliothek
+//49°14'06.6"N 6°58'21.9"E HTW Innenhof vor der Bibliothek
 export const DEFAULT_COORDINATE = {
     longitude: 6.972762,
     latitude: 49.235178
@@ -7,27 +7,27 @@ const STD_REQUEST_PARAMETER = {
     MAKE_EPHEM: 'YES',
     COMMAND: '10',
     EPHEM_TYPE: 'OBSERVER',
-    CENTER: 'coord@399',
-    COORD_TYPE: 'GEODETIC',
+    CENTER:'coord@399',
+    COORD_TYPE:'GEODETIC',
     SITE_COORD: `${DEFAULT_COORDINATE.longitude},${DEFAULT_COORDINATE.latitude},0`,
-    START_TIME: '2024-10-09 00:00',
-    STOP_TIME: '2024-10-10 00:00',
-    STEP_SIZE: '1 m',
-    TIME_ZONE: '+02:00',
-    QUANTITIES: '4,20,23,24',
-    REF_SYSTEM: 'ICRF',
-    CAL_FORMAT: 'CAL',
-    CAL_TYPE: 'M',
-    TIME_DIGITS: 'MINUTES',
-    ANG_FORMAT: 'HMS',
+    START_TIME:'2024-10-09 00:00',
+    STOP_TIME:'2024-10-10 00:00',
+    STEP_SIZE:'1 m',
+    TIME_ZONE:'+02:00',
+    QUANTITIES:'4,20,23,24',
+    REF_SYSTEM:'ICRF',
+    CAL_FORMAT:'CAL',
+    CAL_TYPE:'M',
+    TIME_DIGITS:'MINUTES',
+    ANG_FORMAT:'HMS',
     APPARENT: 'REFRACTED', //'AIRLESS', //'REFRACTED'
-    RANGE_UNITS: 'AU',
-    SUPPRESS_RANGE_RATE: 'NO',
-    SKIP_DAYLT: 'NO',
-    SOLAR_ELONG: '0,180',
-    EXTRA_PREC: 'NO',
-    R_T_S_ONLY: 'NO',
-    CSV_FORMAT: 'YES',
+    RANGE_UNITS:'AU',
+    SUPPRESS_RANGE_RATE:'NO',
+    SKIP_DAYLT:'NO',
+    SOLAR_ELONG:'0,180',
+    EXTRA_PREC:'NO',
+    R_T_S_ONLY:'NO',
+    CSV_FORMAT:'YES',
     OBJ_DATA: 'NO'
 }
 const NASA_API = 'https://ssd.jpl.nasa.gov/api/horizons.api';
@@ -45,16 +45,16 @@ const NASA_API = 'https://ssd.jpl.nasa.gov/api/horizons.api';
  * @param step {string} time interval in format `${quantity} ${unit}`, `quantity' ist eine positive Zahl, `unit' ist eine von "H" = hours, "m" = Minuten
  * @param timezone {number} the timezone offset in hours of the local time. This affects also the time output of API
  *
- * @param longitude {number} LÃ¤nggrad
+ * @param longitude {number} Länggrad
  * @param latitude {number} Breitgrad
  *
  * @return a generator which yields one line for each call `.next()`
  * */
-export async function fetchSunPosition({ start, stop, step, timezone }, { longitude, latitude }) {
-    const urlParam = makeRequestParameter({ start, stop, step, timezone }, { longitude, latitude });
+export async function fetchSunPosition({start, stop, step, timezone}, {longitude, latitude}) {
+    const urlParam = makeRequestParameter({start, stop, step, timezone}, {longitude, latitude});
     const CORS_ANYWHERE = 'https://sunray.jpl-proxy.workers.dev';
     const request = `${CORS_ANYWHERE}/?${NASA_API}?format=text&${urlParam}`;
-    const response = await fetch(request, {
+    const response = await  fetch(request, {
         mode: 'cors'
     });
     if (!response.ok) {
@@ -75,12 +75,12 @@ export async function fetchSunPosition({ start, stop, step, timezone }, { longit
  * @param timezone {number} the timezone offset in hours of the local time. This affects also the time output of API
  *
  * Location input:
- * @param longitude {number} LÃ¤nggrad
+ * @param longitude {number} Länggrad
  * @param latitude {number} Breitgrad
  *
  * @return {URLSearchParams}
  * */
-function makeRequestParameter({ start, stop, step, timezone }, { longitude, latitude }) {
+export function makeRequestParameter({start, stop, step, timezone}, {longitude, latitude}) {
     const sign = (timezone < 0) ? '-' : '+';
     const tz = (timezone < 0 ? `${-timezone}` : `${timezone}`).padStart(2, '0');
     const normalizedTimezone = `${sign}${tz}:00`;
@@ -90,7 +90,7 @@ function makeRequestParameter({ start, stop, step, timezone }, { longitude, lati
         STOP_TIME: stop,
         STEP_SIZE: step,
         TIME_ZONE: normalizedTimezone,
-    })).reduce((acc, current) => {
+    })).reduce( (acc, current) => {
         acc[current[0]] = `'${current[1]}'`;
         return acc;
     }, {});
@@ -98,7 +98,7 @@ function makeRequestParameter({ start, stop, step, timezone }, { longitude, lati
 }
 
 /**
- * read body of response as a stream of characters line by line ,
+ * read body of response as a stream of characters line by line,
  * credit: https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch#processing_a_text_file_line_by_line
  *
  * Usage:
@@ -113,7 +113,7 @@ function makeRequestParameter({ start, stop, step, timezone }, { longitude, lati
  * @param {ReadableStream} body
  * @return {Generator<String>} a generator, which generates text from a response body line-by-line.
  * */
-async function* consumeResponse(body) {
+export async function* consumeResponse(body){
     const reader = body.pipeThrough(new TextDecoderStream()).getReader();
     let { value: chunk, done: readerDone } = await reader.read();
     chunk = chunk || "";
