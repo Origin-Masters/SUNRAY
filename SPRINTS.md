@@ -4,22 +4,10 @@
 
 ### Aktuellen Stand
 * Vitest + Test coverage
-* API Zugriff Nasa 
-* Erkennung der Location des Benutzers mittels API 
+* API Zugriff Nasa
+* Erkennung der Location des Benutzers mittels API
 * Erweitere Nutzereingabe
 * Graphische Darstellung der Daten mittels JSXGraph
-
-### Feedback vom Auftraggeber
-### Zielsetzung
-* Overlay überarbeiten – Anpassung an verschiedene Gerätegrößen (responsive Design)
-* JavaScript-Code aufräumen – Entflechten, strukturieren und modularer gestalten
-* Vitest-Test-coverage erweitern – Verbesserung der Codequalität durch mehr Tests
-* API-Abfragen optimieren – Zeitraum-basierte Datenabfrage und grafische Darstellung integrieren
-
-## KW 20-22
-
-### Aktuellen Stand
-(Von Auftragnehmer auszufüllen!)
 
 ### Feedback vom Auftraggeber
 
@@ -39,7 +27,10 @@
 * Test driven development praktizieren (= Unittest während der Entwicklung schreiben, nicht nachher)
 * Repository aufräumen, alle Source Code in jegliche Form in Unterordner `src` platzieren.
   Setzt `root: 'src'` in vite.config.js
-* (Weitere Ziele)
+* Overlay überarbeiten – Anpassung an verschiedene Gerätegrößen (responsive Design)
+* JavaScript-Code aufräumen – Entflechten, strukturieren und modularer gestalten
+* Vitest-Test-coverage erweitern – Verbesserung der Codequalität durch mehr Tests
+* API-Abfragen optimieren – Zeitraum-basierte Datenabfrage und grafische Darstellung integrieren
  
 ## KW 19-20
 
