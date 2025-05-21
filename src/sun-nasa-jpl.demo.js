@@ -1,5 +1,5 @@
 import {DEFAULT_COORDINATE, fetchSunPosition} from "./sun-nasa-jpl.js";
-import {parseCoordinate} from "./coordinate.js";
+import {parseCoordinate, parseEphmeralData} from "./coordinate.js";
 
 document.addEventListener("DOMContentLoaded", async () => {
     const tbody = document.querySelector("#sun-coordinate > tbody");
@@ -19,21 +19,7 @@ async function getCoordinate() {
     const time = makeTimeRequestOfToday();
     const location = DEFAULT_COORDINATE;
     const jplGenerator = await fetchSunPosition(time, location);
-    const coordinate = [
-    ];
-    let isInEphemeral = false;
-    for await (const line of jplGenerator) {
-        if(line.trim() === "$$EOE") {
-            isInEphemeral = false;
-        }
-        if(isInEphemeral) {
-            coordinate.push(parseCoordinate(line))
-        }
-        if (line.trim() === "$$SOE") {
-            isInEphemeral = true;
-        }
-    }
-    return coordinate;
+    return await parseEphmeralData(jplGenerator, parseCoordinate);
 }
 
 function makeTimeRequestOfToday() {
