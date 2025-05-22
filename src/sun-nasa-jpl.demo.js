@@ -16,7 +16,7 @@ async function initTable(tbody) {
 }
 
 async function getCoordinate() {
-    const time = makeTimeRequestOfToday(makeTimeInstant());
+    const time = makeTimeRequestOfOneDay(makeTimeInstant());
     const location = DEFAULT_COORDINATE;
     const jplGenerator = await fetchSunPosition(time, location);
     const coordinate = [
@@ -36,7 +36,7 @@ async function getCoordinate() {
     return coordinate;
 }
 
-function makeTimeRequestOfToday(makeTime, beginDay) {
+function makeTimeRequestOfOneDay(makeTime, beginDay) {
 
     const start = makeTime(beginDay);
     const tomorrow = new Date(beginDay);
