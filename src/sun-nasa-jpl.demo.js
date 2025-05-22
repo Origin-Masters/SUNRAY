@@ -1,5 +1,5 @@
 import {DEFAULT_COORDINATE, fetchSunPosition} from "./sun-nasa-jpl.js";
-import {parseCoordinate} from "./coordinate.js";
+import {makeTimeInstant, parseCoordinate} from "./coordinate.js";
 
 document.addEventListener("DOMContentLoaded", async () => {
     const tbody = document.querySelector("#sun-coordinate > tbody");
@@ -16,7 +16,7 @@ async function initTable(tbody) {
 }
 
 async function getCoordinate() {
-    const time = makeTimeRequestOfToday();
+    const time = makeTimeRequestOfToday(makeTimeInstant());
     const location = DEFAULT_COORDINATE;
     const jplGenerator = await fetchSunPosition(time, location);
     const coordinate = [
@@ -36,23 +36,18 @@ async function getCoordinate() {
     return coordinate;
 }
 
-function makeTimeRequestOfToday() {
-    const makeTimeInstant = (date) => {
-        const yyyy = `${date.getFullYear()}`,
-            mm = `${date.getMonth() + 1}`.padStart(2, '0') ,
-            dd = `${date.getDate()}`.padStart(2, '0') ;
-        return `${yyyy}-${mm}-${dd} 00:00`;
-    }
-    const today = new Date();
-    const start = makeTimeInstant(today);
-    const tomorrow = new Date(today);
-    tomorrow.setDate( today.getDate() + 1 );
-    const stop = makeTimeInstant(tomorrow);
+function makeTimeRequestOfToday(makeTime, beginDay) {
+
+    const start = makeTime(beginDay);
+    const tomorrow = new Date(beginDay);
+    tomorrow.setDate(beginDay.getDate() + 1);
+
+    const stop = makeTime(tomorrow);
     return {
         start,
         stop,
         step: '1 m',
-        timezone : -(today.getTimezoneOffset()/60) | 0
+        timezone : -(beginDay.getTimezoneOffset()/60) | 0
     }
 }
 
