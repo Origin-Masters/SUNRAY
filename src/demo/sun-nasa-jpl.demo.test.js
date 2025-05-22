@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
-import {consumeResponse, DEFAULT_COORDINATE, makeRequestParameter} from "./sun-nasa-jpl.js";
-import {makeTimeInstant, parseCoordinate} from "./coordinate.js";
+import {consumeResponse, DEFAULT_COORDINATE, makeRequestParameter} from "../sun-nasa-jpl.js";
+import {makeTimeInstant, parseCoordinate} from "../coordinate.js";
 
 
 

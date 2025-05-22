@@ -1,5 +1,5 @@
-import {DEFAULT_COORDINATE, fetchSunPosition} from "./sun-nasa-jpl.js";
-import {makeTimeInstant, parseCoordinate} from "./coordinate.js";
+import {DEFAULT_COORDINATE, fetchSunPosition} from "../sun-nasa-jpl.js";
+import {makeTimeInstant, parseCoordinate} from "../coordinate.js";
 
 document.addEventListener("DOMContentLoaded", async () => {
     const tbody = document.querySelector("#sun-coordinate > tbody");
