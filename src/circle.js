@@ -2,107 +2,124 @@
 import JXG from 'jsxgraph';
 import {convertCoordination, toRad} from "./jpl";
 
-document.addEventListener("DOMContentLoaded", () => {
+export function redraw(eventOrCoordinates) {
+    {
 
-    // Sample Daten: [azimuth in Grad, Höhe, UhrZeit]
-    const sampleDaten= [
-        [105, 10, '07:44'],
-        [108, 15, '08:00'],
-        [120, 25, '10:00'],
-        [150, 35, '12:00'],
-        [195, 40, '14:00'],
-        [225, 35, '16:00'],
-        [255, 25, '18:00'],
-        [258, 20, '18:53']
-    ];
+        // Sample Daten: [azimuth in Grad, Höhe, UhrZeit]
+        const sampleDaten = [
+            [105, 10, '07:44'],
+            [108, 15, '08:00'],
+            [120, 25, '10:00'],
+            [150, 35, '12:00'],
+            [195, 40, '14:00'],
+            [225, 35, '16:00'],
+            [255, 25, '18:00'],
+            [258, 20, '18:53']
+        ];
 
-    const board = JXG.JSXGraph.initBoard('box', {
-        boundingbox: [-1.5, 1.5, 1.5, -1.5],
-        axis: true,
-        showNavigation: true,
-    });
+        const theData = Array.isArray(eventOrCoordinates) ? eventOrCoordinates : sampleDaten;
 
-    // sun position array
-    const sunPositions = [];
+        const board = JXG.JSXGraph.initBoard('box', {
+            boundingbox: [-1.5, 1.5, 1.5, -1.5],
+            axis: true,
+            showNavigation: true,
+        });
 
-    // Create points on the circle
-    for (const data of sampleDaten) {
-        const {x, y} = convertCoordination({azimuth: data[0], altitude: data[1]});
-        const point =  board.create('point', [x, y], { name: data[2] , fixed : true});
-      sunPositions.push(point);
-    }
+        // sun position array
+        const sunPositions = [];
 
-    //console.log("Points coordinates:", sunPositions.map(p => [p.X(), p.Y()]));
+        // Create points on the circle
+        for (const data of theData) {
+            const {x, y} = convertCoordination({azimuth: data[0], altitude: data[1]});
+            const point = board.create('point', [x, y], {name: data[2], fixed: true});
+            sunPositions.push(point);
+        }
 
-    // Create a line connecting all points
-    board.create('cardinalspline', [sunPositions, 0.5, 'uniform'], {
-        strokeColor: 'red',
-        strokeWidth: 2 ,
-        highlight : true ,
-        fixed : true
-    });
+        //console.log("Points coordinates:", sunPositions.map(p => [p.X(), p.Y()]));
 
-
-  const center = board.create('point', [0, 0], { name: 'Observer',
-  fixed : true});
-  // Create circle with fixed radius of 1
-  board.create('circle', [center, 1], { strokeColor: 'blue' ,
-  fixed : true});
-
-
-
-    // static labels (N, E, S, W)
-
-    board.create('text', [0, 1.15, 'N'], {fontSize: 18,
-        cssStyle: 'font-weight: bold' , fixed : true});
-    board.create('text', [1.2, 0.05, 'E'], {fontSize: 18,
-        cssStyle: 'font-weight: bold' , fixed : true});
-    board.create('text', [0, -1.15, 'S'], {fontSize: 18,
-        cssStyle: 'font-weight: bold', fixed : true});
-    board.create('text', [-1.2, 0.05, 'W'], {fontSize: 18,
-        cssStyle: 'font-weight: bold', fixed : true});
-
-
-    // Draw tick marks and angle labels every 15 degrees
-    for (let angle = 0; angle < 360; angle += 15) {
-
-        const rad = toRad(angle)
-
-        // calculate two points for tick mark
-        // tick-mark points are both inside and outside the circle
-        // multiplying by 0.95 and 1.05
-        // to be slightly inside or outside
-
-
-        // x coordninate of point on UC
-        const x1 = 0.95 * Math.sin(rad);
-        // y coordninate of point on UC
-        const y1 = 0.95 * Math.cos(rad);
-        const x2 = 1.05 * Math.sin(rad);
-        const y2 = 1.05 * Math.cos(rad);
-
-        // Draw tick mark
-        // [x1, y1] and [x2, y2] represent two points
-        board.create('line', [[x1, y1], [x2, y2]], {
-            straightFirst: false,
-            straightLast: false,
+        // Create a line connecting all points
+        board.create('cardinalspline', [sunPositions, 0.5, 'uniform'], {
+            strokeColor: 'red',
             strokeWidth: 2,
-            strokeColor: '#0c3d69',
+            highlight: true,
             fixed: true
         });
 
 
-        // Place angle label slightly farther out, 15 % from UC
-        const labelX = 1.15 * Math.sin(rad);
-        const labelY = 1.15 * Math.cos(rad);
-
-        board.create('text', [labelX, labelY, `${angle}°`], {
-            fontSize: 10,
-            fixed: true,
-            anchorX: 'middle',
-            anchorY: 'middle'
+        const center = board.create('point', [0, 0], {
+            name: 'Observer',
+            fixed: true
         });
+        // Create circle with fixed radius of 1
+        board.create('circle', [center, 1], {
+            strokeColor: 'blue',
+            fixed: true
+        });
+
+
+        // static labels (N, E, S, W)
+
+        board.create('text', [0, 1.15, 'N'], {
+            fontSize: 18,
+            cssStyle: 'font-weight: bold', fixed: true
+        });
+        board.create('text', [1.2, 0.05, 'E'], {
+            fontSize: 18,
+            cssStyle: 'font-weight: bold', fixed: true
+        });
+        board.create('text', [0, -1.15, 'S'], {
+            fontSize: 18,
+            cssStyle: 'font-weight: bold', fixed: true
+        });
+        board.create('text', [-1.2, 0.05, 'W'], {
+            fontSize: 18,
+            cssStyle: 'font-weight: bold', fixed: true
+        });
+
+
+        // Draw tick marks and angle labels every 15 degrees
+        for (let angle = 0; angle < 360; angle += 15) {
+
+            const rad = toRad(angle)
+
+            // calculate two points for tick mark
+            // tick-mark points are both inside and outside the circle
+            // multiplying by 0.95 and 1.05
+            // to be slightly inside or outside
+
+
+            // x coordninate of point on UC
+            const x1 = 0.95 * Math.sin(rad);
+            // y coordninate of point on UC
+            const y1 = 0.95 * Math.cos(rad);
+            const x2 = 1.05 * Math.sin(rad);
+            const y2 = 1.05 * Math.cos(rad);
+
+            // Draw tick mark
+            // [x1, y1] and [x2, y2] represent two points
+            board.create('line', [[x1, y1], [x2, y2]], {
+                straightFirst: false,
+                straightLast: false,
+                strokeWidth: 2,
+                strokeColor: '#0c3d69',
+                fixed: true
+            });
+
+
+            // Place angle label slightly farther out, 15 % from UC
+            const labelX = 1.15 * Math.sin(rad);
+            const labelY = 1.15 * Math.cos(rad);
+
+            board.create('text', [labelX, labelY, `${angle}°`], {
+                fontSize: 10,
+                fixed: true,
+                anchorX: 'middle',
+                anchorY: 'middle'
+            });
+        }
+
+
     }
+}
 
-
-});
+document.addEventListener("DOMContentLoaded", redraw);
