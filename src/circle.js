@@ -28,8 +28,28 @@ document.addEventListener("DOMContentLoaded", () => {
     // Create points on the circle
     for (const data of sampleDaten) {
         const {x, y} = convertCoordination({azimuth: data[0], altitude: data[1]});
-        const point =  board.create('point', [x, y], { name: data[2] , fixed : true});
+        const point =  board.create('point', [x, y], { name: '' , fixed : true});
       sunPositions.push(point);
+
+        //Compute distance to point in 2D Plane using Pythagorean theorem
+        const length = Math.sqrt(x * x + y * y);
+
+        const labelDistance = length * 1.10; // adjust as needed
+        const labelX = (x / length) * labelDistance;
+        const labelY = (y / length) * labelDistance;
+
+
+        board.create('text', [labelX, labelY, data[2]], {
+
+            // set the description (attribute 2) of Point to be visible
+            fontSize: 8,
+            color : '#ff0000',
+            fixed: true,
+            anchorX: 'middle',
+            anchorY: 'middle',
+            cssStyle: 'font-weight: 900;'
+        });
+
     }
 
     //console.log("Points coordinates:", sunPositions.map(p => [p.X(), p.Y()]));
