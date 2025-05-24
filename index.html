@@ -11,56 +11,60 @@
     <p class="subtitle">Successfully deployed by Sunray Team ✨</p>
 </header>
 
-<div class="input-box">
-    <section class="input-section location-section">
-        <h2 class="section-title">Location</h2>
-        <div class="input-group">
-            <input id="address" type="text" placeholder="Enter address or city"/>
-            <div class="button-group">
-                <button id="search-location" class="btn">Search</button>
-                <button id="detect-location" class="btn">Use my location</button>
+<main class="main-content-area">
+    <aside class="controls-panel">
+        <section class="input-section location-section">
+            <h2 class="section-title">Location</h2>
+            <div class="input-group">
+                <input id="address" type="text" placeholder="Enter address or city"/>
+                <div class="button-group">
+                    <button id="search-location" class="btn">Search</button>
+                    <button id="detect-location" class="btn">Use my location</button>
+                </div>
+                <div id="coordinates" class="coordinates-display">
+                    Lat: <span id="lat"></span>, Lon: <span id="lon"></span>
+                </div>
             </div>
-            <div id="coordinates" class="coordinates-display">
-                Lat: <span id="lat"></span>, Lon: <span id="lon"></span>
-            </div>
-        </div>
-    </section>
+        </section>
 
-    <section class="input-section timespan-section">
-        <h2 class="section-title">Time Range</h2>
-        <div class="input-group">
-            <div class="time-inputs">
-                <input type="time" id="time-from" value="06:00">
-                <span class="txt">to</span>
-                <input type="time" id="time-to" value="20:00">
+        <section class="input-section timespan-section">
+            <h2 class="section-title">Time Range</h2>
+            <div class="input-group">
+                <div class="time-inputs">
+                    <input type="time" id="time-from" value="06:00">
+                    <span class="txt">to</span>
+                    <input type="time" id="time-to" value="20:00">
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section class="input-section azimuth-section">
-        <h2 class="section-title">Sun Position</h2>
-        <div class="input-group">
-            <div class="field-row">
-                <label for="azimuth">Azimuth:</label>
-                <input id="azimuth" type="number"/>
+        <section class="input-section azimuth-section">
+            <h2 class="section-title">Sun Position</h2>
+            <div class="input-group">
+                <div class="field-row">
+                    <label for="azimuth">Azimuth:</label>
+                    <input id="azimuth" type="number"/>
+                </div>
+                <div class="field-row">
+                    <label for="altitude">Altitude:</label>
+                    <input id="altitude" type="number"/>
+                </div>
+                <button id="ok" class="btn">Konvertierung</button>
+                <div class="result-display">
+                    <span class="txt">(X,Y) =g </span>
+                    <span id="result"></span>
+                </div>
             </div>
-            <div class="field-row">
-                <label for="altitude">Altitude:</label>
-                <input id="altitude" type="number"/>
-            </div>
-            <button id="ok" class="btn">Konvertierung</button>
-            <div class="result-display">
-                <span class="txt">(X,Y) = </span>
-                <span id="result"></span>
-            </div>
-        </div>
-    </section>
-    <section class ="output-section">
+        </section>
         <button id="calculate-range" class="btn">Calculate Path</button>
 
-        <div id="box" style="width: 500px; height: 500px;"></div>
+    </aside>
+
+    <section class="graph-panel">
+        <div id="box"></div>
     </section>
-</div>
+</main>
+
 <script type="module" src="src/circle.js"></script>
 <script type="module" src="src/sunposition.js"></script>
 </body>
