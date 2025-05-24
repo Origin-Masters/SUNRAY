@@ -11,3 +11,4 @@ test('parse line', () => {
     expect(c.azimuth).toBe("266,907694");
     expect(c.altitude).toBe("27,511234");
 });
+

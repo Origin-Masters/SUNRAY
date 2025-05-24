@@ -1,6 +1,6 @@
 import {DEFAULT_COORDINATE, fetchSunPosition} from "./sun-nasa-jpl.js";
 
-function parseCoordinate(line) {
+export function parseCoordinate(line) {
     const parts = line.split(",");
     const day_time = parts[0].trim().split(" ");
     return {
@@ -11,7 +11,7 @@ function parseCoordinate(line) {
     };
 }
 
-function makeTimeInstant(date) {
+export function makeTimeInstant(date) {
     const year = `${date.getFullYear()}`,
         month = `${date.getMonth() + 1}`.padStart(2, '0'),
         day = `${date.getDate()}`.padStart(2, '0'),
