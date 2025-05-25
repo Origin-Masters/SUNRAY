@@ -31,8 +31,28 @@ export function redraw(eventOrCoordinates) {
         // Create points on the circle
         for (const data of theData) {
             const {x, y} = convertCoordination({azimuth: data[0], altitude: data[1]});
-            const point = board.create('point', [x, y], {name: data[2], fixed: true});
+            const point = board.create('point', [x, y], {name: '', fixed: true});
             sunPositions.push(point);
+
+            // after creating each point
+            const length = Math.sqrt(x * x + y * y);
+            const offset = 0.1;                     // adjust this value for more/less spacing
+            const labelX = (x / length) * (length + offset);
+            const labelY = (y / length) * (length + offset);
+
+            board.create('text', [labelX, labelY, data[2]], {
+                fontSize: 8,
+                color: '#bf498c',
+                fixed: true,
+                anchorX: 'middle',
+                anchorY: 'middle',
+                cssStyle: 'font-weight: 900;'
+            });
+
+
+
+
+
         }
 
         //console.log("Points coordinates:", sunPositions.map(p => [p.X(), p.Y()]));
