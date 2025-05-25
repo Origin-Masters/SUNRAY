@@ -41,8 +41,8 @@ export function redraw(eventOrCoordinates) {
             const labelY = (y / length) * (length + offset);
 
             board.create('text', [labelX, labelY, data[2]], {
-                fontSize: 8,
-                color: '#bf498c',
+                fontSize: 10,
+                color: '#ff0000',
                 fixed: true,
                 anchorX: 'middle',
                 anchorY: 'middle',
