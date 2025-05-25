@@ -2,6 +2,53 @@ import {convertCoordination, parseSunposition} from "./jpl.js";
 import {getCoordinates} from "./jplService.js";
 import {redraw} from "./circle";
 
+document.addEventListener("DOMContentLoaded", () => {
+    const timeFrom = document.getElementById('time-from');
+    timeFrom.addEventListener("change", async () => {await  refreshSunPosition()});
+
+    const timeTo = document.getElementById('time-to');
+    timeTo.addEventListener("change", async () => {await  refreshSunPosition()});
+
+
+    const okBtn = document.getElementById("ok");
+    okBtn.addEventListener("click", () => {
+        handleOkButtonClick();
+    });
+
+
+    // Geolocation and address search buttons
+    const detectLocationBtn = document.getElementById("detect-location");
+    const searchLocationBtn = document.getElementById("search-location");
+
+    // Geolocation button
+    detectLocationBtn.addEventListener("click", async () => {
+        await handleDetectLocation();
+        await refreshSunPosition();
+    });
+
+    searchLocationBtn.addEventListener("click", async function() {
+        const address = document.getElementById('address').value;
+        await handleAddressSearch(address);
+        await refreshSunPosition();
+    });
+});
+
+function handleOkButtonClick() {
+    const azimuth = document.getElementById("azimuth").value;
+    const altitude = document.getElementById("altitude").value;
+    try {
+        const coordinate = parseSunposition({ azi: azimuth, alt: altitude });
+        console.log(coordinate);
+        if (coordinate) {
+            const { x, y } = convertCoordination(coordinate);
+            console.log({ x, y });
+            const el = document.getElementById("result");
+            el.textContent = `${x}, ${y}`;
+        }
+    } catch (e) {
+        console.error("Error processing coordinate:", e);
+    }
+}
 
 async function refreshSunPosition() {
     const lat= Number.parseFloat(document.getElementById('lat').textContent);
@@ -36,102 +83,49 @@ async function refreshSunPosition() {
     redraw(circleData);
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-    const timeFrom = document.getElementById('time-from');
-    timeFrom.addEventListener("change", async () => {await  refreshSunPosition()});
+function updateLocationDisplay(lat, lon) {
+    document.getElementById('lat').textContent = lat.toFixed(6);
+    document.getElementById('lon').textContent = lon.toFixed(6);
+    document.getElementById('address').value = `${lat.toFixed(6)}, ${lon.toFixed(6)}`;
+}
 
-    const timeTo = document.getElementById('time-to');
-    timeTo.addEventListener("change", async () => {await  refreshSunPosition()});
-
-    // Existing button handler
-    /*
-    const okBtn = document.getElementById("ok");
-    okBtn.addEventListener("click", () => {
-        const azimuth = document.getElementById("azimuth").value;
-        const altitude = document.getElementById("altitude").value;
-        const coordinate = parseSunposition({azi: azimuth, alt: altitude});
-        console.log(coordinate);
-
-        const {x, y} = convertCoordination(coordinate);
-        console.log({x, y});
-        const el = document.getElementById("result");
-        el.textContent = `${x}, ${y}`;
-    });
-     */
-
-
-    // Geolocation and address search buttons
-    const detectLocationBtn = document.getElementById("detect-location");
-    const searchLocationBtn = document.getElementById("search-location");
-
-    // Geolocation button
-    detectLocationBtn.addEventListener("click", async () => {
-        if (navigator.geolocation) {
-            navigator.geolocation.getCurrentPosition(
-                // Success
-                async function (position) {
-                    const lat = position.coords.latitude;
-                    const lon = position.coords.longitude;
-
-                    document.getElementById('lat').textContent = lat.toFixed(6);
-                    document.getElementById('lon').textContent = lon.toFixed(6);
-                    document.getElementById('address').value = `${lat.toFixed(6)}, ${lon.toFixed(6)}`;
-                    await refreshSunPosition();
-
-                },
-                // Error
-                function (error) {
-                    alert("Geolocation error: " + error.message);
-                }
-            );
-        } else {
-            alert("Geolocation is not supported by this browser.");
-        }
-    });
-
-    // Address search button
-    searchLocationBtn.addEventListener("click", async function() {
-        const address = document.getElementById('address').value;
-        if (!address) return;
-
-        fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(address)}`)
-            .then(response => response.json())
-            .then(async data => {                // lambda function was changed to async to use await
-                if (data && data.length > 0) {
-                    const lat = parseFloat(data[0].lat);
-                    const lon = parseFloat(data[0].lon);
-
-                    document.getElementById('lat').textContent = lat.toFixed(6);
-                    document.getElementById('lon').textContent = lon.toFixed(6);
-
-                    await refreshSunPosition();
-
-                } else {
-                    alert("Location not found. Please try again.");
-                }
-            })
-            .catch(error => {
-                console.error("Error finding location:", error);
-                alert("Error finding location. Please try again.");
-            });
-    });
-});
-
-// Test functions
-function testParseSunposition() {
-    const data = [
-        {azi: "-90", alt: "45"},
-        {azi: "0", alt: "0.0"},
-        {azi: "5,78", alt: "45-6"}
-    ];
-    for (const p of data) {
+async function handleDetectLocation() {
+    if (navigator.geolocation) {
         try {
-            const c = parseSunposition(p);
-            console.log(c);
-
-        } catch (e) {
-            console.error(e);
+            const position = await new Promise((resolve, reject) => {
+                navigator.geolocation.getCurrentPosition(resolve, reject);
+            });
+            const lat = position.coords.latitude;
+            const lon = position.coords.longitude;
+            updateLocationDisplay(lat, lon);
+        } catch (error) {
+            alert("Geolocation error: " + error.message);
         }
+    } else {
+        alert("Geolocation is not supported by this browser.");
+    }
+}
+
+async function handleAddressSearch(address) {
+    if (!address) {
+        return;
+    }
+    try {
+        const response = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(address)}`);
+        if (!response.ok) {
+            throw new Error(`Nominatim API request failed with status ${response.status}`);
+        }
+        const data = await response.json();
+        if (data && data.length > 0) {
+            const lat = parseFloat(data[0].lat);
+            const lon = parseFloat(data[0].lon);
+            updateLocationDisplay(lat, lon);
+        } else {
+            alert("Location not found. Please try again.");
+        }
+    } catch (error) {
+        console.error("Error finding location:", error);
+        alert("Error finding location. Please try again.");
     }
 }
 
@@ -146,6 +140,24 @@ function testConvertCoordination() {
         try {
             const c = convertCoordination(q);
             console.log(c);
+        } catch (e) {
+            console.error(e);
+        }
+    }
+}
+
+// Test functions
+function testParseSunposition() {
+    const data = [
+        {azi: "-90", alt: "45"},
+        {azi: "0", alt: "0.0"},
+        {azi: "5,78", alt: "45-6"}
+    ];
+    for (const p of data) {
+        try {
+            const c = parseSunposition(p);
+            console.log(c);
+
         } catch (e) {
             console.error(e);
         }
