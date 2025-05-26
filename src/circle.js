@@ -3,7 +3,7 @@ import JXG from 'jsxgraph';
 import {convertCoordination, toRad} from "./jpl";
 
 export function redraw(eventOrCoordinates) {
-    {
+
 
         // Sample Daten: [azimuth in Grad, Höhe, UhrZeit]
         const sampleDaten = [
@@ -21,7 +21,7 @@ export function redraw(eventOrCoordinates) {
 
         const board = JXG.JSXGraph.initBoard('box', {
             boundingbox: [-1.5, 1.5, 1.5, -1.5],
-            axis: true,
+            axis: false,
             showNavigation: true,
         });
 
@@ -137,6 +137,35 @@ export function redraw(eventOrCoordinates) {
                 anchorY: 'middle'
             });
         }
+
+        for (let angle = 0; angle < 360; angle += 5) {
+            const rad = toRad(angle);
+
+            // Marker position on the unit circle
+            const x = Math.sin(rad);
+            const y = Math.cos(rad);
+
+            // Draw a small marker (point) at each 5-degree position
+            board.create('point', [x, y], {
+                name: '',
+                size: 1,
+                color: '#0c3d69',
+                fixed: true,
+                showInfobox: false
+            });
+
+            // Draw a line from the center to the marker
+            board.create('line', [[0, 0], [x, y]], {
+                straightFirst: false,
+                straightLast: false,
+                strokeWidth: 0.5,
+                strokeColor: '#cccccc',
+                fixed: true
+            });
+
+
+
+
 
 
     }
