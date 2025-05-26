@@ -77,6 +77,20 @@ export function redraw(eventOrCoordinates) {
         });
 
 
+    // Draw concentric altitude circles (e.g., every 10% radius)
+    for (let r = 0.1; r < 1; r += 0.1) {
+        board.create('circle', [[0, 0], r], {
+            strokeColor: '#eb4ad8',
+            strokeWidth: 1,
+            dash: 1,
+            fixed: true
+        });
+    }
+
+
+
+
+
         // static labels (N, E, S, W)
 
         board.create('text', [0, 1.15, 'N'], {
