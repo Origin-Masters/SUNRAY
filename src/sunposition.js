@@ -1,6 +1,7 @@
 import {convertCoordination, parseSunposition} from "./jpl.js";
 import {getCoordinates} from "./jplService.js";
 import {redraw} from "./circle";
+import API_ENDPOINTS from "./config";
 
 document.addEventListener("DOMContentLoaded", () => {
     const timeFrom = document.getElementById('time-from');
@@ -111,7 +112,8 @@ async function handleAddressSearch(address) {
         return;
     }
     try {
-        const response = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(address)}`);
+        const url = `${API_ENDPOINTS.NOMINATIM_SEARCH}?format=json&q=${encodeURIComponent(address)}`;
+        const response = await fetch(url);
         if (!response.ok) {
             throw new Error(`Nominatim API request failed with status ${response.status}`);
         }
