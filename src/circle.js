@@ -35,6 +35,7 @@ export function redraw(eventOrCoordinates) {
             sunPositions.push(point);
 
             // after creating each point
+            // euclidean norm (length) of the vector (x, y)
             const length = Math.sqrt(x * x + y * y);
             const offset = 0.1;                     // adjust this value for more/less spacing
             const labelX = (x / length) * (length + offset);
@@ -135,7 +136,7 @@ export function redraw(eventOrCoordinates) {
                 straightFirst: false,
                 straightLast: false,
                 strokeWidth: 2,
-                strokeColor: '#0c3d69',
+                strokeColor: '#30dbf8',
                 fixed: true
             });
 
@@ -163,7 +164,7 @@ export function redraw(eventOrCoordinates) {
             board.create('point', [x, y], {
                 name: '',
                 size: 1,
-                color: '#0c3d69',
+                color: '#148aec',
                 fixed: true,
                 showInfobox: false
             });
