@@ -50,38 +50,6 @@ function handleOkButtonClick() {
     }
 }
 
-async function refreshSunPosition() {
-    const lat= Number.parseFloat(document.getElementById('lat').textContent);
-    const lon= Number.parseFloat(document.getElementById('lon').textContent);
-
-    let coordinates = [];
-
-    if (!isNaN(lat) && !isNaN(lon)) {
-        const date_from = new Date();
-        const time_from = document.getElementById('time-from').value;
-        date_from.setHours(time_from.split(':')[0], time_from.split(':')[1], 0, 0);
-
-        const date_to = new Date();
-        const time_to = document.getElementById('time-to').value;
-        date_to.setHours(time_to.split(':')[0], time_to.split(':')[1], 0, 0);
-
-        coordinates = await getCoordinates(date_from, date_to, '1 H', lon, lat);
-
-        console.log(coordinates);
-
-        /* use another external API to get horizonts */
-        /*
-        const response2 = await fetch(
-            `https://sunray.jpl-proxy.workers.dev/?https://re.jrc.ec.europa.eu/api/printhorizon?lat=${lat}&lon=${lon}`);
-        const someText = await response2.text();
-        console.log(someText);
-
-         */
-
-    }
-    const circleData = coordinates.map(c => [c.azimuth, c.altitude,c.time]);
-    redraw(circleData);
-}
 
 function updateLocationDisplay(lat, lon) {
     document.getElementById('lat').textContent = lat.toFixed(6);
