@@ -6,6 +6,10 @@
 
 ### Feedback vom Auftraggeber
 
+* Aufträge vom letzten Sprint erfüllt.
+* Die optische Gestaltung ist ansprechend und funktional.
+* Die Skalar-Markierung (=Co-zentrierten Kreise) sollen mit der Projektion-Method übereinstimmt sein.
+
 ### Zielsetzung
 
 
