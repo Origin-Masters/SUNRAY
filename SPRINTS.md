@@ -11,7 +11,13 @@
 * Die Skalar-Markierung (=Co-zentrierten Kreise) sollen mit der Projektion-Method übereinstimmt sein.
 
 ### Zielsetzung
-
+* Überarbeitung der Skalar-Markierungen zur optimalen Anpassung an die verwendete Projektionsmethode
+* Verbesserung des responsiven Designs für eine optimale Darstellung auf unterschiedlichen Gerätegrößen
+* Integration einer API zur Abfrage und grafischen Darstellung der Sonnenenergie in Watt pro Quadratmeter und Zeitperiode
+* Umsetzung einer Multi-Page-App mit klarer Seitenstruktur, z.B.:
+  * Startseite mit Auswahl zwischen Sonnenpositions- und Sonnenenergie-Berechnung
+  * Seite zur Sonnenpositionsbestimmung mit Eingabe von Koordinaten und Zeitintervall
+  * Seite zur Berechnung der Sonnenstrahlungsenergie mit Eingabe von Koordinaten, Zeitintervall und Radius
 
 ## KW 20-22
 
