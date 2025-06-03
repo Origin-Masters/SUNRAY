@@ -1,31 +1,50 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const slices = document.querySelectorAll('.slice');
     const container = document.querySelector('.search-container');
+    const slices = document.querySelectorAll('.slice');
 
-    slices.forEach(slice => {
-        slice.addEventListener('mouseenter', () => {
-            if (!container.classList.contains('hover-active')) {
-                container.classList.add('hover-active');
-            }
-            // Remove 'active' from all slices before adding to the current one
-            slices.forEach(s => s.classList.remove('active'));
-            slice.classList.add('active');
-        });
+    // Get direct references to individual slices
+    const sunPositionSlice = document.querySelector('.slice:nth-child(1)'); // First slice
+    const sunEnergySlice = document.querySelector('.slice:nth-child(2)');   // Second slice
+    const thirdSlice = document.querySelector('.slice:nth-child(3)');       // Third slice
 
-        // Add click event listener for redirection
-        slice.addEventListener('click', () => {
-            // Use an absolute path for redirection
+    // Common function for slice hover effect
+    function activateSlice(slice) {
+        if (!container.classList.contains('hover-active')) {
+            container.classList.add('hover-active');
+        }
+        slices.forEach(s => s.classList.remove('active'));
+        slice.classList.add('active');
+    }
+
+    // Individual event handlers for each slice
+    if (sunPositionSlice) {
+        sunPositionSlice.addEventListener('mouseenter', () => activateSlice(sunPositionSlice));
+        sunPositionSlice.addEventListener('click', () => {
             window.location.href = '/src/sunposition/sunposition.html';
         });
-    });
+    }
 
+    if (sunEnergySlice) {
+        sunEnergySlice.addEventListener('mouseenter', () => activateSlice(sunEnergySlice));
+        sunEnergySlice.addEventListener('click', () => {
+            window.location.href = '/src/sunenergy/sunenergy.html';
+        });
+    }
+
+    if (thirdSlice) {
+        thirdSlice.addEventListener('mouseenter', () => activateSlice(thirdSlice));
+        thirdSlice.addEventListener('click', () => {
+            window.location.href = '/src/thirdoption/thirdoption.html';
+        });
+    }
+
+    // Container mouseleave behavior
     container.addEventListener('mouseleave', () => {
-        // Only remove classes if the mouse truly left the container
-        // (and not just moved between slices quickly)
         container.classList.remove('hover-active');
         slices.forEach(s => s.classList.remove('active'));
     });
 
+    // Menu toggle functionality
     const menuToggleButton = document.getElementById('menu-toggle-button');
     const mainMenu = document.getElementById('main-menu');
 

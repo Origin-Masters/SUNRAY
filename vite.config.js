@@ -12,6 +12,7 @@ export default defineConfig({
              input: {
                 main: resolve(__dirname, 'index.html'),
                  sunposition : resolve(__dirname, 'src/sunposition/sunposition.html'),
+                 sunenergy : resolve(__dirname, 'src/sunenergy/sunenergy.html'),
                  circle : resolve(__dirname, 'src/sunposition/circle.html'),
                 jpldemo : resolve(__dirname, 'src/demo/sun-nasa-jpl.demo.html')
             }

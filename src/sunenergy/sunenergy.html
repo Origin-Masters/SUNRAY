@@ -1,10 +1,33 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-</head>
-<body>
+            <html lang="en">
+            <head>
+                <meta charset="UTF-8">
+                <title>Sun Energy Diagram</title>
+                <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jsxgraph/distrib/jsxgraph.css" />
 
-</body>
-</html>
+                <style>
+                    #energy-box {
+                        width: 600px;
+                        height: 600px;
+                        margin: 20px auto;
+                    }
+                    h1 {
+                        text-align: center;
+                        color: #ff7700;
+                    }
+                </style>
+            </head>
+            <header>
+                <a href="../../index.html" class="return-home-link">
+                    <span class="sun-icon">☀️</span> Return Home
+                </a>
+                <h1 class="header-one">Welcome to Sunray, it's good to see you..</h1>
+                <p class="subtitle">Sunray is an interactive solar visualization tool.</p>
+                <p class="subtitle">Explore the sun's path and position. ✨</p>
+            </header>
+            <body>
+                <h1>Solar Energy Throughout the Day</h1>
+                <div id="energy-box"></div>
+                <script type="module" src="sunEnergy.js"></script>
+            </body>
+            </html>
