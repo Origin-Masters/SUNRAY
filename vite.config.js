@@ -11,7 +11,8 @@ export default defineConfig({
         rollupOptions: {
              input: {
                 main: resolve(__dirname, 'index.html'),
-                circle : resolve(__dirname, 'src/circle.html'),
+                 sunposition : resolve(__dirname, 'src/sunposition/sunposition.html'),
+                 circle : resolve(__dirname, 'src/sunposition/circle.html'),
                 jpldemo : resolve(__dirname, 'src/demo/sun-nasa-jpl.demo.html')
             }
         }

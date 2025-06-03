@@ -16,7 +16,10 @@ document.addEventListener("DOMContentLoaded", () => {
         handleOkButtonClick();
     });
 
+    const debouncedRefreshSunPosition = debounce(refreshSunPosition, 250); // 250ms delay
 
+    // Listen for window resize events
+    window.addEventListener('resize', debouncedRefreshSunPosition);
     // Geolocation and address search buttons
     const detectLocationBtn = document.getElementById("detect-location");
     const searchLocationBtn = document.getElementById("search-location");
@@ -129,6 +132,14 @@ async function handleAddressSearch(address) {
         console.error("Error finding location:", error);
         alert("Error finding location. Please try again.");
     }
+}
+
+function debounce(func, delay) {
+    let timeout;
+    return function(...args) {
+        clearTimeout(timeout);
+        timeout = setTimeout(() => func.apply(this, args), delay);
+    };
 }
 
 // Test function for convertCoordination
