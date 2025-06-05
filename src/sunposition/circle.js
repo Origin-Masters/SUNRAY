@@ -79,17 +79,43 @@ export function redraw(eventOrCoordinates) {
     });
 
 
-    // Draw concentric altitude circles (e.g., every 10% radius)
-    for (let r = 0.1; r < 1; r += 0.1) {
-        board.create('circle', [[0, 0], r], {
-            strokeColor: '#eb4ad8',
-            strokeWidth: 1,
-            dash: 1,
-            fixed: true
-        });
+
+    // Draw concentric altitude circles at specific altitude values
+    const altitudes = [10, 20, 30, 40, 50, 60, 70, 80];
+
+    function altRadius(altitude) {
+        // Radius is 1 at horizon -> alt. 0
+        // Radius is 0 at center -> alt. 90
+        return Math.cos(toRad(altitude));
     }
 
+    // Draw the altitude circles
+    altitudes.forEach(altitude => {
+        const radius = altRadius(altitude);
 
+        // create each circle from center to radius
+        board.create('circle', [[0, 0], radius], {
+            strokeColor: '#eb4ad8',
+            strokeWidth: 1,
+            dash: 2,
+            fixed: true
+        });
+
+
+
+
+
+
+        board.create('text',
+            [0.05, -radius, altitude + '°' ],
+
+            {
+            fontSize: 10,
+            fixed: true,
+            anchorX: 'left',
+            cssStyle: 'font-weight: bold'
+        });
+    });
 
 
 
