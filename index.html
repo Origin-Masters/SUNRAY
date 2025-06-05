@@ -2,70 +2,41 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sunray ☀️</title>
-    <link rel="stylesheet" href="src/styles.css">
+    <link rel="stylesheet" href="/src/menu/style.css">
 </head>
 <body>
-<header>
-    <h1 class="header-one">҉Hello from Sunray Project҉</h1>
-    <p class="subtitle">Successfully deployed by Sunray Team ✨</p>
-</header>
+<nav class="menu">
+    <div class="logo">Sunray</div>
+    <ul>
+        <li><a href="#">Home</a></li>
 
-<main class="main-content-area">
-    <aside class="controls-panel">
-        <section class="input-section location-section">
-            <h2 class="section-title">Location</h2>
-            <div class="input-group">
-                <input id="address" type="text" placeholder="Enter address or city"/>
-                <div class="button-group">
-                    <button id="search-location" class="btn">Search</button>
-                    <button id="detect-location" class="btn">Use my location</button>
-                </div>
-                <div id="coordinates" class="coordinates-display">
-                    Lat: <span id="lat"></span>, Lon: <span id="lon"></span>
-                </div>
-            </div>
-        </section>
+        <li><a href="#">About</a></li>
+    </ul>
+</nav>
 
-        <section class="input-section timespan-section">
-            <h2 class="section-title">Time Range</h2>
-            <div class="input-group">
-                <div class="time-inputs">
-                    <input type="time" id="time-from" value="06:00">
-                    <span class="txt">to</span>
-                    <input type="time" id="time-to" value="20:00">
-                </div>
-            </div>
-        </section>
-
-        <section class="input-section azimuth-section">
-            <h2 class="section-title">Sun Position</h2>
-            <div class="input-group">
-                <div class="field-row">
-                    <label for="azimuth">Azimuth:</label>
-                    <input id="azimuth" type="number"/>
-                </div>
-                <div class="field-row">
-                    <label for="altitude">Altitude:</label>
-                    <input id="altitude" type="number"/>
-                </div>
-                <button id="ok" class="btn">Konvertierung</button>
-                <div class="result-display">
-                    <span class="txt">(X,Y) = </span>
-                    <span id="result"></span>
-                </div>
-            </div>
-        </section>
-        <button id="calculate-range" class="btn">Calculate Path</button>
-
-    </aside>
-
-    <section class="graph-panel">
-        <div id="box"></div>
-    </section>
+<main class="search-container">
+    <div class="slice" id="slice1" style="background-image: url('/src/menu/images/Sonnenenergie.jpg');">
+        <div class="content">
+            <h2>Sun energy</h2>
+            <p>Hover to expand and explore.</p>
+        </div>
+    </div>
+    <div class="slice" id="slice2" style="background-image: url('/src/menu/images/solarpath.jpg');">
+        <div class="content">
+            <h2>Sun path</h2>
+            <p>Discover new possibilities.</p>
+        </div>
+    </div>
+    <div class="slice" id="slice3" style="background-image: url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80');">
+        <div class="content">
+            <h2>Coming Soon</h2>
+            <p>Your journey starts here.</p>
+        </div>
+    </div>
 </main>
 
-<script type="module" src="src/circle.js"></script>
-<script type="module" src="src/sunposition.js"></script>
+<script type="module" src="/src/menu/script.js"></script>
 </body>
 </html>

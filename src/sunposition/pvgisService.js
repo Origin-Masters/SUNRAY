@@ -4,11 +4,58 @@ const API_URL_PREFIX = 'https://re.jrc.ec.europa.eu/api/';
 import {consumeResponse} from "./sun-nasa-jpl.js";
 
 
+const CORS_ANYWHERE = 'https://sunray.jpl-proxy.workers.dev';
+
 // Holt von PVGIS CSV-Strahlungsdaten für gegebene Koordinaten und Tag
 // Gibt ein Objekt mit durchschnittlicher Sonnenstrahlung (kW/m²) pro Stunde zurück
+export async function getDailyRadiation(longitude, latitude,month,hour_start, hours_end) {
+    const urlParam = {
+        lat: latitude,
+        lon: longitude,
+        outputformat: 'csv',
+        month: month,
+        localtime: 1,
+        global:1
+    };
+
+    const request = `${CORS_ANYWHERE}/?${API_URL_PREFIX}/DRcalc?${new URLSearchParams(urlParam)}`;
+    const response = await fetch(request);
+    if (!response.ok) {
+        throw new Error(`Response status: ${response.status}`);
+    }
+
+    const generator = consumeResponse(response.body);
+
+    let isInDataBlock = false;
+    let result = []; //results: hours, Global irradiance on a fixed plane (W/m2) and hours as string
+
+    for await (const line of generator) {
+        if (isInDataBlock) { //falls bereits in datenblock
+            // end of data
+            if (line.trim().length === 0) { //Ende des datenblocks
+                break;
+            }
+
+            const parts = line.split(/\s+/);
+            const hours = parts[0].substring(0,2);
+
+            if (hours < hour_start) {
+                continue;
+            } else if (hours > hours_end) {
+                break;
+            } else {
+                result.push([Number.parseInt(hours),Number.parseFloat(parts[1]),hours]);
+            }
+        }
+
+        if (line.trim().startsWith("time")) {
+            isInDataBlock = true;
+        }
+    }
+    return result;
+}
 
 export async function getHourlyRadiation(longitude, latitude, date, hour_start, hours_end) {
-    const CORS_ANYWHERE = 'https://sunray.jpl-proxy.workers.dev';
     const urlParam = {
         lat: latitude,
         lon: longitude,
@@ -76,4 +123,3 @@ export async function getHourlyRadiation(longitude, latitude, date, hour_start, 
 //   "10": 0.42,
 //   ...
 // }
-

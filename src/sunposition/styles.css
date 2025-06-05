@@ -54,26 +54,60 @@ body {
    ========================================================================== */
 
 header {
+    position: relative;
     text-align: center;
-    padding: var(--main-padding) var(--main-padding) 0 var(--main-padding); /* Padding top, sides */
+    padding: var(--main-padding) var(--main-padding) 0 var(--main-padding);
     width: 100%;
     background-color: var(--background);
-    flex-shrink: 0;             /* Prevent header from shrinking when content grows */
+    flex-shrink: 0;
 }
 
-.header-one {
+.return-home-link {
+    position: absolute;
+    top: var(--main-padding); /* Aligns with header's top padding */
+    left: var(--main-padding); /* Aligns with header's left padding */
+    padding: 8px 12px;
+    background-color: transparent;
     color: var(--primary);
-    font-size: clamp(24px, 4vw, 32px); /* Responsive font size */
-    margin-bottom: 0.1em;
-    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid var(--primary);
+    border-radius: var(--border-radius-small);
+    font-size: clamp(0.85rem, 2vw, 0.95rem); /* Consistent with other button-like elements */
+    font-weight: 500; /* Slightly less bold than main action buttons */
+    display: inline-flex; /* Helps align icon and text */
+    align-items: center; /* Vertically aligns icon and text */
+    line-height: 1; /* Ensures consistent height based on padding and font-size */
+    transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out, transform 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
 }
 
-.subtitle {
-    color: var(--text-dark);
-    font-size: clamp(14px, 2.2vw, 16px); /* Responsive font size */
-    margin-bottom: calc(var(--main-padding) / 2);
+.return-home-link:hover,
+.return-home-link:focus {
+    background-color: var(--primary);
+    color: var(--text-light); /* Light text on primary background */
+    transform: translateY(-1px); /* Subtle lift effect */
+    box-shadow: 0 2px 5px rgba(var(--primary-rgb), 0.2); /* Soft shadow on hover */
+    outline: none;
 }
 
+.return-home-link .sun-icon {
+    margin-right: 6px; /* Space between icon and text */
+    /* Emoji icon size will scale with the parent's font-size */
+}
+
+/* Responsive adjustments for the return home link */
+@media (max-width: 480px) {
+    .return-home-link {
+        /* Header padding is 15px at this breakpoint, adjust link position accordingly */
+        top: 15px;
+        left: 15px;
+        padding: 6px 10px; /* Slightly smaller padding */
+        font-size: 0.8rem; /* Smaller font for small screens */
+    }
+
+    .return-home-link .sun-icon {
+        margin-right: 4px; /* Reduced margin for smaller icon/text */
+    }
+}
 /* ==========================================================================
    5. Main Content Area Layout
    ========================================================================== */
@@ -436,4 +470,104 @@ input[type="time"]:focus {
 #detect-location svg {
     margin-right: 4px;
     vertical-align: middle;
+}
+
+.menu {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #333; /* Example background */
+    padding: 10px 20px;
+    color: white; /* Example text color */
+    position: relative; /* Needed for absolute positioning of dropdown */
+}
+
+.menu .logo {
+    font-size: 1.5em;
+    font-weight: bold;
+    /* Ensure logo is visible on large screens */
+    display: block;
+}
+
+.menu ul#main-menu {
+    list-style: none;
+    display: flex; /* Horizontal menu on large screens */
+    margin: 0;
+    padding: 0;
+}
+
+.menu ul#main-menu li {
+    margin-left: 20px;
+}
+
+.menu ul#main-menu li a {
+    text-decoration: none;
+    color: white; /* Example link color */
+}
+
+/* Menu Toggle Button (Sun Icon) */
+.menu-toggle {
+    display: none; /* Hidden by default, shown on small screens */
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+    color: white; /* Icon color, adjust as needed */
+}
+
+.menu-toggle .sun-icon {
+    /* SVG icon is already sized in HTML, but you can override here */
+    /* width: 28px; */
+    /* height: 28px; */
+    fill: currentColor;
+}
+
+/* Responsive adjustments for small screens */
+@media (max-width: 768px) { /* Adjust breakpoint as needed */
+    .menu .logo {
+        display: none; /* Hide "YourLogo" on small screens */
+    }
+
+    .menu ul#main-menu {
+        display: none; /* Hide menu items by default on small screens */
+        flex-direction: column; /* Stack items vertically */
+        position: absolute;
+        top: 100%; /* Position dropdown below the nav bar */
+        left: 0;
+        width: 100%;
+        background-color: #444; /* Dropdown background color */
+        padding: 0;
+        box-shadow: 0 3px 5px rgba(0,0,0,0.2);
+        z-index: 1000; /* Ensure dropdown is above other content */
+    }
+
+    .menu ul#main-menu.menu-open {
+        display: flex; /* Show menu when .menu-open class is added */
+    }
+
+    .menu ul#main-menu li {
+        margin: 0;
+        width: 100%;
+    }
+
+    .menu ul#main-menu li a {
+        display: block;
+        padding: 15px 20px;
+        text-align: left;
+        border-bottom: 1px solid #555; /* Optional separator */
+        color: white;
+    }
+
+    .menu ul#main-menu li:last-child a {
+        border-bottom: none;
+    }
+
+    .menu-toggle {
+        display: block; /* Show the toggle button */
+    }
+
+    /* Adjust nav layout if logo is hidden */
+    .menu {
+        justify-content: flex-end; /* Aligns toggle to the right */
+    }
 }
