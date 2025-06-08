@@ -21,8 +21,29 @@ export async function drawEnergyDiagram(eventCoordinates) {
     const theData = await getDailyRadiation(6.995968,49.240474,new Date().getMonth()+1,'06','21');
     console.log(theData);
     // Initialize the board
+
+    // Calculate data bounds
+    let minX = Number.MAX_VALUE, maxX = Number.MIN_VALUE;
+    let maxY = 0; // Assume minimum Y is 0
+
+    for (const point of theData) {
+        minX = Math.min(minX, point[0]);
+        maxX = Math.max(maxX, point[0]);
+        maxY = Math.max(maxY, point[1]);
+    }
+
+    // Add padding to bounds
+    const xPadding = (maxX - minX) * 0.1; // 10% padding on X
+    const yPadding = maxY * 0.1; // 10% padding on top
+
+
+    const vertScalFactor = 1.1;
+    const leftPaddingFactor = 5.0;
+
+
+
     const board = JXG.JSXGraph.initBoard('energy-box', {
-        boundingbox: [7, 1.0, 20, -0.1],
+        boundingbox: [ minX - (xPadding*leftPaddingFactor) , maxY * vertScalFactor, maxX + xPadding , -0.1 * maxY ] ,
         axis: true,
         grid: true,
         showNavigation: true,
