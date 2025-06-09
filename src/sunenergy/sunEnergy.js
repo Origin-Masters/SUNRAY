@@ -23,27 +23,42 @@ export async function drawEnergyDiagram(eventCoordinates) {
     // Initialize the board
 
     // Calculate data bounds
+    // if we set minX to Max_VALUE and maxX to MIN_VALUE ->  find the actual bounds of the data
     let minX = Number.MAX_VALUE, maxX = Number.MIN_VALUE;
-    let maxY = 0; // Assume minimum Y is 0
+    let maxY = 0; // Energy Data cannot be negative
+
 
     for (const point of theData) {
+
+        // for each point :
+        // point[0] is the x value (time in hours)
+        // point[1] is the y value (energy)
+
+        // update minX to smallest  value encountered so far
         minX = Math.min(minX, point[0]);
+        // update maxX to largest value encountered so far
         maxX = Math.max(maxX, point[0]);
+        // update maxY to largest value encountered so far
         maxY = Math.max(maxY, point[1]);
     }
 
-    // Add padding to bounds
+    // Add  bound padding
     const xPadding = (maxX - minX) * 0.1; // 10% padding on X
     const yPadding = maxY * 0.1; // 10% padding on top
 
 
+    // Fix bounds -> visibility
     const vertScalFactor = 1.1;
     const leftPaddingFactor = 5.0;
 
 
 
     const board = JXG.JSXGraph.initBoard('energy-box', {
-        boundingbox: [ minX - (xPadding*leftPaddingFactor) , maxY * vertScalFactor, maxX + xPadding , -0.1 * maxY ] ,
+        boundingbox: [
+            minX - (xPadding*leftPaddingFactor) , // left bound
+            maxY * vertScalFactor,                // top bound
+            maxX + xPadding ,                     // right bound
+            -0.1 * maxY ] ,                       // bottom bound
         axis: true,
         grid: true,
         showNavigation: true,
@@ -54,10 +69,13 @@ export async function drawEnergyDiagram(eventCoordinates) {
     // Create bars for each data point
     const barWidth = 0.5; // Width of each bar
 
+    // each x is the center of the bar
+    // bar spans from 0 to y value
+
     for (const point of theData) {
-        const x = point[0];
-        const y = point[1];
-        const label = point[2];
+        const x = point[0];                 // x value (time in hours)
+        const y = point[1];                 // y value (energy)
+        const label = point[2];             // label (time )
 
         // Create bar as a polygon
         const bar = board.create('polygon', [
