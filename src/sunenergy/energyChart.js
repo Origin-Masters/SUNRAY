@@ -120,5 +120,3 @@ export async function drawEnergyDiagram(eventCoordinates) {
 
     return board;
 }
-
-document.addEventListener("DOMContentLoaded", drawEnergyDiagram);
