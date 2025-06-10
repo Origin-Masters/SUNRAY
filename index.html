@@ -1,35 +1,42 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <style>
-        .header-one {
-            color: darkorange;
-            font-size: 48px;
-            text-align: center;
-            text-transform: uppercase;
-            font-family: 'Arial', sans-serif;
-        }
-    </style>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sunray ☀️</title>
+    <link rel="stylesheet" href="/src/menu/style.css">
 </head>
 <body>
-<h1 class="header-one">҉Hello from Sunray Project҉</h1>
-<p>Successfully deployed, Valentin war hier! ✨</p>
+<nav class="menu">
+    <div class="logo">Sunray</div>
+    <ul>
+        <li><a href="#">Home</a></li>
 
-<label for="azimuth">Please insert Azimuth:</label>
-<input id="azimuth" type="number"/><br><br>
+        <li><a href="#">About</a></li>
+    </ul>
+</nav>
 
-<label for="altitude">Please insert Altitude:</label>
-<input id="altitude" type="number"/><br><br>
+<main class="search-container">
+    <div class="slice" id="slice1" style="background-image: url('/src/menu/images/Sonnenenergie.jpg');">
+        <div class="content">
+            <h2>Sun energy</h2>
+            <p>Hover to expand and explore.</p>
+        </div>
+    </div>
+    <div class="slice" id="slice2" style="background-image: url('/src/menu/images/solarpath.jpg');">
+        <div class="content">
+            <h2>Sun path</h2>
+            <p>Discover new possibilities.</p>
+        </div>
+    </div>
+    <div class="slice" id="slice3" style="background-image: url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80');">
+        <div class="content">
+            <h2>Coming Soon</h2>
+            <p>Your journey starts here.</p>
+        </div>
+    </div>
+</main>
 
-<button id="ok">Konvertierung</button>
-<br><br>
-
-<span>(X,Y) = </span><span id="result"></span>
-
-<script type="module" src="src/sunposition.js"></script>
-
-
+<script type="module" src="/src/menu/script.js"></script>
 </body>
 </html>

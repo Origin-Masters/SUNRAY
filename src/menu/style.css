@@ -1,0 +1,226 @@
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    height: 100%;
+    overflow: hidden; /* Prevents scrollbars from the page itself */
+    background-color: #1a1a1a; /* Dark background for a modern feel */
+    color: #ffffff;
+}
+
+.menu {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background-color: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px); /* Frosted glass effect for the menu */
+    color: white;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    box-sizing: border-box;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.menu .logo {
+    font-size: 1.8em;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.menu ul {
+    list-style: none;
+    display: flex;
+    margin: 0;
+    padding: 0;
+}
+
+.menu ul li {
+    margin-left: 25px;
+}
+
+.menu ul li a {
+    text-decoration: none;
+    color: #f0f0f0;
+    font-size: 1em;
+    font-weight: 500;
+    transition: color 0.3s ease, transform 0.3s ease;
+    display: inline-block;
+}
+
+.menu ul li a:hover {
+    color: #00aaff; /* Accent color */
+    transform: translateY(-2px);
+}
+
+.search-container {
+    display: flex;
+    flex-direction: row; /* Slices are arranged horizontally */
+    height: calc(100vh - 60px); /* Adjust height to account for menu */
+    margin-top: 60px; /* Push content below fixed menu */
+    width: 100%;
+    padding: 10px; /* Add some padding to the container for spacing */
+    box-sizing: border-box;
+}
+
+.slice {
+    flex: 1; /* Each slice takes equal space initially */
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    overflow: hidden; /* Important for border-radius to clip background */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    cursor: pointer;
+    transition: flex 1s ease-in-out, box-shadow 1s ease-in-out, border-radius 0.5s ease-in-out;
+    height: 100%;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.3); /* Slightly softer default shadow */
+    border-radius: 15px; /* Rounded corners for slices */
+    margin: 0 5px; /* Add small margin between slices */
+}
+
+.slice:first-child {
+    margin-left: 0;
+}
+
+.slice:last-child {
+    margin-right: 0;
+}
+
+.slice::before { /* Overlay for text readability and darkening effect */
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.45);
+    transition: background-color 1s ease-in-out;
+    z-index: 1;
+    border-radius: inherit; /* Ensure overlay also gets rounded corners */
+}
+
+.slice .content {
+    position: relative;
+    z-index: 2;
+    padding: 20px;
+    transition: transform 1s ease-in-out, opacity 1s ease-in-out;
+}
+
+.slice .content h2 {
+    font-size: 3em;
+    margin-bottom: 10px;
+    text-shadow: 0 0 15px rgba(0,0,0,0.8);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.slice .content p {
+    font-size: 1.3em;
+    text-shadow: 0 0 10px rgba(0,0,0,0.7);
+    font-weight: 400;
+    opacity: 0.9;
+}
+
+/* Hover effects activated by JavaScript */
+.search-container.hover-active .slice:not(.active) {
+    flex: 0.4;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2); /* Softer shadow for non-active */
+    border-radius: 10px; /* Slightly less rounded when shrunk */
+}
+
+.search-container.hover-active .slice:not(.active)::before {
+    background-color: rgba(0, 0, 0, 0.75);
+}
+
+.search-container.hover-active .slice:not(.active) .content {
+    opacity: 0.6;
+    transform: scale(0.85);
+}
+
+.search-container.hover-active .slice.active {
+    flex: 2.2;
+    box-shadow: 0 0 30px rgba(0,0,0,0.5); /* More prominent shadow for active slice */
+    border-radius: 20px; /* More rounded when active */
+}
+
+.search-container.hover-active .slice.active::before {
+    background-color: rgba(0, 0, 0, 0.25);
+}
+
+.search-container.hover-active .slice.active .content {
+    transform: scale(1.05);
+}
+
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .menu {
+        flex-direction: column;
+        align-items: center;
+        padding: 15px 20px;
+    }
+    .menu .logo {
+        margin-bottom: 10px;
+    }
+    .menu ul {
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+    }
+    .menu ul li {
+        margin-left: 0;
+        margin-bottom: 10px;
+        width: 100%;
+        text-align: center;
+    }
+
+    .search-container {
+        flex-direction: column; /* Stack slices vertically on smaller screens */
+        height: calc(100vh - 120px); /* Adjust height if menu becomes taller */
+        margin-top: 120px; /* Adjust margin if menu becomes taller */
+        padding: 10px 5px; /* Adjust padding for vertical layout */
+    }
+
+    .slice {
+        width: 100%;
+        height: auto;
+        margin: 5px 0; /* Adjust margin for vertical stacking */
+        border-radius: 15px; /* Keep consistent rounding */
+    }
+    .slice:first-child, .slice:last-child {
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+
+    .slice .content h2 {
+        font-size: 2em;
+    }
+    .slice .content p {
+        font-size: 1em;
+    }
+
+    .search-container.hover-active .slice:not(.active) {
+        flex: 0.5;
+        border-radius: 10px;
+    }
+    .search-container.hover-active .slice.active {
+        flex: 2;
+        border-radius: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .slice .content h2 {
+        font-size: 1.6em;
+    }
+    .slice .content p {
+        font-size: 0.9em;
+    }
+}

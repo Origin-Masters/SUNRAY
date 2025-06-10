@@ -32,6 +32,6 @@ git log --format="%H %cI (%D) \"%s\"" -n 2 > $DIST/version.txt
 
 # Copy everything in $DIST into remote HTTPS static-Server
 echo "copy ${DIST}/* to remote ${REMOTE_HOST}:${REMOTE_SSH_PORT}"
-scp -i ${HOME}/.ssh/id_ed25519 -v -P ${REMOTE_SSH_PORT} ${DIST}/* ${REMOTE_HOST}:${REMOTE_TARGET}
+scp -i ${HOME}/.ssh/id_ed25519 -v -P ${REMOTE_SSH_PORT} -r ${DIST}/* ${REMOTE_HOST}:${REMOTE_TARGET}
  
 

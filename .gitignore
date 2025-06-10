@@ -1,6 +1,6 @@
 dist/
 autodeploy.sh
-
+coverage/
 node_modules/
 .idea
 

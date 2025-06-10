@@ -1,7 +1,9 @@
+
+export const toRad = (degree) => degree * Math.PI / 180;       //Lambda Function
+export const toDeg = (rad) => rad * 180 / Math.PI;
+
 export function convertCoordination({azimuth, altitude}) {
 
-    const toRad = (degree) => degree * Math.PI / 180;       //Lambda Function
-    const toDeg = (rad) => rad * 180 / Math.PI;
 
     const convertedAzi = toRad(90 - azimuth);
     const convertedAlt = toRad(altitude);

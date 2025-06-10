@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+            <html lang="en">
+            <head>
+                <meta charset="UTF-8">
+                <title>Sun ☀️ Energy Diagram</title>
+                <link rel="stylesheet" href="style.css" />
+            </head>
+            <body>
+            <header>
+                <a href="../../index.html" class="return-home-link">
+                    <span class="sun-icon">☀️</span> Home
+                </a>
+                <h1 class="header-one">Welcome to Sunray, it's good to see you..</h1>
+                <p class="subtitle">Sunray is an interactive solar visualization tool.</p>
+                <p class="subtitle">Explore the sun's path and position. ✨</p>
+            </header>
+
+            <main class="main-content-area">
+                <aside class="controls-panel">
+                    <section class="input-section location-section">
+                        <h2 class="section-title">Location</h2>
+                        <div class="input-group">
+                            <input id="address" type="text" placeholder="Enter address or city"/>
+                            <div class="button-group">
+                                <button id="search-location" class="btn">Search</button>
+                                <button id="detect-location" class="btn">Use my location</button>
+                            </div>
+                            <div id="coordinates" class="coordinates-display">
+                                Lat: <span id="lat"></span>, Lon: <span id="lon"></span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="input-section timespan-section">
+                        <h2 class="section-title">Time Range</h2>
+                        <div class="input-group">
+                            <div class="time-inputs">
+                                <input type="time" id="time-from" value="06:00">
+                                <span class="txt">to</span>
+                                <input type="time" id="time-to" value="20:00">
+                            </div>
+                        </div>
+                    </section>
+                    <section class="input-section energy-section">
+                        <h2 class="section-title">Anzeigemodus</h2>
+                        <div class="mode-selector">
+                            <button class="mode-btn active" data-mode="day">Tag</button>
+                            <button class="mode-btn" data-mode="month">Monat</button>
+                            <button class="mode-btn" data-mode="year">Jahr</button>
+                        </div>
+                    </section>
+                </aside>
+
+                <section class="graph-panel">
+                    <div id="box"></div> <!-- JSXGraph board will render here -->
+                </section>
+            </main>
+
+            <script type="module" src="sunenergy.js"></script>
+            </body>
+</html>
