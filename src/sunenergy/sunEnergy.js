@@ -53,7 +53,7 @@ export async function drawEnergyDiagram(eventCoordinates) {
 
 
 
-    const board = JXG.JSXGraph.initBoard('energy-box', {
+    const board = JXG.JSXGraph.initBoard('box', {
         boundingbox: [
             minX - (xPadding*leftPaddingFactor) , // left bound
             maxY * vertScalFactor,                // top bound
