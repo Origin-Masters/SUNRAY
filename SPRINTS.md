@@ -1,5 +1,13 @@
 # Sprints
 (umgekehrt chronologisch zu führen)
+## KW 24-26
+
+### Aktuellen Stand
+
+### Feedback vom Auftraggeber
+
+### Zielsetzung
+
 ## KW 22-24
 
 ### Aktuellen Stand
@@ -17,7 +25,7 @@
 * Umsetzung einer Multi-Page-App mit klarer Seitenstruktur, z.B.:
   * Startseite mit Auswahl zwischen Sonnenpositions- und Sonnenenergie-Berechnung
   * Seite zur Sonnenpositionsbestimmung mit Eingabe von Koordinaten und Zeitintervall
-  * Seite zur Berechnung der Sonnenstrahlungsenergie mit Eingabe von Koordinaten, Zeitintervall und Radius
+  * Seite zur Berechnung der Sonnenstrahlungsenergie mit Eingabe von Koordinaten, Zeitintervall
 
 ## KW 20-22
 
