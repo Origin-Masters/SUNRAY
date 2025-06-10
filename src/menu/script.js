@@ -20,14 +20,14 @@ document.addEventListener('DOMContentLoaded', () => {
     if (sunPositionSlice) {
         sunPositionSlice.addEventListener('mouseenter', () => activateSlice(sunPositionSlice));
         sunPositionSlice.addEventListener('click', () => {
-            window.location.href = '/src/sunposition/sunposition.html';
+            window.location.href = '/src/sunenergy/sunenergy.html';
         });
     }
 
     if (sunEnergySlice) {
         sunEnergySlice.addEventListener('mouseenter', () => activateSlice(sunEnergySlice));
         sunEnergySlice.addEventListener('click', () => {
-            window.location.href = '/src/sunenergy/sunenergy.html';
+            window.location.href = '/src/sunposition/sunposition.html';
         });
     }
 
