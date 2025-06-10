@@ -1,7 +1,7 @@
 /* Photovoltaic Geographical Information System (PVGIS) Service */
 
 const API_URL_PREFIX = 'https://re.jrc.ec.europa.eu/api/';
-import {consumeResponse} from "./sun-nasa-jpl.js";
+import {consumeResponse} from "../sunposition/sun-nasa-jpl.js";
 
 
 const CORS_ANYWHERE = 'https://sunray.jpl-proxy.workers.dev';

@@ -6,7 +6,6 @@ export function parseCoordinate(line) {
     };
 }
 
-
 export function  makeTimeInstant(date){
     const yyyy = `${date.getFullYear()}`,
         mm = `${date.getMonth() + 1}`.padStart(2, '0') ,

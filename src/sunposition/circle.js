@@ -50,11 +50,6 @@ export function redraw(eventOrCoordinates) {
             anchorY: 'middle',
             cssStyle: 'font-weight: 900;'
         });
-
-
-
-
-
     }
 
     //console.log("Points coordinates:", sunPositions.map(p => [p.X(), p.Y()]));
@@ -213,4 +208,3 @@ export function redraw(eventOrCoordinates) {
     }
 }
 
-document.addEventListener("DOMContentLoaded", redraw);

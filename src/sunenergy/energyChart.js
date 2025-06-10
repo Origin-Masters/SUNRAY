@@ -1,7 +1,7 @@
-// src/sunenergy/sunEnergy.js
+// src/sunenergy/energyChart.js
 
 import JXG from 'jsxgraph';
-import { getDailyRadiation }from  "../sunposition/pvgisService.js";
+import { getDailyRadiation }from "./pvgisService.js";
 
 // Use the global JXG object instead of importing it
 export async function drawEnergyDiagram(eventCoordinates) {
