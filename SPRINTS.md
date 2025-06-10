@@ -3,10 +3,17 @@
 ## KW 24-26
 
 ### Aktuellen Stand
+(von Auftragnehmer ausgefüllt)
 
 ### Feedback vom Auftraggeber
+* Vite Build funktioniert nicht richtig. (Konfiguration von Projekt-Root anpassen, sieht Deploy in markov)
+* Refactory um die starke Kupplung von Daten Herunterladen und Daten Visualisierung zu trennen.
+  (Funktionen parametrisieren)
+* Die Möglichkeiten von JSXGraph ausschöpfen. (chart, Metapostcurve)
 
 ### Zielsetzung
+* Bugfix Vite-Build
+* (Weitere Zielsetzungen, von Auftragnehmer ausgefüllt...)
 
 ## KW 22-24
 
