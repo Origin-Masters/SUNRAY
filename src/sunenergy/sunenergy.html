@@ -2,32 +2,71 @@
             <html lang="en">
             <head>
                 <meta charset="UTF-8">
-                <title>Sun Energy Diagram</title>
-                <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jsxgraph/distrib/jsxgraph.css" />
-
-                <style>
-                    #energy-box {
-                        width: 600px;
-                        height: 600px;
-                        margin: 20px auto;
-                    }
-                    h1 {
-                        text-align: center;
-                        color: #ff7700;
-                    }
-                </style>
+                <title>Sun ☀️ Energy Diagram</title>
+                <link rel="stylesheet" href="style.css" />
             </head>
+            <body>
             <header>
                 <a href="../../index.html" class="return-home-link">
-                    <span class="sun-icon">☀️</span> Return Home
+                    <span class="sun-icon">☀️</span> Home
                 </a>
                 <h1 class="header-one">Welcome to Sunray, it's good to see you..</h1>
                 <p class="subtitle">Sunray is an interactive solar visualization tool.</p>
                 <p class="subtitle">Explore the sun's path and position. ✨</p>
             </header>
-            <body>
-                <h1>Solar Energy Throughout the Day</h1>
-                <div id="energy-box"></div>
-                <script type="module" src="sunEnergy.js"></script>
+
+            <main class="main-content-area">
+                <aside class="controls-panel">
+                    <section class="input-section location-section">
+                        <h2 class="section-title">Location</h2>
+                        <div class="input-group">
+                            <input id="address" type="text" placeholder="Enter address or city"/>
+                            <div class="button-group">
+                                <button id="search-location" class="btn">Search</button>
+                                <button id="detect-location" class="btn">Use my location</button>
+                            </div>
+                            <div id="coordinates" class="coordinates-display">
+                                Lat: <span id="lat"></span>, Lon: <span id="lon"></span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="input-section timespan-section">
+                        <h2 class="section-title">Time Range</h2>
+                        <div class="input-group">
+                            <div class="time-inputs">
+                                <input type="time" id="time-from" value="06:00">
+                                <span class="txt">to</span>
+                                <input type="time" id="time-to" value="20:00">
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="input-section azimuth-section">
+                        <h2 class="section-title">Sun Position</h2>
+                        <div class="input-group">
+                            <div class="field-row">
+                                <label for="azimuth">Azimuth:</label>
+                                <input id="azimuth" type="number"/>
+                            </div>
+                            <div class="field-row">
+                                <label for="altitude">Altitude:</label>
+                                <input id="altitude" type="number"/>
+                            </div>
+                            <button id="ok" class="btn">Konvertierung</button>
+                            <div class="result-display">
+                                <span class="txt">(X,Y) = </span>
+                                <span id="result"></span>
+                            </div>
+                        </div>
+                    </section>
+                </aside>
+
+                <section class="graph-panel">
+                    <div id="box"></div> <!-- JSXGraph board will render here -->
+                </section>
+            </main>
+
+            <script type="module" src="sunEnergy.js"></script>
             </body>
-            </html>
+</html>
