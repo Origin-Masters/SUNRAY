@@ -3,8 +3,11 @@
 ## KW 24-26
 
 ### Aktuellen Stand
-(von Auftragnehmer ausgefüllt)
-
+* API für Sonnenstrahlungsenergie integriert
+* Responsive Design verbessert
+* Multi-Page-App-Struktur implementiert
+* opteimierte Skalar-Markierungen
+* 
 ### Feedback vom Auftraggeber
 * Vite Build funktioniert nicht richtig. (Konfiguration von Projekt-Root anpassen, sieht Deploy in markov)
 * Refactory um die starke Kupplung von Daten Herunterladen und Daten Visualisierung zu trennen.
@@ -13,7 +16,9 @@
 
 ### Zielsetzung
 * Bugfix Vite-Build
-* (Weitere Zielsetzungen, von Auftragnehmer ausgefüllt...)
+* Refactoring der Datenverarbeitung und Visualisierung
+* JSXgraph Funktionen erweitern
+* vue integrieren
 
 ## KW 22-24
 
