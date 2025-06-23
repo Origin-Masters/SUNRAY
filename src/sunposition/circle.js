@@ -1,44 +1,34 @@
-// src/circle.js
+// src/sunposition/circle.js
 import JXG from 'jsxgraph';
 import {convertCoordination, toRad} from "./jpl";
 
-export function redraw(eventOrCoordinates) {
+// Sample Data: [azimuth in degrees, altitude, time string]
+const SAMPLE_DATA = [
+    [105, 10, '07:44'],
+    [108, 15, '08:00'],
+    [120, 25, '10:00'],
+    [150, 35, '12:00'],
+    [195, 40, '14:00'],
+    [225, 35, '16:00'],
+    [255, 25, '18:00'],
+    [258, 20, '18:53']
+];
 
-
-    // Sample Daten: [azimuth in Grad, Höhe, UhrZeit]
-    const sampleDaten = [
-        [105, 10, '07:44'],
-        [108, 15, '08:00'],
-        [120, 25, '10:00'],
-        [150, 35, '12:00'],
-        [195, 40, '14:00'],
-        [225, 35, '16:00'],
-        [255, 25, '18:00'],
-        [258, 20, '18:53']
-    ];
-
-    const theData = Array.isArray(eventOrCoordinates) ? eventOrCoordinates : sampleDaten;
-
-    const board = JXG.JSXGraph.initBoard('box', {
-        boundingbox: [-1.5, 1.5, 1.5, -1.5],
-        axis: false,
-        showNavigation: true,
-        keepaspectratio: true // Add this line
-    });
-
-    // sun position array
+/**
+ * Draws the sun's path, points, and time labels.
+ * @param {JXG.Board} board - The JSXGraph board instance.
+ * @param {Array<Array<number|string>>} sunData - The sun position data.
+ */
+function drawSunPath(board, sunData) {
     const sunPositions = [];
-
-    // Create points on the circle
-    for (const data of theData) {
+    for (const data of sunData) {
         const {x, y} = convertCoordination({azimuth: data[0], altitude: data[1]});
         const point = board.create('point', [x, y], {name: '', fixed: true});
         sunPositions.push(point);
 
-        // after creating each point
-        // euclidean norm (length) of the vector (x, y)
+        // Calculate label position to be outside the point
         const length = Math.sqrt(x * x + y * y);
-        const offset = 0.1;                     // adjust this value for more/less spacing
+        const offset = 0.1; // Adjust for more/less spacing
         const labelX = (x / length) * (length + offset);
         const labelY = (y / length) * (length + offset);
 
@@ -51,109 +41,69 @@ export function redraw(eventOrCoordinates) {
             cssStyle: 'font-weight: 900;'
         });
     }
-
-    //console.log("Points coordinates:", sunPositions.map(p => [p.X(), p.Y()]));
-
-    // Create a line connecting all points
+    // Draw a spline connecting all sun positions.
     board.create('cardinalspline', [sunPositions, 0.5, 'uniform'], {
         strokeColor: 'red',
         strokeWidth: 2,
         highlight: true,
         fixed: true
     });
+}
 
-
-    const center = board.create('point', [0, 0], {
-        name: 'Observer',
-        fixed: true
-    });
-    // Create circle with fixed radius of 1
-    board.create('circle', [center, 1], {
-        strokeColor: 'blue',
-        fixed: true
-    });
-
-
-
-    // Draw concentric altitude circles at specific altitude values
+/**
+ * Draws concentric circles for altitude levels.
+ * @param {JXG.Board} board - The JSXGraph board instance.
+ */
+function drawAltitudeCircles(board) {
     const altitudes = [10, 20, 30, 40, 50, 60, 70, 80];
+    const altRadius = (altitude) => Math.cos(toRad(altitude));
 
-    function altRadius(altitude) {
-        // Radius is 1 at horizon -> alt. 0
-        // Radius is 0 at center -> alt. 90
-        return Math.cos(toRad(altitude));
-    }
-
-    // Draw the altitude circles
     altitudes.forEach(altitude => {
         const radius = altRadius(altitude);
-
-        // create each circle from center to radius
         board.create('circle', [[0, 0], radius], {
             strokeColor: '#eb4ad8',
             strokeWidth: 1,
             dash: 2,
             fixed: true
         });
-
-
-
-
-
-
-        board.create('text',
-            [0.05, -radius, altitude + '°' ],
-
-            {
+        board.create('text', [0.05, -radius, `${altitude}°`], {
             fontSize: 10,
             fixed: true,
             anchorX: 'left',
             cssStyle: 'font-weight: bold'
         });
     });
+}
 
+/**
+ * Draws compass direction labels (N, E, S, W).
+ * @param {JXG.Board} board - The JSXGraph board instance.
+ */
+function drawCompassLabels(board) {
+    const labelStyle = {fontSize: 18, cssStyle: 'font-weight: bold', fixed: true};
+    board.create('text', [0, 1.15, 'N'], labelStyle);
+    board.create('text', [1.2, 0.05, 'E'], labelStyle);
+    board.create('text', [0, -1.15, 'S'], labelStyle);
+    board.create('text', [-1.2, 0.05, 'W'], labelStyle);
+}
 
-
-    // static labels (N, E, S, W)
-
-    board.create('text', [0, 1.15, 'N'], {
-        fontSize: 18,
-        cssStyle: 'font-weight: bold', fixed: true
-    });
-    board.create('text', [1.2, 0.05, 'E'], {
-        fontSize: 18,
-        cssStyle: 'font-weight: bold', fixed: true
-    });
-    board.create('text', [0, -1.15, 'S'], {
-        fontSize: 18,
-        cssStyle: 'font-weight: bold', fixed: true
-    });
-    board.create('text', [-1.2, 0.05, 'W'], {
-        fontSize: 18,
-        cssStyle: 'font-weight: bold', fixed: true
-    });
-
-
+/**
+ * Draws tick marks and labels for azimuth angles.
+ * @param {JXG.Board} board - The JSXGraph board instance.
+ */
+function drawAzimuthTicks(board) {
     // Draw tick marks and angle labels every 15 degrees
     for (let angle = 0; angle < 360; angle += 15) {
+        const rad = toRad(angle);
+        const sinRad = Math.sin(rad);
+        const cosRad = Math.cos(rad);
 
-        const rad = toRad(angle)
+        // Tick mark points (inside and outside the main circle)
+        const x1 = 0.95 * sinRad;
+        const y1 = 0.95 * cosRad;
+        const x2 = 1.05 * sinRad;
+        const y2 = 1.05 * cosRad;
 
-        // calculate two points for tick mark
-        // tick-mark points are both inside and outside the circle
-        // multiplying by 0.95 and 1.05
-        // to be slightly inside or outside
-
-
-        // x coordninate of point on UC
-        const x1 = 0.95 * Math.sin(rad);
-        // y coordninate of point on UC
-        const y1 = 0.95 * Math.cos(rad);
-        const x2 = 1.05 * Math.sin(rad);
-        const y2 = 1.05 * Math.cos(rad);
-
-        // Draw tick mark
-        // [x1, y1] and [x2, y2] represent two points
         board.create('line', [[x1, y1], [x2, y2]], {
             straightFirst: false,
             straightLast: false,
@@ -162,11 +112,9 @@ export function redraw(eventOrCoordinates) {
             fixed: true
         });
 
-
-        // Place angle label slightly farther out, 15 % from UC
-        const labelX = 1.15 * Math.sin(rad);
-        const labelY = 1.15 * Math.cos(rad);
-
+        // Place angle label slightly farther out
+        const labelX = 1.15 * sinRad;
+        const labelY = 1.15 * cosRad;
         board.create('text', [labelX, labelY, `${angle}°`], {
             fontSize: 10,
             fixed: true,
@@ -174,15 +122,19 @@ export function redraw(eventOrCoordinates) {
             anchorY: 'middle'
         });
     }
+}
 
+/**
+ * Draws reference lines and markers from the center for azimuth.
+ * @param {JXG.Board} board - The JSXGraph board instance.
+ */
+function drawAzimuthReferenceLines(board) {
+    // Draw a small marker and a line from the center every 5 degrees
     for (let angle = 0; angle < 360; angle += 5) {
         const rad = toRad(angle);
-
-        // Marker position on the unit circle
         const x = Math.sin(rad);
         const y = Math.cos(rad);
 
-        // Draw a small marker (point) at each 5-degree position
         board.create('point', [x, y], {
             name: '',
             size: 1,
@@ -191,7 +143,6 @@ export function redraw(eventOrCoordinates) {
             showInfobox: false
         });
 
-        // Draw a line from the center to the marker
         board.create('line', [[0, 0], [x, y]], {
             straightFirst: false,
             straightLast: false,
@@ -199,12 +150,40 @@ export function redraw(eventOrCoordinates) {
             strokeColor: '#cccccc',
             fixed: true
         });
-
-
-
-
-
-
     }
 }
 
+/**
+ * Redraws the entire sun position chart.
+ * Data handling and display logic are separated.
+ * All drawing operations are encapsulated within this function.
+ * @param {Array<Array<number|string>>} [eventOrCoordinates] - The data to plot.
+ * If not provided, sample data will be used.
+ */
+export function redraw(eventOrCoordinates) {
+
+    // --- Data Provisioning ---
+    // Use provided data or fall back to sample data.
+    const dataToDisplay = Array.isArray(eventOrCoordinates) ? eventOrCoordinates : SAMPLE_DATA;
+
+    // --- Board Initialization ---
+    const board = JXG.JSXGraph.initBoard('box', {
+        boundingbox: [-1.5, 1.5, 1.5, -1.5],
+        axis: false,
+        showNavigation: true,
+        keepaspectratio: true
+    });
+
+    // --- Main Drawing Execution ---
+
+    // Draw the main components of the chart
+    drawSunPath(board, dataToDisplay);
+    drawAltitudeCircles(board);
+    drawCompassLabels(board);
+    drawAzimuthTicks(board);
+    drawAzimuthReferenceLines(board);
+
+    // Draw the observer point and the main circle (horizon)
+    const center = board.create('point', [0, 0], {name: 'Observer', fixed: true});
+    board.create('circle', [center, 1], {strokeColor: 'blue', fixed: true});
+}
