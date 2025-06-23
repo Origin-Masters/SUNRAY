@@ -66,57 +66,29 @@ export async function drawEnergyDiagram(eventCoordinates) {
 
     });
 
-    // Create bars for each data point
-    const barWidth = 0.5; // Width of each bar
+    // extract X, Y, Labels from theData
+    const xData = theData.map(p => p[0]);
+    const yData = theData.map(p => p[1]);
 
-    // each x is the center of the bar
-    // bar spans from 0 to y value
-
-    for (const point of theData) {
-        const x = point[0];                 // x value (time in hours)
-        const y = point[1];                 // y value (energy)
-        const label = point[2];             // label (time )
-
-        // Create bar as a polygon
-        const bar = board.create('polygon', [
+    const labels = yData.map(p => p.toFixed(2)); // format Y values to 2 decimal places
 
 
-            // 4 Points to create a rectangle
-            [x - barWidth/2, 0],
-            [x - barWidth/2, y],
-            [x + barWidth/2, y],
-            [x + barWidth/2, 0]
+    const chart = board.create('chart', yData, {
+        // bar expects one dimensional Y-Value Array
 
-        ], {
-            fillColor: '#ff7700',
-            fillOpacity: 0.7,
-            borders: {
-                strokeColor: '#ff5500',
-                strokeWidth: 2
-            },
-            vertices: {
-                visible: true,
-                fixed: true
-            }
-        });
-
-        // Add label for each bar
-        board.create('text', [x, y + 0.05, label], {
-            anchorX: 'middle',
-            anchorY: 'bottom',
+        chartStyle: 'bar',
+        x : xData,
+        width: 0.8,
+        labels: labels,
+        fillColor: '#DF4917',
+        label: {
             fontSize: 12,
-            fixed: true
-        });
-
-        // Add value label
-        board.create('text', [x, y/2, y.toFixed(2)], {
+            display: 'internal',
             anchorX: 'middle',
-            anchorY: 'middle',
-            fontSize: 12,
-            color: 'white',
-            fixed: true
-        });
-    }
+            rotate: 0
+        }
+    });
+
 
     return board;
 }
