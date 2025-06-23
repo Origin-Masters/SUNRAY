@@ -5,19 +5,31 @@ import { getDailyRadiation }from "./pvgisService.js";
 
 // Use the global JXG object instead of importing it
 export async function drawEnergyDiagram(eventCoordinates) {
-    // Sample data remains the same
+
+
+    // Sample data for testing
     const sampleData = [
-        [7.73, 0.05, '07:44'],
-        [8.00, 0.12, '08:00'],
-        [10.00, 0.55, '10:00'],
-        [12.00, 0.85, '12:00'],
-        [14.00, 0.78, '14:00'],
-        [16.00, 0.45, '16:00'],
-        [18.00, 0.15, '18:00'],
-        [18.88, 0.03, '18:53']
+        [6, 0.02, '06:00'],
+        [7, 0.10, '07:00'],
+        [8, 0.25, '08:00'],
+        [9, 0.45, '09:00'],
+        [10, 0.65, '10:00'],
+        [11, 0.80, '11:00'],
+        [12, 0.90, '12:00'],
+        [13, 0.95, '13:00'], // Peak energy generation
+        [14, 0.88, '14:00'],
+        [15, 0.75, '15:00'],
+        [16, 0.55, '16:00'],
+        [17, 0.35, '17:00'],
+        [18, 0.15, '18:00'],
+        [19, 0.05, '19:00'],
+        [20, 0.01, '20:00']
     ];
 
-    //const theData = Array.isArray(eventCoordinates) ? eventCoordinates : sampleData;
+
+
+
+   // const theData = Array.isArray(eventCoordinates) ? eventCoordinates : sampleData;
     const theData = await getDailyRadiation(6.995968,49.240474,new Date().getMonth()+1,'06','21');
     console.log(theData);
     // Initialize the board
@@ -63,8 +75,8 @@ export async function drawEnergyDiagram(eventCoordinates) {
         grid: true,
         showNavigation: true,
         showCopyright: false ,
-
     });
+
 
     // extract X, Y, Labels from theData
     const xData = theData.map(p => p[0]);
