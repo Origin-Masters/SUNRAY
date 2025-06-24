@@ -1,4 +1,4 @@
-import { getHourlyRadiation, getMonthlyRadiation, getYearlyRadiation } from './pvgisService.js';
+ //import { getHourlyRadiation, getMonthlyRadiation, getYearlyRadiation } from './pvgisService.js';
 import { drawEnergyDiagram } from './energyChart.js';
 // Import the location handlers
 import { handleAddressSearch, handleDetectLocation } from '../sunposition/locationService.js';
@@ -48,22 +48,26 @@ async function handleModeButtonClick(event, modeButtons) {
         switch (selectedMode) {
             case 'day':
                 // For 'daily', we get hourly radiation for the current day.
-                data = await getHourlyRadiation(lon, lat, today, 0, 23);
+                console.log("day mode selected");
+                //TODO
                 break;
             case 'month':
                 // For 'monthly', we get the average daily radiation for the current month.
-                data = await getMonthlyRadiation(lon, lat, today.getFullYear(), today.getMonth() + 1);
+                console.log("month mode selected");
+                // TODO
                 break;
             case 'year':
                 // For 'yearly', we get the average monthly radiation for the current year.
-                data = await getYearlyRadiation(lon, lat, today.getFullYear());
-                break;
+                console.log("year mode selected");
+                //TODO
+                 break;
             default:
                 console.error('Unknown mode:', selectedMode);
                 return;
         }
         // Redraw the diagram with the new data and the selected mode for context.
-        drawEnergyDiagram(data, selectedMode);
+        //TODO
+        //drawEnergyDiagram(data, selectedMode);
     } catch (error) {
         console.error(`Failed to fetch ${selectedMode} radiation data:`, error);
         alert(`Could not load data for ${selectedMode} view. Please try again later.`);
