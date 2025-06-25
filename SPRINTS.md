@@ -1,13 +1,36 @@
 # Sprints
 (umgekehrt chronologisch zu führen)
+
+## KW 26-28
+
+### Aktuellen Stand
+(Ausgefüllt von Auftragnehmer)
+
+### Feedback vom Auftraggeber
+
+* Vite Build funktioniert noch nicht, jedoch der Grund und eine Lösung sind gefunden.
+* Die Hauptseite `index.html` kann man besser mit CSS gestalten als mit JS. 
+  (Sowohl Link und Hover-Effects(= Mouse Enter) kann man mit CSS realisieren)
+* Energie API funktioniert noch nicht
+
+### Zielsetzung
+
+* Bugfix von Vite Build
+* Energie API finalisieren
+* Dokument
+* Branches in Repo klar definieren: 
+  * `master` = ready to deploy
+  * `sprints` = Sprint Feedback, wird id.R von Auftragsgeber genutzt um Sprints zu aktualisieren, entkoppeln von Entwicklungsschritten. 
+
+
 ## KW 24-26
 
 ### Aktuellen Stand
 * API für Sonnenstrahlungsenergie integriert
 * Responsive Design verbessert
 * Multi-Page-App-Struktur implementiert
-* opteimierte Skalar-Markierungen
-* 
+* optimierte Skalar-Markierungen
+ 
 ### Feedback vom Auftraggeber
 * Vite Build funktioniert nicht richtig. (Konfiguration von Projekt-Root anpassen, sieht Deploy in markov)
 * Refactory um die starke Kupplung von Daten Herunterladen und Daten Visualisierung zu trennen.
