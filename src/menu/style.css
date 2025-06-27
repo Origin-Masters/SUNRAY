@@ -1,88 +1,122 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap');
+
+:root {
+    --main-bg-color: #121212;
+    --text-color: #e0e0e0;
+    --accent-color: #ff7700;
+    --menu-bg-color: rgba(28, 28, 28, 0.85);
+    --border-color: rgba(255, 255, 255, 0.1);
+    --shadow-color: rgba(0, 0, 0, 0.5);
+    --slice-overlay-hover-color: rgba(0, 0, 0, 0.25);
+    --slice-overlay-inactive-color: rgba(0, 0, 0, 0.7);
+    --border-radius: 12px;
+    --transition-duration: 2.4s;
+    --transition-timing: cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
 body, html {
     margin: 0;
     padding: 0;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     height: 100%;
-    overflow: hidden; /* Prevents scrollbars from the page itself */
-    background-color: #1a1a1a; /* Dark background for a modern feel */
-    color: #ffffff;
+    background-color: var(--main-bg-color);
+    color: var(--text-color);
+    overflow-x: hidden;
 }
 
+/* --- Desktop Menu --- */
 .menu {
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 15px 40px;
-    background-color: rgba(0, 0, 0, 0.7);
-    backdrop-filter: blur(5px); /* Frosted glass effect for the menu */
-    color: white;
+    background-color: var(--menu-bg-color);
+    backdrop-filter: blur(10px);
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     z-index: 1000;
     box-sizing: border-box;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid var(--border-color);
 }
 
 .menu .logo {
     font-size: 1.8em;
-    font-weight: bold;
+    font-weight: 700;
     letter-spacing: 1px;
+    color: var(--text-color);
+    text-shadow: 0 0 8px var(--accent-color);
+    transition: text-shadow 0.3s ease-in-out;
 }
 
-.menu ul {
+.menu .logo:hover {
+    text-shadow: 0 0 16px rgba(255, 199, 0, 0.8);
+}
+
+.menu-links {
     list-style: none;
     display: flex;
     margin: 0;
     padding: 0;
 }
 
-.menu ul li {
-    margin-left: 25px;
+.menu-links li {
+    margin-left: 30px;
 }
 
-.menu ul li a {
+.menu-links li a {
     text-decoration: none;
-    color: #f0f0f0;
+    color: var(--text-color);
     font-size: 1em;
     font-weight: 500;
-    transition: color 0.3s ease, transform 0.3s ease;
+    transition: color 0.3s ease;
     display: inline-block;
+    position: relative;
+    padding-bottom: 4px;
 }
 
-.menu ul li a:hover {
-    color: #00aaff; /* Accent color */
-    transform: translateY(-2px);
+.menu-links li a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--accent-color);
+    transition: width 0.3s ease;
 }
 
+.menu-links li a:hover {
+    color: var(--accent-color);
+}
+
+.menu-links li a:hover::after {
+    width: 100%;
+}
+
+.menu-toggle, .menu-icon {
+    display: none;
+}
+
+/* --- Desktop Slices --- */
 .search-container {
     display: flex;
-    flex-direction: row; /* Slices are arranged horizontally */
-    height: calc(100vh - 60px); /* Adjust height to account for menu */
-    margin-top: 60px; /* Push content below fixed menu */
+    height: 100vh;
     width: 100%;
-    padding: 10px; /* Add some padding to the container for spacing */
+    padding: 80px 10px 10px 10px;
     box-sizing: border-box;
 }
 
 .slice-link {
-    flex: 1; /* Each link takes equal space initially */
+    flex: 1;
     text-decoration: none;
     color: inherit;
     display: flex;
     margin: 0 5px;
-    border-radius: 15px;
-    overflow: hidden; /* Clips the slice background to the rounded corners */
-    transition: flex 1s ease-in-out;
-}
-
-.slice-link:first-child {
-    margin-left: 0;
-}
-
-.slice-link:last-child {
-    margin-right: 0;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    transition: flex var(--transition-duration) var(--transition-timing);
 }
 
 .slice {
@@ -91,24 +125,24 @@ body, html {
     background-size: cover;
     background-position: center;
     position: relative;
-    overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
-    box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
-    transition: box-shadow 1s ease-in-out;
+    box-shadow: 0 4px 20px var(--shadow-color);
+    transition: transform 0.4s var(--transition-timing);
 }
 
-.slice::before { /* Overlay for text readability and darkening effect */
+#slice1 { background-image: url('./images/Sonnenenergie.jpg'); }
+#slice2 { background-image: url('./images/solarpath.jpg'); }
+#slice3 { background-image: url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80'); }
+
+.slice::before {
     content: "";
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.45);
-    transition: background-color 1s ease-in-out;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 40%);
+    transition: background-color var(--transition-duration) var(--transition-timing);
     z-index: 1;
 }
 
@@ -116,119 +150,158 @@ body, html {
     position: relative;
     z-index: 2;
     padding: 20px;
-    transition: transform 1s ease-in-out, opacity 1s ease-in-out;
+    transition: transform var(--transition-duration) var(--transition-timing), opacity var(--transition-duration) var(--transition-timing);
+    width: 100%;
 }
 
 .slice .content h2 {
-    font-size: 3em;
-    margin-bottom: 10px;
-    text-shadow: 0 0 15px rgba(0,0,0,0.8);
+    font-size: 2.5em;
+    margin-bottom: 5px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.8);
     font-weight: 700;
-    letter-spacing: 0.5px;
+    color: var(--text-color);
+    transition: color 0.5s ease-in-out 0.2s; /* Slower, delayed color transition */
 }
 
 .slice .content p {
-    font-size: 1.3em;
-    text-shadow: 0 0 10px rgba(0,0,0,0.7);
+    font-size: 1.1em;
+    text-shadow: 0 1px 8px rgba(0,0,0,0.7);
     font-weight: 400;
-    opacity: 0.9;
+    opacity: 0;
+    transform: translateY(20px);
+    color: var(--text-color);
+    /* Added color to the transition property */
+    transition: opacity 0.4s ease 0.2s, transform 0.4s ease 0.2s, color 0.4s ease 0.2s;
 }
 
-/* Pure CSS Hover Effects */
-.search-container:hover .slice-link:not(:hover) {
-    flex: 0.4;
+/* --- Desktop Hover Effects --- */
+.search-container:hover .slice-link:not(:hover) { flex: 0.5; }
+.search-container:hover .slice-link:not(:hover) .slice::before { background-color: var(--slice-overlay-inactive-color); }
+.search-container:hover .slice-link:not(:hover) .content { transform: scale(0.9); opacity: 0.7; }
+
+.slice-link:hover { flex: 3; }
+.slice-link:hover .slice { box-shadow: 0 10px 40px var(--shadow-color); }
+.slice-link:hover .slice::before { background-color: var(--slice-overlay-hover-color); }
+.slice-link:hover .content { transform: scale(1.05); }
+.slice-link:hover .content h2 { color: var(--accent-color); }
+.slice-link:hover .content p {
+    opacity: 1;
+    transform: translateY(0);
+    color: #c0c0c0; /* Subtler color for the paragraph on hover */
 }
 
-.search-container:hover .slice-link:not(:hover) .slice {
-    box-shadow: 0 0 10px rgba(0,0,0,0.2);
-}
-
-.search-container:hover .slice-link:not(:hover) .slice::before {
-    background-color: rgba(0, 0, 0, 0.75);
-}
-
-.search-container:hover .slice-link:not(:hover) .slice .content {
-    opacity: 0.6;
-    transform: scale(0.85);
-}
-
-.slice-link:hover {
-    flex: 2.2;
-}
-
-.slice-link:hover .slice {
-    box-shadow: 0 0 30px rgba(0,0,0,0.5);
-}
-
-.slice-link:hover .slice::before {
-    background-color: rgba(0, 0, 0, 0.25);
-}
-
-.slice-link:hover .slice .content {
-    transform: scale(1.05);
-}
-
-/* Responsive adjustments */
+/* --- Responsive Adjustments (Mobile) --- */
 @media (max-width: 768px) {
-    .menu {
-        flex-direction: column;
-        align-items: center;
-        padding: 15px 20px;
-    }
-    .menu .logo {
-        margin-bottom: 10px;
-    }
-    .menu ul {
-        flex-direction: column;
-        align-items: center;
-        width: 100%;
-    }
-    .menu ul li {
-        margin-left: 0;
-        margin-bottom: 10px;
-        width: 100%;
-        text-align: center;
+    body, html {
+        overflow-y: auto;
     }
 
+    .menu { padding: 15px 20px; }
+
+    /* Hamburger Menu Icon */
+    .menu-icon {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-around;
+        width: 40px;
+        height: 25px;
+        cursor: pointer;
+        z-index: 1002;
+    }
+    .menu-icon span {
+        display: block;
+        width: 100%;
+        height: 3px;
+        background-color: var(--text-color);
+        border-radius: 3px;
+        transition: all 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    }
+    .menu-toggle { display: none; }
+
+    /* Hamburger Menu Links */
+    .menu-links {
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 100%;
+        height: 100vh;
+        background-color: var(--main-bg-color);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transform: translateX(100%);
+        transition: transform 0.4s ease-in-out;
+    }
+    .menu-links li {
+        margin: 40px 0; /* Increased vertical spacing */
+        transform: translateX(50px);
+        opacity: 0;
+        transition: transform 0.4s ease, opacity 0.4s ease;
+    }
+    .menu-links li a { font-size: 2.2em; } /* Increased font size */
+
+    /* Hamburger Menu Open State */
+    .menu-toggle:checked ~ .menu-links { transform: translateX(0); }
+    .menu-toggle:checked ~ .menu-links li {
+        transform: translateX(0);
+        opacity: 1;
+        transition-delay: 0.2s;
+    }
+    .menu-toggle:checked ~ .menu-icon span:nth-child(1) { transform: rotate(45deg) translate(5px, 6px); }
+    .menu-toggle:checked ~ .menu-icon span:nth-child(2) { opacity: 0; }
+    .menu-toggle:checked ~ .menu-icon span:nth-child(3) { transform: rotate(-45deg) translate(5px, -6px); }
+
+    /* Mobile Slice Layout */
     .search-container {
-        flex-direction: column; /* Stack slices vertically on smaller screens */
+        flex-direction: column;
         height: auto;
-        min-height: calc(100vh - 120px); /* Adjust height if menu becomes taller */
-        margin-top: 120px; /* Adjust margin if menu becomes taller */
-        padding: 10px 5px; /* Adjust padding for vertical layout */
+        padding: 80px 10px 10px;
     }
-
     .slice-link {
-        margin: 5px 0; /* Adjust margin for vertical stacking */
-        min-height: 150px; /* Give a minimum height to vertical slices */
-    }
-
-    .slice-link:first-child, .slice-link:last-child {
-        margin-left: 0;
-        margin-right: 0;
-    }
-
-    .slice .content h2 {
-        font-size: 2em;
+        flex: none; /* Disable desktop flex behavior */
+        width: 100%;
+        height: 30vh; /* Fixed height for mobile */
+        margin: 8px 0;
+        transition: none; /* Disable all transitions on the link */
     }
     .slice .content p {
-        font-size: 1em;
+        opacity: 1; /* Make paragraph visible by default on mobile */
+        transform: translateY(0);
+        transition: none; /* Disable transition for mobile */
     }
+    .slice .content h2 { font-size: 2em; }
+    .slice .content p { font-size: 1em; }
 
-    /* Adjust hover flex values for vertical layout */
-    .search-container:hover .slice-link:not(:hover) {
-        flex: 0.5;
-    }
+    /* --- Disable Desktop Hover Effects on Mobile --- */
+    .search-container:hover .slice-link:not(:hover),
     .slice-link:hover {
-        flex: 2;
+        flex: none;
+    }
+    .search-container:hover .slice-link:not(:hover) .content,
+    .slice-link:hover .content {
+        transform: none;
+        opacity: 1;
+    }
+    .slice-link:hover .slice {
+        box-shadow: 0 4px 20px var(--shadow-color); /* Reset to default shadow */
+    }
+    .slice-link:hover .slice::before {
+        background-color: transparent;
+    }
+    .slice-link:hover .content p {
+        opacity: 1;
+        transform: none;
+        color: var(--text-color); /* Keep paragraph color static on mobile */
+    }
+    .slice-link:hover .content h2 {
+        color: var(--text-color); /* Keep title color static on mobile */
     }
 }
 
 @media (max-width: 480px) {
-    .slice .content h2 {
-        font-size: 1.6em;
+    .slice-link {
+        height: 25vh; /* Adjusted fixed height for smaller screens */
     }
-    .slice .content p {
-        font-size: 0.9em;
-    }
+    .slice .content h2 { font-size: 1.6em; }
+    .slice .content p { font-size: 0.9em; }
 }

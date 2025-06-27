@@ -4,12 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sunray ☀️</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./menu/style.css">
 </head>
 <body>
 <nav class="menu">
     <div class="logo">Sunray</div>
-    <ul>
+    <input type="checkbox" id="menu-toggle" class="menu-toggle">
+    <label for="menu-toggle" class="menu-icon">
+        <span></span>
+        <span></span>
+        <span></span>
+    </label>
+    <ul class="menu-links">
         <li><a href="/">Home</a></li>
         <li><a href="./sunposition/sunpath.html">Sun Path</a></li>
         <li><a href="./sunenergy/sunenergy.html">Sun Energy</a></li>
@@ -18,26 +27,26 @@
 
 <main class="search-container">
     <a href="./sunenergy/sunenergy.html" class="slice-link">
-        <div class="slice" id="slice1" style="background-image: url('./menu/images/Sonnenenergie.jpg');">
+        <div class="slice" id="slice1">
             <div class="content">
-                <h2>Sun energy</h2>
-                <p>Hover to expand and explore.</p>
+                <h2>Solar Energy</h2>
+                <p>Discover the potential of solar energy.</p>
             </div>
         </div>
     </a>
     <a href="./sunposition/sunpath.html" class="slice-link">
-        <div class="slice" id="slice2" style="background-image: url('./menu/images/solarpath.jpg');">
+        <div class="slice" id="slice2">
             <div class="content">
-                <h2>Sun path</h2>
-                <p>Discover new possibilities.</p>
+                <h2>Sun Path</h2>
+                <p>Track the sun's path at your location.</p>
             </div>
         </div>
     </a>
     <a href="#" class="slice-link">
-        <div class="slice" id="slice3" style="background-image: url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80');">
+        <div class="slice" id="slice3">
             <div class="content">
-                <h2>Coming Soon</h2>
-                <p>Your journey starts here.</p>
+                <h2>Landscapes</h2>
+                <p>Explore breathtaking, sunlit landscapes.</p>
             </div>
         </div>
     </a>
