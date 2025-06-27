@@ -66,30 +66,38 @@ body, html {
     box-sizing: border-box;
 }
 
+.slice-link {
+    flex: 1; /* Each link takes equal space initially */
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    margin: 0 5px;
+    border-radius: 15px;
+    overflow: hidden; /* Clips the slice background to the rounded corners */
+    transition: flex 1s ease-in-out;
+}
+
+.slice-link:first-child {
+    margin-left: 0;
+}
+
+.slice-link:last-child {
+    margin-right: 0;
+}
+
 .slice {
-    flex: 1; /* Each slice takes equal space initially */
+    width: 100%;
+    height: 100%;
     background-size: cover;
     background-position: center;
     position: relative;
-    overflow: hidden; /* Important for border-radius to clip background */
+    overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
-    cursor: pointer;
-    transition: flex 1s ease-in-out, box-shadow 1s ease-in-out, border-radius 0.5s ease-in-out;
-    height: 100%;
-    box-shadow: 0 0 15px rgba(0, 0, 0, 0.3); /* Slightly softer default shadow */
-    border-radius: 15px; /* Rounded corners for slices */
-    margin: 0 5px; /* Add small margin between slices */
-}
-
-.slice:first-child {
-    margin-left: 0;
-}
-
-.slice:last-child {
-    margin-right: 0;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+    transition: box-shadow 1s ease-in-out;
 }
 
 .slice::before { /* Overlay for text readability and darkening effect */
@@ -102,7 +110,6 @@ body, html {
     background-color: rgba(0, 0, 0, 0.45);
     transition: background-color 1s ease-in-out;
     z-index: 1;
-    border-radius: inherit; /* Ensure overlay also gets rounded corners */
 }
 
 .slice .content {
@@ -127,36 +134,39 @@ body, html {
     opacity: 0.9;
 }
 
-/* Hover effects activated by JavaScript */
-.search-container.hover-active .slice:not(.active) {
+/* Pure CSS Hover Effects */
+.search-container:hover .slice-link:not(:hover) {
     flex: 0.4;
-    box-shadow: 0 0 10px rgba(0,0,0,0.2); /* Softer shadow for non-active */
-    border-radius: 10px; /* Slightly less rounded when shrunk */
 }
 
-.search-container.hover-active .slice:not(.active)::before {
+.search-container:hover .slice-link:not(:hover) .slice {
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+.search-container:hover .slice-link:not(:hover) .slice::before {
     background-color: rgba(0, 0, 0, 0.75);
 }
 
-.search-container.hover-active .slice:not(.active) .content {
+.search-container:hover .slice-link:not(:hover) .slice .content {
     opacity: 0.6;
     transform: scale(0.85);
 }
 
-.search-container.hover-active .slice.active {
+.slice-link:hover {
     flex: 2.2;
-    box-shadow: 0 0 30px rgba(0,0,0,0.5); /* More prominent shadow for active slice */
-    border-radius: 20px; /* More rounded when active */
 }
 
-.search-container.hover-active .slice.active::before {
+.slice-link:hover .slice {
+    box-shadow: 0 0 30px rgba(0,0,0,0.5);
+}
+
+.slice-link:hover .slice::before {
     background-color: rgba(0, 0, 0, 0.25);
 }
 
-.search-container.hover-active .slice.active .content {
+.slice-link:hover .slice .content {
     transform: scale(1.05);
 }
-
 
 /* Responsive adjustments */
 @media (max-width: 768px) {
@@ -182,22 +192,21 @@ body, html {
 
     .search-container {
         flex-direction: column; /* Stack slices vertically on smaller screens */
-        height: calc(100vh - 120px); /* Adjust height if menu becomes taller */
+        height: auto;
+        min-height: calc(100vh - 120px); /* Adjust height if menu becomes taller */
         margin-top: 120px; /* Adjust margin if menu becomes taller */
         padding: 10px 5px; /* Adjust padding for vertical layout */
     }
 
-    .slice {
-        width: 100%;
-        height: auto;
+    .slice-link {
         margin: 5px 0; /* Adjust margin for vertical stacking */
-        border-radius: 15px; /* Keep consistent rounding */
+        min-height: 150px; /* Give a minimum height to vertical slices */
     }
-    .slice:first-child, .slice:last-child {
+
+    .slice-link:first-child, .slice-link:last-child {
         margin-left: 0;
         margin-right: 0;
     }
-
 
     .slice .content h2 {
         font-size: 2em;
@@ -206,13 +215,12 @@ body, html {
         font-size: 1em;
     }
 
-    .search-container.hover-active .slice:not(.active) {
+    /* Adjust hover flex values for vertical layout */
+    .search-container:hover .slice-link:not(:hover) {
         flex: 0.5;
-        border-radius: 10px;
     }
-    .search-container.hover-active .slice.active {
+    .slice-link:hover {
         flex: 2;
-        border-radius: 20px;
     }
 }
 
