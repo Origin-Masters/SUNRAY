@@ -4,7 +4,7 @@
 ## KW 26-28
 
 ### Aktuellen Stand
-(Ausgefüllt von Auftragnehmer)
+(Ausgefüllt von Auftragnehme)
 
 ### Feedback vom Auftraggeber
 
