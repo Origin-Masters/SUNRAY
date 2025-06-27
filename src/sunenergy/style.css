@@ -3,35 +3,50 @@
    ========================================================================== */
 
 * {
-    box-sizing: border-box; /* Apply a natural box layout model to all elements */
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
 
 /* ==========================================================================
-   2. Root Variables (CSS Custom Properties)
+   2. Root Variables (CSS Custom Properties) - Modern Light Theme
    ========================================================================== */
 
 :root {
-    /* Color Palette */
-    --primary: #ff7700;         /* Primary brand color */
-    --primary-rgb: 255, 119, 0; /* RGB version of primary for rgba() */
-    --background: #f4f7f6;      /* Overall page background */
-    --controls-bg: #ffffff;     /* Background for the controls panel */
-    --graph-bg: #e9ecef;        /* Background for the graph panel */
-    --text-light: #ffffff;      /* Text color for dark/colored backgrounds */
-    --text-dark: #343a40;       /* Text color for light backgrounds */
-    --input-bg: #e9ecef;        /* Background for input fields */
-    --input-border: #ced4da;    /* Border color for input fields */
-    --button-bg: var(--primary);/* Default button background */
-    --button-hover-bg: #e66900; /* Button background on hover */
-    --shadow-color: rgba(0, 0, 0, 0.1); /* Soft shadow color */
+    /* Original Color Palette */
+    --primary: #ff7700;
+    --primary-rgb: 255, 119, 0;
+    --background: #f4f7f6;
+    --text-dark: #343a40;
+    --text-light: #ffffff;
+
+    /* Modernized UI Surfaces (Light Glassmorphism) */
+    --surface-1: rgba(255, 255, 255, 0.6); /* Semi-transparent white for panels */
+    --surface-2: rgba(248, 249, 250, 0.7); /* Slightly off-white for nested elements */
+    --border-color: rgba(0, 0, 0, 0.1);   /* Subtle dark border */
+    --shadow-color: rgba(0, 0, 0, 0.08);  /* Softer shadow color */
+
+    /* Accent Colors */
+    --accent-primary: var(--primary);
+    --accent-primary-glow: rgba(var(--primary-rgb), 0.25);
+
+    /* Text Colors */
+    --text-primary: var(--text-dark);
+    --text-secondary: #6c757d;
+    --text-accent: var(--accent-primary);
 
     /* Layout & Sizing */
-    --border-radius: 8px;       /* Standard border radius */
-    --border-radius-small: calc(var(--border-radius) / 2); /* Smaller border radius */
-    --main-padding: 20px;       /* Standard padding for main layout elements */
+    --border-radius: 12px;
+    --border-radius-small: 6px;
+    --main-padding: 24px;
 
+    /* Fonts */
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: 'Roboto Mono', 'Fira Code', monospace;
+
+    /* Transitions & Effects */
+    --transition-fast: 0.2s ease-in-out;
+    --backdrop-blur: blur(10px);
 }
 
 /* ==========================================================================
@@ -39,14 +54,16 @@
    ========================================================================== */
 
 body {
-    font-family: 'Inter', sans-serif; /* Default font */
+    font-family: var(--font-sans);
     background-color: var(--background);
-    color: var(--text-dark);
-    line-height: 1.5;           /* Default line height for readability */
+    color: var(--text-primary);
+    line-height: 1.6;
     display: flex;
-    flex-direction: column;     /* Stack header, main content vertically */
-    height: 100vh;              /* Full viewport height */
-    overflow: hidden;           /* Prevent body scrolling, panels will handle their own */
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
 /* ==========================================================================
@@ -54,444 +71,402 @@ body {
    ========================================================================== */
 
 header {
-    position: relative;
-    text-align: center;
-    padding: var(--main-padding) var(--main-padding) 0 var(--main-padding);
-    width: 100%;
-    background-color: var(--background);
+    /* Match the width of content containers */
+    padding: 16px clamp(18px, 2vw, 24px);
+    margin: var(--main-padding) auto 0;
+    max-width: calc(360px + 750px + 16px); /* Control panel + graph panel + gap */
+    width: calc(100% - (2 * var(--main-padding)));
+
+    /* Apply the same glassmorphism style as the main panels */
+    background-color: var(--surface-1);
+    backdrop-filter: var(--backdrop-blur);
+    -webkit-backdrop-filter: var(--backdrop-blur);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 8px 24px var(--shadow-color);
+    border-radius: var(--border-radius);
+
+    /* Use flexbox to align items */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     flex-shrink: 0;
+    position: relative; /* For absolute positioning of elements within */
 }
 
-.return-home-link {
+/* Main title style - centered */
+/* Main title style - centered */
+header h1 {
     position: absolute;
-    top: var(--main-padding); /* Aligns with header's top padding */
-    left: var(--main-padding); /* Aligns with header's left padding */
-    padding: 8px 12px;
-    background-color: transparent;
-    color: var(--primary);
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: clamp(1.25rem, 3vw, 1.5rem);
+    font-weight: 600;
+    color: var(--primary); /* Changed to primary orange color */
+    line-height: 1.2;
+    white-space: nowrap; /* Prevent wrapping */
+}
+
+/* Enlarged home button with more prominence */
+.return-home-link {
+    padding: 12px 20px;
+    background-color: var(--surface-2);
+    color: var(--text-secondary);
     text-decoration: none;
-    border: 1px solid var(--primary);
+    border: 1px solid var(--border-color);
     border-radius: var(--border-radius-small);
-    font-size: clamp(0.85rem, 2vw, 0.95rem); /* Consistent with other button-like elements */
-    font-weight: 500; /* Slightly less bold than main action buttons */
-    display: inline-flex; /* Helps align icon and text */
-    align-items: center; /* Vertically aligns icon and text */
-    line-height: 1; /* Ensures consistent height based on padding and font-size */
-    transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out, transform 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    font-weight: 500;
+    line-height: 1;
+    transition: all var(--transition-fast);
+    z-index: 2; /* Ensure button stays above other elements */
 }
 
 .return-home-link:hover,
 .return-home-link:focus {
-    background-color: var(--primary);
-    color: var(--text-light); /* Light text on primary background */
-    transform: translateY(-1px); /* Subtle lift effect */
-    box-shadow: 0 2px 5px rgba(var(--primary-rgb), 0.2); /* Soft shadow on hover */
+    color: var(--text-accent);
+    border-color: rgba(var(--primary-rgb), 0.4);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px var(--shadow-color);
     outline: none;
 }
 
+/* Style for the larger icon inside the home link */
 .return-home-link .sun-icon {
-    margin-right: 6px; /* Space between icon and text */
-    /* Emoji icon size will scale with the parent's font-size */
+    margin-right: 8px;
+    font-size: 1.2rem;
 }
 
-/* Responsive adjustments for the return home link */
+/* Add a dummy element to balance the header layout with the centered title */
+header::after {
+    content: "";
+    width: 1px;
+    visibility: hidden;
+}
+
+/* Responsive adjustments for header */
+@media (max-width: 900px) {
+    header {
+        max-width: 100%;
+        margin-top: 0;
+        border-radius: 0;
+    }
+}
+
 @media (max-width: 480px) {
-    .return-home-link {
-        /* Header padding is 15px at this breakpoint, adjust link position accordingly */
-        top: 15px;
-        left: 15px;
-        padding: 6px 10px; /* Slightly smaller padding */
-        font-size: 0.8rem; /* Smaller font for small screens */
+    header h1 {
+        position: static;
+        transform: none;
+        margin: 0 auto;
     }
 
-    .return-home-link .sun-icon {
-        margin-right: 4px; /* Reduced margin for smaller icon/text */
+    .return-home-link {
+        margin-right: auto;
+    }
+
+    header {
+        flex-direction: column;
+        gap: 12px;
     }
 }
+
 /* ==========================================================================
    5. Main Content Area Layout
    ========================================================================== */
 
 .main-content-area {
     display: flex;
-    flex-direction: row;        /* Controls panel and graph panel side-by-side */
-    flex-grow: 1;               /* Allow this area to fill remaining vertical space */
-    padding: 0 var(--main-padding) var(--main-padding) var(--main-padding); /* Padding sides, bottom */
-    justify-content: center;    /* Center the panels horizontally */
+    flex-direction: row;
+    flex-grow: 1;
+    padding: 0 var(--main-padding) var(--main-padding) var(--main-padding);
+    justify-content: center;
     width: 100%;
-    overflow: hidden;           /* Children (panels) will handle their own overflow */
+    overflow: hidden;
+    gap: 16px; /* Decreased from var(--main-padding) */
 }
 
 /* ==========================================================================
-   6. Controls Panel Styles (Left Side)
+   6. Controls & Graph Panel Styles (Glassmorphism)
    ========================================================================== */
+
+.controls-panel,
+.graph-panel {
+    background-color: var(--surface-1);
+    backdrop-filter: var(--backdrop-blur);
+    -webkit-backdrop-filter: var(--backdrop-blur);
+    color: var(--text-primary);
+    border-radius: var(--border-radius);
+    padding: clamp(18px, 2vw, 24px);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 8px 24px var(--shadow-color);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
 
 .controls-panel {
-    background-color: var(--controls-bg);
-    color: var(--text-dark);
-    border-radius: var(--border-radius);
-    padding: clamp(15px, 2vw, 20px); /* Responsive padding */
-    box-shadow: 0 4px 15px var(--shadow-color);
-    flex: 0 0 340px;            /* Fixed width, does not grow or shrink */
-    overflow-y: auto;           /* Allow vertical scrolling within the panel if content overflows */
-    display: flex;
-    flex-direction: column;
-    gap: clamp(15px, 2vw, 20px); /* Gap between sections inside */
-    height: 100%;               /* Fill the height of its flex container (.main-content-area) */
-    border: 1px solid #dee2e6;  /* Light border for visual separation */
+    flex: 0 0 360px;
+    overflow-y: auto;
+    gap: clamp(18px, 2vw, 24px);
 }
-
-/* ==========================================================================
-   7. Graph Panel Styles (Right Side)
-   ========================================================================== */
 
 .graph-panel {
-    background-color: var(--graph-bg);
-    color: var(--text-dark);
-    border-radius: var(--border-radius);
-    padding: clamp(15px, 2vw, 20px); /* Responsive padding */
-    box-shadow: 0 4px 15px var(--shadow-color);
-    flex-grow: 1;               /* Allow panel to grow and fill available space */
-    max-width: 700px;           /* Maximum width to maintain proportions */
-    display: flex;
-    flex-direction: column;
-    gap: clamp(10px, 1.5vw, 15px); /* Gap between elements inside */
-    height: 100%;               /* Fill the height of its flex container */
-    overflow: hidden;           /* Prevent overflow, content inside should be managed */
-    border: 1px solid #ced4da;  /* Light border for visual separation */
-    min-width: 0;               /* Prevents flexbox sizing issues with small content */
+    flex-grow: 1;
+    max-width: 750px;
+    gap: clamp(12px, 1.5vw, 18px);
+    overflow: hidden;
+    min-width: 0;
 }
 
 /* ==========================================================================
-   8. Input Section Styles (within Controls Panel)
+   7. Input Section Styles
    ========================================================================== */
 
 .controls-panel .input-section {
-    background-color: #f8f9fa;  /* Very light gray for subtle contrast within the white panel */
-    padding: clamp(12px, 1.8vw, 18px); /* Responsive padding */
-    border-radius: calc(var(--border-radius) / 1.5); /* Slightly different radius */
-    border: 1px solid #e9ecef;  /* Light border for sections */
+    background-color: var(--surface-2);
+    padding: clamp(14px, 1.8vw, 20px);
+    border-radius: var(--border-radius-small);
+    border: 1px solid var(--border-color);
     display: flex;
     flex-direction: column;
 }
 
 .section-title {
-    color: var(--primary);
-    font-size: clamp(1rem, 2vw, 1.15rem); /* Responsive font size */
-    margin-bottom: 12px;
+    color: var(--text-accent);
+    font-size: clamp(1rem, 2vw, 1.15rem);
+    margin-bottom: 16px;
     text-align: left;
-    border-bottom: 1px solid rgba(var(--primary-rgb), 0.3); /* Lighter border using primary color's RGB */
-    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(var(--primary-rgb), 0.3);
+    padding-bottom: 10px;
     font-weight: 600;
 }
 
 /* ==========================================================================
-   9. Form Element Styles (Labels, Inputs)
+   8. Form Element Styles
    ========================================================================== */
 
 label {
-    display: block;             /* Labels take full width by default */
-    margin-bottom: 6px;
-    color: var(--text-dark);
-    font-size: clamp(0.75rem, 1.8vw, 0.85rem); /* Responsive font size */
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-secondary);
+    font-size: clamp(0.75rem, 1.8vw, 0.85rem);
     font-weight: 500;
 }
 
 input[type="text"],
 input[type="number"],
 input[type="time"] {
-    background-color: var(--input-bg);
-    color: var(--text-dark);
-    border: 1px solid var(--input-border);
+    background-color: #e9ecef;
+    color: var(--text-primary);
+    border: 1px solid #ced4da;
     border-radius: var(--border-radius-small);
-    padding: 9px 12px;
-    width: 100%;                /* Inputs take full width of their container */
-    font-size: clamp(0.8rem, 2vw, 0.95rem); /* Responsive font size */
-    transition: border-color 0.2s, box-shadow 0.2s; /* Smooth transition for focus */
+    padding: 10px 14px;
+    width: 100%;
+    font-size: clamp(0.85rem, 2vw, 0.95rem);
+    font-family: var(--font-mono);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 input[type="text"]:focus,
 input[type="number"]:focus,
 input[type="time"]:focus {
-    outline: none;              /* Remove default browser outline */
-    border-color: var(--primary); /* Highlight with primary color on focus */
-    box-shadow: 0 0 0 2px rgba(var(--primary-rgb), 0.2); /* Softer focus shadow using primary color's RGB */
+    outline: none;
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 3px var(--accent-primary-glow);
 }
 
-#address { /* Specific input styling */
-    margin-bottom: 8px;
-}
-
-.input-group { /* Groups of inputs, e.g., address and its buttons */
+.input-group {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 10px;
 }
 
-.field-row { /* For label-input pairs, primarily in azimuth/altitude section */
+.field-row {
     display: flex;
-    flex-direction: column; /* Stack label and input vertically by default */
-    gap: 4px;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
     margin-bottom: 8px;
 }
 
-/* Specific layout for field-rows within the controls-panel */
-.controls-panel .field-row {
-    flex-direction: row;    /* Align label and input horizontally */
-    align-items: center;    /* Vertically align items in the row */
-    gap: 8px;
-}
-.controls-panel .field-row label {
-    flex-basis: 80px;       /* Fixed base width for labels */
-    flex-shrink: 0;         /* Prevent labels from shrinking */
-    text-align: right;      /* Align label text to the right */
-    margin-bottom: 0;       /* Reset margin for horizontal layout */
-}
-.controls-panel .field-row input {
-    flex: 1;                /* Allow input to take remaining space */
+.field-row label {
+    flex-basis: 80px;
+    flex-shrink: 0;
+    text-align: right;
+    margin-bottom: 0;
 }
 
-/* Button group styling (e.g., Search, Use my location) */
+.field-row input {
+    flex: 1;
+}
+
 .button-group {
     display: flex;
-    flex-direction: column; /* Stack buttons vertically by default */
-    gap: 8px;
-    margin-top: 8px;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
 }
 
-/* Time input specific styling */
 .time-inputs {
     display: flex;
-    flex-direction: column; /* Stack time inputs and "to" text vertically by default */
-    gap: 8px;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
 }
-.time-inputs .txt { /* "to" text between time inputs */
-    text-align: center;
-    margin: 4px 0;
+
+.time-inputs .txt {
+    color: var(--text-secondary);
+    margin: 0;
 }
 
 /* ==========================================================================
-   10. Button Styles
+   9. Button Styles
    ========================================================================== */
 
 .btn {
-    background-color: var(--button-bg);
-    color: var(--text-light);
-    border: none;
-    padding: 10px 15px;
+    background: transparent;
+    color: var(--accent-primary);
+    border: 1px solid var(--accent-primary);
+    padding: 12px 18px;
     border-radius: var(--border-radius-small);
     font-weight: 600;
-    font-size: clamp(0.85rem, 2.1vw, 0.95rem); /* Responsive font size */
-    transition: background-color 0.2s, transform 0.15s; /* Smooth transitions */
+    font-size: clamp(0.85rem, 2.1vw, 0.95rem);
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast);
     cursor: pointer;
-    width: 100%;                /* Buttons take full width by default */
+    width: 100%;
     text-align: center;
 }
 
 .btn:hover {
-    background-color: var(--button-hover-bg);
-    transform: translateY(-1px); /* Slight lift effect on hover */
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px var(--accent-primary-glow);
+    background-color: var(--accent-primary);
+    color: var(--text-light);
+}
+
+.btn#detect-location {
+    background: transparent;
+    border: 1px solid var(--accent-primary);
+    color: var(--accent-primary);
+}
+
+.btn#detect-location:hover {
+    background: var(--accent-primary);
+    color: var(--text-light);
+    box-shadow: 0 4px 10px var(--accent-primary-glow);
 }
 
 /* ==========================================================================
-   11. Display Element Styles (Coordinates, Results)
+   10. Display & Graph Styles
    ========================================================================== */
 
 .coordinates-display,
 .result-display {
     margin-top: 12px;
-    color: var(--text-dark);
-    font-size: clamp(0.8rem, 2vw, 0.9rem); /* Responsive font size */
+    color: var(--text-secondary);
+    font-size: clamp(0.8rem, 2vw, 0.9rem);
     text-align: left;
+    font-family: var(--font-mono);
 }
 
 .coordinates-display span,
-#result { /* Highlighted values */
-    color: var(--primary);
+#result {
+    color: var(--text-accent);
     font-weight: 500;
 }
 
-#result { /* Specific styling for the result span */
-    font-size: clamp(0.9rem, 2.3vw, 1rem); /* Slightly larger responsive font */
+#result {
+    font-size: clamp(0.9rem, 2.3vw, 1rem);
 }
 
-.txt { /* General utility text class, e.g., "(X,Y) =" or "to" */
-    color: var(--text-dark);
-    opacity: 0.7;               /* Make it slightly less prominent */
-    font-size: clamp(0.75rem, 1.8vw, 0.85rem); /* Responsive font size */
-    margin: 0 5px;
-}
-
-/* ==========================================================================
-   12. Graph Box Styles (#box in Graph Panel)
-   ========================================================================== */
-
-/* Calculate Path button specific styling within controls panel */
-.controls-panel .btn#calculate-range {
-    max-width: 280px;       /* Limit width of this specific button */
-    align-self: center;     /* Center it within the flex container (controls-panel) */
-    flex-shrink: 0;         /* Prevent shrinking */
-    /* Note: This button is in .controls-panel, not .graph-panel as previously implied by some comments/selectors */
-}
-
-#box { /* The main drawing area for the graph */
+#box {
     width: 100%;
-    flex-grow: 1;           /* Allow it to fill available vertical space in graph-panel */
-    min-height: 0;          /* Important for flex children to shrink properly */
-    background-color: #ffffff; /* White background for the graph drawing area */
-    border: 1px solid var(--input-border);
+    flex-grow: 1;
+    min-height: 0;
+    background-color: #ffffff;
+    border: 1px solid #ced4da;
     border-radius: var(--border-radius-small);
 }
 
 /* ==========================================================================
-   13. Responsive Adjustments (Media Queries)
+   11. Responsive Adjustments
    ========================================================================== */
 
-/* For button groups and time inputs in controls panel - wider than very small mobile */
-@media (min-width: 280px) {
-    .controls-panel .button-group {
-        flex-direction: row; /* Align buttons horizontally */
+@media (min-width: 320px) {
+    .button-group {
+        flex-direction: row;
     }
-    .controls-panel .button-group .btn {
-        flex-grow: 1;       /* Allow buttons to share space equally */
-    }
-
-    .controls-panel .time-inputs {
-        flex-direction: row;    /* Align time inputs and "to" text horizontally */
-        align-items: center;
-    }
-    .controls-panel .time-inputs input[type="time"] {
-        flex-grow: 1;       /* Allow time inputs to share space */
-    }
-    .controls-panel .time-inputs .txt {
-        margin: 0 8px;      /* Space around "to" text */
+    .button-group .btn {
+        flex-grow: 1;
     }
 }
 
-/* Medium screens / Tablets (e.g., up to 900px) */
 @media (max-width: 900px) {
     .main-content-area {
-        flex-direction: column; /* Stack panels vertically */
-        overflow-y: auto;       /* Allow scrolling for the whole area if content overflows */
-        padding: var(--main-padding); /* Consistent padding */
-        gap: var(--main-padding); /* Add gap between stacked panels */
+        flex-direction: column;
+        overflow-y: auto;
+        padding: var(--main-padding);
     }
 
     .controls-panel {
-        flex: 0 0 auto;         /* Don't grow or shrink, size based on content */
+        flex: 0 0 auto;
         width: 100%;
-        max-width: none;        /* Allow full width */
-        height: auto;           /* Height based on content */
-        max-height: 50vh;       /* Limit height to prevent taking too much screen */
+        max-height: 50vh;
     }
 
     .graph-panel {
-        flex-grow: 1;           /* Allow graph panel to take remaining space */
+        flex-grow: 1;
         width: 100%;
-        max-width: none;        /* Allow full width */
-        margin-left: 0;
-        margin-right: 0;
-        height: auto;           /* Height based on content, but will grow */
-        min-height: 300px;      /* Ensure a minimum height for the graph */
-    }
-
-    #box {
-        min-height: 250px;      /* Minimum height for the drawing area */
+        min-height: 300px;
     }
 }
 
-/* Small screens / Mobile (e.g., up to 480px) */
 @media (max-width: 480px) {
-    header {
-        padding: 15px 15px 0 15px; /* Reduce header padding */
-    }
-    .header-one { font-size: 20px; }
-    .subtitle { font-size: 12px; margin-bottom: 15px; }
-
-    .main-content-area {
-        padding: 15px;          /* Reduce main area padding */
-        gap: 15px;              /* Reduce gap between stacked panels */
+    :root {
+        --main-padding: 16px;
     }
 
-    .controls-panel,
-    .graph-panel {
-        padding: 12px;          /* Reduce panel padding */
-    }
-    .controls-panel {
-        max-height: 60vh;       /* Slightly more height for controls on small screens */
-    }
-
-
-    .section-title { font-size: 0.9rem; }
-
-    input[type="text"],
-    input[type="number"],
-    input[type="time"],
-    .btn {
-        padding: 8px 10px;      /* Reduce padding for form elements and buttons */
-        font-size: 0.8rem;      /* Reduce font size for form elements and buttons */
-    }
-
-    /* Stack label and input in field-row vertically on small screens */
-    .controls-panel .field-row {
+    .field-row {
         flex-direction: column;
-        align-items: stretch;   /* Make items take full width */
+        align-items: stretch;
     }
-    .controls-panel .field-row label {
-        text-align: left;       /* Align label text to left */
-        flex-basis: auto;       /* Reset fixed basis */
+    .field-row label {
+        text-align: left;
+        flex-basis: auto;
         margin-bottom: 4px;
     }
 
-    /* Stack buttons and time inputs vertically again on very small screens */
-    .controls-panel .button-group,
-    .controls-panel .time-inputs {
+    .button-group,
+    .time-inputs {
         flex-direction: column;
     }
-    .controls-panel .time-inputs input[type="time"] {
-        width: 100%;            /* Ensure time inputs take full width */
-    }
-
-    #box {
-        min-height: 200px;      /* Further reduce min-height for graph box */
-    }
-
-    .controls-panel .btn#calculate-range { /* Corrected selector */
-        max-width: 100%;        /* Allow calculate button to take full width */
-    }
 }
-
 
 /* ==========================================================================
-   14. Helper Styles
+   12. Helper & Menu Styles
    ========================================================================== */
-
-/* Example: Style for an SVG icon within the detect-location button */
-#detect-location svg {
-    margin-right: 4px;
-    vertical-align: middle;
-}
 
 .menu {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background-color: #333; /* Example background */
+    background-color: var(--surface-1);
     padding: 10px 20px;
-    color: white; /* Example text color */
-    position: relative; /* Needed for absolute positioning of dropdown */
+    color: var(--text-primary);
+    position: relative;
 }
 
 .menu .logo {
     font-size: 1.5em;
     font-weight: bold;
-    /* Ensure logo is visible on large screens */
     display: block;
 }
 
 .menu ul#main-menu {
     list-style: none;
-    display: flex; /* Horizontal menu on large screens */
+    display: flex;
     margin: 0;
     padding: 0;
 }
@@ -502,97 +477,78 @@ input[type="time"]:focus {
 
 .menu ul#main-menu li a {
     text-decoration: none;
-    color: white; /* Example link color */
+    color: var(--text-secondary);
+    transition: color var(--transition-fast);
 }
 
-/* Menu Toggle Button (Sun Icon) */
+.menu ul#main-menu li a:hover {
+    color: var(--text-primary);
+}
+
 .menu-toggle {
-    display: none; /* Hidden by default, shown on small screens */
+    display: none;
     background: none;
     border: none;
     cursor: pointer;
     padding: 5px;
-    color: white; /* Icon color, adjust as needed */
-}
-
-.menu-toggle .sun-icon {
-    /* SVG icon is already sized in HTML, but you can override here */
-    /* width: 28px; */
-    /* height: 28px; */
-    fill: currentColor;
-}
-
-/* Responsive adjustments for small screens */
-@media (max-width: 768px) { /* Adjust breakpoint as needed */
-    .menu .logo {
-        display: none; /* Hide "YourLogo" on small screens */
-    }
-
-    .menu ul#main-menu {
-        display: none; /* Hide menu items by default on small screens */
-        flex-direction: column; /* Stack items vertically */
-        position: absolute;
-        top: 100%; /* Position dropdown below the nav bar */
-        left: 0;
-        width: 100%;
-        background-color: #444; /* Dropdown background color */
-        padding: 0;
-        box-shadow: 0 3px 5px rgba(0,0,0,0.2);
-        z-index: 1000; /* Ensure dropdown is above other content */
-    }
-
-    .menu ul#main-menu.menu-open {
-        display: flex; /* Show menu when .menu-open class is added */
-    }
-
-    .menu ul#main-menu li {
-        margin: 0;
-        width: 100%;
-    }
-
-    .menu ul#main-menu li a {
-        display: block;
-        padding: 15px 20px;
-        text-align: left;
-        border-bottom: 1px solid #555; /* Optional separator */
-        color: white;
-    }
-
-    .menu ul#main-menu li:last-child a {
-        border-bottom: none;
-    }
-
-    .menu-toggle {
-        display: block; /* Show the toggle button */
-    }
-
-    /* Adjust nav layout if logo is hidden */
-    .menu {
-        justify-content: flex-end; /* Aligns toggle to the right */
-    }
+    color: var(--text-primary);
 }
 
 .mode-selector {
     display: flex;
-    flex-direction: column; /* Stack buttons vertically */
-    gap: 8px; /* Space between buttons */
+    flex-direction: column;
+    gap: 8px;
 }
 
 .mode-btn {
     padding: 10px;
-    border: 1px solid #ccc;
-    background-color: #f9f9f9;
+    border: 1px solid var(--border-color);
+    background-color: transparent;
+    color: var(--text-secondary);
     cursor: pointer;
     text-align: center;
-    border-radius: 4px;
+    border-radius: var(--border-radius-small);
+    transition: background-color var(--transition-fast), color var(--transition-fast);
 }
 
 .mode-btn.active {
-    background-color: var(--button-hover-bg); /* Example active color */
-    color: white;
-    border-color: var(--primary); /* Highlight active button */
+    background-color: var(--accent-primary);
+    color: var(--text-light);
+    border-color: var(--accent-primary);
 }
 
 .mode-btn:hover:not(.active) {
-    background-color: #e9e9e9;
+    background-color: var(--surface-2);
+    color: var(--text-primary);
+}
+
+@media (max-width: 768px) {
+    .menu .logo { display: none; }
+    .menu-toggle { display: block; }
+    .menu { justify-content: flex-end; }
+
+    .menu ul#main-menu {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: var(--surface-1);
+        backdrop-filter: var(--backdrop-blur);
+        -webkit-backdrop-filter: var(--backdrop-blur);
+        padding: 0;
+        z-index: 1000;
+        border-top: 1px solid var(--border-color);
+    }
+
+    .menu ul#main-menu.menu-open { display: flex; }
+    .menu ul#main-menu li { margin: 0; width: 100%; }
+    .menu ul#main-menu li a {
+        display: block;
+        padding: 15px 20px;
+        text-align: left;
+        border-bottom: 1px solid var(--border-color);
+    }
+    .menu ul#main-menu li:last-child a { border-bottom: none; }
 }
