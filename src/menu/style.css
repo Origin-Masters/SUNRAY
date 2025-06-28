@@ -1,57 +1,106 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* ==========================================================================
+   1. Root Variables (CSS Custom Properties) - Solar UI Dark Theme
+   ========================================================================== */
 
 :root {
-    --main-bg-color: #121212;
-    --text-color: #e0e0e0;
-    --accent-color: #ff7700;
-    --menu-bg-color: rgba(28, 28, 28, 0.85);
-    --border-color: rgba(255, 255, 255, 0.1);
-    --shadow-color: rgba(0, 0, 0, 0.5);
+    /* Solar Color Palette */
+    --primary: #ffae42; /* Solar Orange */
+    --primary-rgb: 255, 174, 66;
+    --secondary: #ff5f6d; /* Sunset Red/Pink */
+    --background-dark: #0d1117; /* Deep Space Blue/Black */
+    --background-light: #161b22;
+    --text-light: #e6edf3;
+    --text-medium: #8b949e;
+
+    /* Modernized UI Surfaces (Dark Glassmorphism) */
+    --surface-1: rgba(22, 27, 34, 0.65); /* Semi-transparent dark for panels */
+    --border-color: rgba(var(--primary-rgb), 0.2); /* Subtle glow border */
+    --shadow-color: rgba(var(--primary-rgb), 0.1); /* Softer glow shadow */
+
+    /* Accent Colors */
+    --accent-primary: var(--primary);
+    --accent-primary-glow: rgba(var(--primary-rgb), 0.3);
+
+    /* Text Colors */
+    --text-primary: var(--text-light);
+    --text-secondary: var(--text-medium);
+    --text-accent: var(--accent-primary);
+
+    /* Layout & Sizing */
+    --border-radius: 12px;
+
+    /* Transitions & Effects */
+    --transition-fast: 0.3s ease;
+    --transition-slow: 2.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    --backdrop-blur: blur(12px);
+
+    /* Slice Specific */
     --slice-overlay-hover-color: rgba(0, 0, 0, 0.25);
     --slice-overlay-inactive-color: rgba(0, 0, 0, 0.7);
-    --border-radius: 12px;
-    --transition-duration: 2.4s;
-    --transition-timing: cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* ==========================================================================
+   2. Body & Background Styles
+   ========================================================================== */
+
+@keyframes pulse-background {
+    0% { background-size: 100% 100%; }
+    50% { background-size: 110% 110%; }
+    100% { background-size: 100% 100%; }
 }
 
 body, html {
     margin: 0;
     padding: 0;
-    font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     height: 100%;
-    background-color: var(--main-bg-color);
-    color: var(--text-color);
+    color: var(--text-primary);
     overflow-x: hidden;
+    background: radial-gradient(circle at 50% 50%, var(--background-light), var(--background-dark));
+    background-size: 100% 100%;
+    animation: pulse-background 15s ease-in-out infinite;
 }
 
-/* --- Desktop Menu --- */
+/* ==========================================================================
+   3. Desktop Menu (Glassmorphism)
+   ========================================================================== */
+
 .menu {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 15px 40px;
-    background-color: var(--menu-bg-color);
-    backdrop-filter: blur(10px);
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    z-index: 1000;
-    box-sizing: border-box;
-    border-bottom: 1px solid var(--border-color);
-}
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 24px; /* Adjusted padding */
+        background-color: var(--surface-1);
+        backdrop-filter: var(--backdrop-blur);
+        -webkit-backdrop-filter: var(--backdrop-blur);
+        position: fixed;
+        top: 0; /* Changed from 24px */
+        left: 0; /* Changed for full-width */
+        width: 100%; /* Changed for full-width */
+        z-index: 1000;
+        box-sizing: border-box;
+        border: none; /* Removed side borders */
+        border-bottom: 1px solid var(--border-color); /* Added bottom border */
+        box-shadow: 0 8px 32px var(--shadow-color);
+        border-radius: 0; /* Removed border-radius */
+    }
 
 .menu .logo {
     font-size: 1.8em;
     font-weight: 700;
     letter-spacing: 1px;
-    color: var(--text-color);
-    text-shadow: 0 0 8px var(--accent-color);
-    transition: text-shadow 0.3s ease-in-out;
+    background: linear-gradient(45deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-fill-color: transparent;
+    transition: filter var(--transition-fast);
 }
 
 .menu .logo:hover {
-    text-shadow: 0 0 16px rgba(255, 199, 0, 0.8);
+    filter: brightness(1.2);
 }
 
 .menu-links {
@@ -67,10 +116,10 @@ body, html {
 
 .menu-links li a {
     text-decoration: none;
-    color: var(--text-color);
+    color: var(--text-secondary);
     font-size: 1em;
     font-weight: 500;
-    transition: color 0.3s ease;
+    transition: color var(--transition-fast);
     display: inline-block;
     position: relative;
     padding-bottom: 4px;
@@ -82,13 +131,14 @@ body, html {
     width: 0;
     height: 2px;
     bottom: 0;
-    left: 0;
-    background-color: var(--accent-color);
-    transition: width 0.3s ease;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--accent-primary);
+    transition: width var(--transition-fast);
 }
 
 .menu-links li a:hover {
-    color: var(--accent-color);
+    color: var(--text-accent);
 }
 
 .menu-links li a:hover::after {
@@ -99,12 +149,16 @@ body, html {
     display: none;
 }
 
-/* --- Desktop Slices --- */
+/* ==========================================================================
+   4. Desktop Slices
+   ========================================================================== */
+
 .search-container {
     display: flex;
     height: 100vh;
     width: 100%;
-    padding: 80px 10px 10px 10px;
+    /* Adjusted top padding to account for the new fixed header height */
+    padding: 60px 10px 10px;
     box-sizing: border-box;
 }
 
@@ -116,7 +170,7 @@ body, html {
     margin: 0 5px;
     border-radius: var(--border-radius);
     overflow: hidden;
-    transition: flex var(--transition-duration) var(--transition-timing);
+    transition: flex var(--transition-slow);
 }
 
 .slice {
@@ -130,7 +184,7 @@ body, html {
     justify-content: center;
     text-align: center;
     box-shadow: 0 4px 20px var(--shadow-color);
-    transition: transform 0.4s var(--transition-timing);
+    transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
 #slice1 { background-image: url('./images/Sonnenenergie.jpg'); }
@@ -142,7 +196,7 @@ body, html {
     position: absolute;
     inset: 0;
     background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 40%);
-    transition: background-color var(--transition-duration) var(--transition-timing);
+    transition: background-color var(--transition-slow);
     z-index: 1;
 }
 
@@ -150,7 +204,7 @@ body, html {
     position: relative;
     z-index: 2;
     padding: 20px;
-    transition: transform var(--transition-duration) var(--transition-timing), opacity var(--transition-duration) var(--transition-timing);
+    transition: transform var(--transition-slow), opacity var(--transition-slow);
     width: 100%;
 }
 
@@ -159,8 +213,8 @@ body, html {
     margin-bottom: 5px;
     text-shadow: 0 2px 10px rgba(0,0,0,0.8);
     font-weight: 700;
-    color: var(--text-color);
-    transition: color 0.5s ease-in-out 0.2s; /* Slower, delayed color transition */
+    color: var(--text-primary);
+    transition: color 0.5s ease-in-out 0.2s;
 }
 
 .slice .content p {
@@ -169,36 +223,45 @@ body, html {
     font-weight: 400;
     opacity: 0;
     transform: translateY(20px);
-    color: var(--text-color);
-    /* Added color to the transition property */
+    color: var(--text-primary);
     transition: opacity 0.4s ease 0.2s, transform 0.4s ease 0.2s, color 0.4s ease 0.2s;
 }
 
-/* --- Desktop Hover Effects --- */
+/* ==========================================================================
+   5. Desktop Hover Effects
+   ========================================================================== */
+
 .search-container:hover .slice-link:not(:hover) { flex: 0.5; }
 .search-container:hover .slice-link:not(:hover) .slice::before { background-color: var(--slice-overlay-inactive-color); }
 .search-container:hover .slice-link:not(:hover) .content { transform: scale(0.9); opacity: 0.7; }
 
 .slice-link:hover { flex: 3; }
-.slice-link:hover .slice { box-shadow: 0 10px 40px var(--shadow-color); }
+.slice-link:hover .slice { box-shadow: 0 0 30px var(--accent-primary-glow); }
 .slice-link:hover .slice::before { background-color: var(--slice-overlay-hover-color); }
 .slice-link:hover .content { transform: scale(1.05); }
-.slice-link:hover .content h2 { color: var(--accent-color); }
+.slice-link:hover .content h2 { color: var(--text-accent); }
 .slice-link:hover .content p {
     opacity: 1;
     transform: translateY(0);
-    color: #c0c0c0; /* Subtler color for the paragraph on hover */
+    color: var(--text-secondary);
 }
 
-/* --- Responsive Adjustments (Mobile) --- */
+/* ==========================================================================
+   6. Responsive Adjustments (Mobile)
+   ========================================================================== */
+
 @media (max-width: 768px) {
     body, html {
         overflow-y: auto;
     }
 
-    .menu { padding: 15px 20px; }
+    .menu {
+        padding: 25px 20px;
+        top: 0;
+        width: 100%;
+        border-radius: 0;
+    }
 
-    /* Hamburger Menu Icon */
     .menu-icon {
         display: flex;
         flex-direction: column;
@@ -212,20 +275,19 @@ body, html {
         display: block;
         width: 100%;
         height: 3px;
-        background-color: var(--text-color);
+        background-color: var(--text-primary);
         border-radius: 3px;
         transition: all 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
     }
     .menu-toggle { display: none; }
 
-    /* Hamburger Menu Links */
     .menu-links {
         position: fixed;
         top: 0;
         right: 0;
         width: 100%;
         height: 100vh;
-        background-color: var(--main-bg-color);
+        background-color: var(--background-dark);
         flex-direction: column;
         justify-content: center;
         align-items: center;
@@ -233,14 +295,13 @@ body, html {
         transition: transform 0.4s ease-in-out;
     }
     .menu-links li {
-        margin: 40px 0; /* Increased vertical spacing */
+        margin: 40px 0;
         transform: translateX(50px);
         opacity: 0;
         transition: transform 0.4s ease, opacity 0.4s ease;
     }
-    .menu-links li a { font-size: 2.2em; } /* Increased font size */
+    .menu-links li a { font-size: 2.2em; }
 
-    /* Hamburger Menu Open State */
     .menu-toggle:checked ~ .menu-links { transform: translateX(0); }
     .menu-toggle:checked ~ .menu-links li {
         transform: translateX(0);
@@ -251,28 +312,26 @@ body, html {
     .menu-toggle:checked ~ .menu-icon span:nth-child(2) { opacity: 0; }
     .menu-toggle:checked ~ .menu-icon span:nth-child(3) { transform: rotate(-45deg) translate(5px, -6px); }
 
-    /* Mobile Slice Layout */
     .search-container {
         flex-direction: column;
         height: auto;
         padding: 80px 10px 10px;
     }
     .slice-link {
-        flex: none; /* Disable desktop flex behavior */
+        flex: none;
         width: 100%;
-        height: 30vh; /* Fixed height for mobile */
+        height: 30vh;
         margin: 8px 0;
-        transition: none; /* Disable all transitions on the link */
+        transition: none;
     }
     .slice .content p {
-        opacity: 1; /* Make paragraph visible by default on mobile */
+        opacity: 1;
         transform: translateY(0);
-        transition: none; /* Disable transition for mobile */
+        transition: none;
     }
     .slice .content h2 { font-size: 2em; }
     .slice .content p { font-size: 1em; }
 
-    /* --- Disable Desktop Hover Effects on Mobile --- */
     .search-container:hover .slice-link:not(:hover),
     .slice-link:hover {
         flex: none;
@@ -283,7 +342,7 @@ body, html {
         opacity: 1;
     }
     .slice-link:hover .slice {
-        box-shadow: 0 4px 20px var(--shadow-color); /* Reset to default shadow */
+        box-shadow: 0 4px 20px var(--shadow-color);
     }
     .slice-link:hover .slice::before {
         background-color: transparent;
@@ -291,16 +350,16 @@ body, html {
     .slice-link:hover .content p {
         opacity: 1;
         transform: none;
-        color: var(--text-color); /* Keep paragraph color static on mobile */
+        color: var(--text-primary);
     }
     .slice-link:hover .content h2 {
-        color: var(--text-color); /* Keep title color static on mobile */
+        color: var(--text-primary);
     }
 }
 
 @media (max-width: 480px) {
     .slice-link {
-        height: 25vh; /* Adjusted fixed height for smaller screens */
+        height: 25vh;
     }
     .slice .content h2 { font-size: 1.6em; }
     .slice .content p { font-size: 0.9em; }

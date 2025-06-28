@@ -9,35 +9,38 @@
 }
 
 /* ==========================================================================
-   2. Root Variables (CSS Custom Properties) - Modern Light Theme
+   2. Root Variables (CSS Custom Properties) - Solar UI Dark Theme
    ========================================================================== */
 
 :root {
-    /* Original Color Palette */
-    --primary: #ff7700;
-    --primary-rgb: 255, 119, 0;
-    --background: #f4f7f6;
+    /* Solar Color Palette */
+    --primary: #ffae42; /* Solar Orange */
+    --primary-rgb: 255, 174, 66;
+    --secondary: #ff5f6d; /* Sunset Red/Pink */
+    --background-dark: #0d1117; /* Deep Space Blue/Black */
+    --background-light: #161b22;
+    --text-light: #e6edf3;
+    --text-medium: #8b949e;
     --text-dark: #343a40;
-    --text-light: #ffffff;
 
-    /* Modernized UI Surfaces (Light Glassmorphism) */
-    --surface-1: rgba(255, 255, 255, 0.6); /* Semi-transparent white for panels */
-    --surface-2: rgba(248, 249, 250, 0.7); /* Slightly off-white for nested elements */
-    --border-color: rgba(0, 0, 0, 0.1);   /* Subtle dark border */
-    --shadow-color: rgba(0, 0, 0, 0.08);  /* Softer shadow color */
+    /* Modernized UI Surfaces (Dark Glassmorphism) */
+    --surface-1: rgba(22, 27, 34, 0.65); /* Semi-transparent dark for panels */
+    --surface-2: rgba(30, 36, 44, 0.7);  /* Slightly lighter for nested elements */
+    --border-color: rgba(var(--primary-rgb), 0.2); /* Subtle glow border */
+    --shadow-color: rgba(var(--primary-rgb), 0.1); /* Softer glow shadow */
 
     /* Accent Colors */
     --accent-primary: var(--primary);
-    --accent-primary-glow: rgba(var(--primary-rgb), 0.25);
+    --accent-primary-glow: rgba(var(--primary-rgb), 0.3);
 
     /* Text Colors */
-    --text-primary: var(--text-dark);
-    --text-secondary: #6c757d;
+    --text-primary: var(--text-light);
+    --text-secondary: var(--text-medium);
     --text-accent: var(--accent-primary);
 
     /* Layout & Sizing */
     --border-radius: 12px;
-    --border-radius-small: 6px;
+    --border-radius-small: 8px;
     --main-padding: 24px;
 
     /* Fonts */
@@ -46,16 +49,21 @@
 
     /* Transitions & Effects */
     --transition-fast: 0.2s ease-in-out;
-    --backdrop-blur: blur(10px);
+    --backdrop-blur: blur(12px);
 }
 
 /* ==========================================================================
-   3. Body Styles
+   3. Body & Background Styles
    ========================================================================== */
+
+@keyframes pulse-background {
+    0% { background-size: 100% 100%; }
+    50% { background-size: 110% 110%; }
+    100% { background-size: 100% 100%; }
+}
 
 body {
     font-family: var(--font-sans);
-    background-color: var(--background);
     color: var(--text-primary);
     line-height: 1.6;
     display: flex;
@@ -64,6 +72,11 @@ body {
     overflow: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+
+    /* Animated Solar Gradient Background */
+    background: radial-gradient(circle at 50% 50%, var(--background-light), var(--background-dark));
+    background-size: 100% 100%;
+    animation: pulse-background 15s ease-in-out infinite;
 }
 
 /* ==========================================================================
@@ -71,105 +84,74 @@ body {
    ========================================================================== */
 
 header {
-    /* Match the width of content containers */
     padding: 16px clamp(18px, 2vw, 24px);
     margin: var(--main-padding) auto 0;
-    max-width: calc(360px + 750px + 16px); /* Control panel + graph panel + gap */
+    max-width: calc(360px + 750px + 16px);
     width: calc(100% - (2 * var(--main-padding)));
-
-    /* Apply the same glassmorphism style as the main panels */
     background-color: var(--surface-1);
     backdrop-filter: var(--backdrop-blur);
     -webkit-backdrop-filter: var(--backdrop-blur);
     border: 1px solid var(--border-color);
-    box-shadow: 0 8px 24px var(--shadow-color);
+    box-shadow: 0 8px 32px var(--shadow-color);
     border-radius: var(--border-radius);
-
-    /* Use flexbox to align items */
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-shrink: 0;
-    position: relative; /* For absolute positioning of elements within */
+    position: relative;
 }
 
-/* Main title style - centered */
-/* Main title style - centered */
 header h1 {
     position: absolute;
     left: 50%;
     transform: translateX(-50%);
-    font-size: clamp(1.25rem, 3vw, 1.5rem);
-    font-weight: 600;
-    color: var(--primary); /* Changed to primary orange color */
+    font-size: clamp(1.3rem, 3vw, 1.6rem);
+    font-weight: 700;
     line-height: 1.2;
-    white-space: nowrap; /* Prevent wrapping */
+    white-space: nowrap;
+    /* Solar Gradient Text */
+    background: linear-gradient(45deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-fill-color: transparent;
 }
 
-/* Enlarged home button with more prominence */
 .return-home-link {
-    padding: 12px 20px;
-    background-color: var(--surface-2);
+    padding: 10px 18px;
+    background-color: transparent;
     color: var(--text-secondary);
     text-decoration: none;
     border: 1px solid var(--border-color);
     border-radius: var(--border-radius-small);
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    font-size: 1.1rem;
+    font-size: 1rem;
     font-weight: 500;
-    line-height: 1;
     transition: all var(--transition-fast);
-    z-index: 2; /* Ensure button stays above other elements */
+    z-index: 2;
 }
 
 .return-home-link:hover,
 .return-home-link:focus {
     color: var(--text-accent);
-    border-color: rgba(var(--primary-rgb), 0.4);
+    border-color: var(--accent-primary);
     transform: translateY(-2px);
-    box-shadow: 0 4px 10px var(--shadow-color);
+    box-shadow: 0 0 15px var(--accent-primary-glow);
+    background-color: var(--surface-2);
     outline: none;
 }
 
-/* Style for the larger icon inside the home link */
 .return-home-link .sun-icon {
     margin-right: 8px;
     font-size: 1.2rem;
+    color: var(--primary);
 }
 
-/* Add a dummy element to balance the header layout with the centered title */
 header::after {
     content: "";
-    width: 1px;
+    flex-basis: 1px;
     visibility: hidden;
-}
-
-/* Responsive adjustments for header */
-@media (max-width: 900px) {
-    header {
-        max-width: 100%;
-        margin-top: 0;
-        border-radius: 0;
-    }
-}
-
-@media (max-width: 480px) {
-    header h1 {
-        position: static;
-        transform: none;
-        margin: 0 auto;
-    }
-
-    .return-home-link {
-        margin-right: auto;
-    }
-
-    header {
-        flex-direction: column;
-        gap: 12px;
-    }
 }
 
 /* ==========================================================================
@@ -184,11 +166,11 @@ header::after {
     justify-content: center;
     width: 100%;
     overflow: hidden;
-    gap: 16px; /* Decreased from var(--main-padding) */
+    gap: 16px;
 }
 
 /* ==========================================================================
-   6. Controls & Graph Panel Styles (Glassmorphism)
+   6. Controls & Graph Panel Styles (Dark Glassmorphism)
    ========================================================================== */
 
 .controls-panel,
@@ -200,7 +182,7 @@ header::after {
     border-radius: var(--border-radius);
     padding: clamp(18px, 2vw, 24px);
     border: 1px solid var(--border-color);
-    box-shadow: 0 8px 24px var(--shadow-color);
+    box-shadow: 0 8px 32px var(--shadow-color);
     height: 100%;
     display: flex;
     flex-direction: column;
@@ -227,7 +209,7 @@ header::after {
 .controls-panel .input-section {
     background-color: var(--surface-2);
     padding: clamp(14px, 1.8vw, 20px);
-    border-radius: var(--border-radius-small);
+    border-radius: var(--border-radius);
     border: 1px solid var(--border-color);
     display: flex;
     flex-direction: column;
@@ -235,10 +217,10 @@ header::after {
 
 .section-title {
     color: var(--text-accent);
-    font-size: clamp(1rem, 2vw, 1.15rem);
+    font-size: clamp(1.1rem, 2vw, 1.25rem);
     margin-bottom: 16px;
     text-align: left;
-    border-bottom: 1px solid rgba(var(--primary-rgb), 0.3);
+    border-bottom: 1px solid var(--border-color);
     padding-bottom: 10px;
     font-weight: 600;
 }
@@ -258,9 +240,9 @@ label {
 input[type="text"],
 input[type="number"],
 input[type="time"] {
-    background-color: #e9ecef;
+    background-color: var(--background-light);
     color: var(--text-primary);
-    border: 1px solid #ced4da;
+    border: 1px solid var(--border-color);
     border-radius: var(--border-radius-small);
     padding: 10px 14px;
     width: 100%;
@@ -277,49 +259,13 @@ input[type="time"]:focus {
     box-shadow: 0 0 0 3px var(--accent-primary-glow);
 }
 
-.input-group {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.field-row {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 8px;
-}
-
-.field-row label {
-    flex-basis: 80px;
-    flex-shrink: 0;
-    text-align: right;
-    margin-bottom: 0;
-}
-
-.field-row input {
-    flex: 1;
-}
-
-.button-group {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-top: 10px;
-}
-
-.time-inputs {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 10px;
-}
-
-.time-inputs .txt {
-    color: var(--text-secondary);
-    margin: 0;
-}
+.input-group { display: flex; flex-direction: column; gap: 10px; }
+.field-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.field-row label { flex-basis: 80px; flex-shrink: 0; text-align: right; margin-bottom: 0; }
+.field-row input { flex: 1; }
+.button-group { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+.time-inputs { display: flex; align-items: center; gap: 10px; }
+.time-inputs .txt { color: var(--text-secondary); }
 
 /* ==========================================================================
    9. Button Styles
@@ -333,29 +279,18 @@ input[type="time"]:focus {
     border-radius: var(--border-radius-small);
     font-weight: 600;
     font-size: clamp(0.85rem, 2.1vw, 0.95rem);
-    transition: transform var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast);
+    transition: all var(--transition-fast);
     cursor: pointer;
     width: 100%;
     text-align: center;
 }
 
-.btn:hover {
+.btn:hover, .btn:focus {
     transform: translateY(-2px);
-    box-shadow: 0 4px 15px var(--accent-primary-glow);
+    box-shadow: 0 0 20px var(--accent-primary-glow);
     background-color: var(--accent-primary);
-    color: var(--text-light);
-}
-
-.btn#detect-location {
-    background: transparent;
-    border: 1px solid var(--accent-primary);
-    color: var(--accent-primary);
-}
-
-.btn#detect-location:hover {
-    background: var(--accent-primary);
-    color: var(--text-light);
-    box-shadow: 0 4px 10px var(--accent-primary-glow);
+    color: var(--background-dark);
+    outline: none;
 }
 
 /* ==========================================================================
@@ -367,14 +302,17 @@ input[type="time"]:focus {
     margin-top: 12px;
     color: var(--text-secondary);
     font-size: clamp(0.8rem, 2vw, 0.9rem);
-    text-align: left;
     font-family: var(--font-mono);
+    background: var(--background-light);
+    padding: 8px 12px;
+    border-radius: var(--border-radius-small);
+    border: 1px solid var(--border-color);
 }
 
 .coordinates-display span,
 #result {
     color: var(--text-accent);
-    font-weight: 500;
+    font-weight: 600;
 }
 
 #result {
@@ -385,9 +323,13 @@ input[type="time"]:focus {
     width: 100%;
     flex-grow: 1;
     min-height: 0;
-    background-color: #ffffff;
-    border: 1px solid #ced4da;
+    /* Softer background color to reduce contrast */
+    background-color: #f0f4f8;
+    border: 1px solid var(--border-color);
     border-radius: var(--border-radius-small);
+    /* Inset shadow to create a sense of depth and a smoother transition */
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.3);
+    overflow: hidden; /* Ensures the graph respects the border-radius */
 }
 
 /* ==========================================================================
@@ -395,160 +337,28 @@ input[type="time"]:focus {
    ========================================================================== */
 
 @media (min-width: 320px) {
-    .button-group {
-        flex-direction: row;
-    }
-    .button-group .btn {
-        flex-grow: 1;
-    }
+    .button-group { flex-direction: row; }
+    .button-group .btn { flex-grow: 1; }
 }
 
 @media (max-width: 900px) {
-    .main-content-area {
-        flex-direction: column;
-        overflow-y: auto;
-        padding: var(--main-padding);
-    }
-
-    .controls-panel {
-        flex: 0 0 auto;
-        width: 100%;
-        max-height: 50vh;
-    }
-
-    .graph-panel {
-        flex-grow: 1;
-        width: 100%;
-        min-height: 300px;
-    }
+    header { max-width: 100%; margin-top: 0; border-radius: 0; }
+    .main-content-area { flex-direction: column; overflow-y: auto; padding: var(--main-padding); }
+    .controls-panel { flex: 0 0 auto; width: 100%; max-height: 50vh; }
+    .graph-panel { flex-grow: 1; width: 100%; min-height: 300px; }
 }
 
 @media (max-width: 480px) {
-    :root {
-        --main-padding: 16px;
-    }
-
-    .field-row {
-        flex-direction: column;
-        align-items: stretch;
-    }
-    .field-row label {
-        text-align: left;
-        flex-basis: auto;
-        margin-bottom: 4px;
-    }
-
-    .button-group,
-    .time-inputs {
-        flex-direction: column;
-    }
+    :root { --main-padding: 16px; }
+    header { flex-direction: column; gap: 12px; }
+    header h1 { position: static; transform: none; margin: 0 auto; text-align: center; }
+    .return-home-link { margin-right: auto; }
+    .field-row { flex-direction: column; align-items: stretch; }
+    .field-row label { text-align: left; flex-basis: auto; margin-bottom: 4px; }
+    .button-group, .time-inputs { flex-direction: column; }
 }
 
 /* ==========================================================================
-   12. Helper & Menu Styles
+   12. Remove unused menu styles for this page
    ========================================================================== */
-
-.menu {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background-color: var(--surface-1);
-    padding: 10px 20px;
-    color: var(--text-primary);
-    position: relative;
-}
-
-.menu .logo {
-    font-size: 1.5em;
-    font-weight: bold;
-    display: block;
-}
-
-.menu ul#main-menu {
-    list-style: none;
-    display: flex;
-    margin: 0;
-    padding: 0;
-}
-
-.menu ul#main-menu li {
-    margin-left: 20px;
-}
-
-.menu ul#main-menu li a {
-    text-decoration: none;
-    color: var(--text-secondary);
-    transition: color var(--transition-fast);
-}
-
-.menu ul#main-menu li a:hover {
-    color: var(--text-primary);
-}
-
-.menu-toggle {
-    display: none;
-    background: none;
-    border: none;
-    cursor: pointer;
-    padding: 5px;
-    color: var(--text-primary);
-}
-
-.mode-selector {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.mode-btn {
-    padding: 10px;
-    border: 1px solid var(--border-color);
-    background-color: transparent;
-    color: var(--text-secondary);
-    cursor: pointer;
-    text-align: center;
-    border-radius: var(--border-radius-small);
-    transition: background-color var(--transition-fast), color var(--transition-fast);
-}
-
-.mode-btn.active {
-    background-color: var(--accent-primary);
-    color: var(--text-light);
-    border-color: var(--accent-primary);
-}
-
-.mode-btn:hover:not(.active) {
-    background-color: var(--surface-2);
-    color: var(--text-primary);
-}
-
-@media (max-width: 768px) {
-    .menu .logo { display: none; }
-    .menu-toggle { display: block; }
-    .menu { justify-content: flex-end; }
-
-    .menu ul#main-menu {
-        display: none;
-        flex-direction: column;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        width: 100%;
-        background-color: var(--surface-1);
-        backdrop-filter: var(--backdrop-blur);
-        -webkit-backdrop-filter: var(--backdrop-blur);
-        padding: 0;
-        z-index: 1000;
-        border-top: 1px solid var(--border-color);
-    }
-
-    .menu ul#main-menu.menu-open { display: flex; }
-    .menu ul#main-menu li { margin: 0; width: 100%; }
-    .menu ul#main-menu li a {
-        display: block;
-        padding: 15px 20px;
-        text-align: left;
-        border-bottom: 1px solid var(--border-color);
-    }
-    .menu ul#main-menu li:last-child a { border-bottom: none; }
-}
+.menu, .mode-selector { display: none; }
