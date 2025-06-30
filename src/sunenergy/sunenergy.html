@@ -6,6 +6,9 @@
                 <link rel="stylesheet" href="style.css" />
             </head>
             <body>
+            <!-- Hidden checkbox to manage the panel's open/closed state -->
+            <input type="checkbox" id="panel-toggle" class="panel-toggle-checkbox">
+
             <header>
                 <a href="../index.html" class="return-home-link">
                     <span class="sun-icon">☀️</span> Home
@@ -15,8 +18,16 @@
 
             <main class="main-content-area">
                 <aside class="controls-panel">
-                    <section class="input-section location-section">
+                    <!-- Label acts as the handle to open the panel -->
+                    <label for="panel-toggle" class="panel-handle" id="panel-handle">
+                        <span class="handle-bar"></span>
                         <h2 class="section-title">Location</h2>
+                    </label>
+                    <!-- Label acts as the close button -->
+                    <label for="panel-toggle" id="close-panel-btn" class="btn-close-panel" aria-label="Close Controls">&times;</label>
+
+                    <div class="panel-content">
+                    <section class="input-section location-section">
                         <div class="input-group">
                             <input id="address" type="text" placeholder="Enter address or city"/>
                             <div class="button-group">
@@ -39,14 +50,16 @@
                             </div>
                         </div>
                     </section>
+
                     <section class="input-section energy-section">
                         <h2 class="section-title">Anzeigemodus</h2>
-                        <div class="mode-selector">
+                        <div class="button-group">
                             <button class="mode-btn active" data-mode="day">Tag</button>
                             <button class="mode-btn" data-mode="month">Monat</button>
                             <button class="mode-btn" data-mode="year">Jahr</button>
                         </div>
                     </section>
+                    </div>
                 </aside>
 
                 <section class="graph-panel">

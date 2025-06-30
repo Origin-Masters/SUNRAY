@@ -6,6 +6,9 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<!-- Hidden checkbox to manage the panel's open/closed state -->
+<input type="checkbox" id="panel-toggle" class="panel-toggle-checkbox">
+
 <header>
     <a href="../index.html" class="return-home-link">
         <span class="sun-icon">☀️</span> Home
@@ -14,50 +17,60 @@
 </header>
 
 <main class="main-content-area">
-    <aside class="controls-panel">
-        <section class="input-section location-section">
+    <aside class="controls-panel" id="controls-panel">
+        <!-- Label acts as the handle to open the panel -->
+        <label for="panel-toggle" class="panel-handle" id="panel-handle">
+            <span class="handle-bar"></span>
             <h2 class="section-title">Location</h2>
-            <div class="input-group">
-                <input id="address" type="text" placeholder="Enter address or city"/>
-                <div class="button-group">
-                    <button id="search-location" class="btn">Search</button>
-                    <button id="detect-location" class="btn">Use my location</button>
-                </div>
-                <div id="coordinates" class="coordinates-display">
-                    Lat: <span id="lat"></span>, Lon: <span id="lon"></span>
-                </div>
-            </div>
-        </section>
+        </label>
+        <!-- Label acts as the close button -->
+        <label for="panel-toggle" id="close-panel-btn" class="btn-close-panel" aria-label="Close Controls">&times;</label>
 
-        <section class="input-section timespan-section">
-            <h2 class="section-title">Time Range</h2>
-            <div class="input-group">
-                <div class="time-inputs">
-                    <input type="time" id="time-from" value="06:00">
-                    <span class="txt">to</span>
-                    <input type="time" id="time-to" value="20:00">
+        <div class="panel-content">
+            <section class="input-section location-section">
+                <!-- The h2 title is now in the handle, so it's removed from here -->
+                <div class="input-group">
+                    <input id="address" type="text" placeholder="Enter address or city"/>
+                    <div class="button-group">
+                        <button id="search-location" class="btn">Search</button>
+                        <button id="detect-location" class="btn">Use my location</button>
+                    </div>
+                    <div id="coordinates" class="coordinates-display">
+                        Lat: <span id="lat"></span>, Lon: <span id="lon"></span>
+                    </div>
                 </div>
-            </div>
-        </section>
+            </section>
 
-        <section class="input-section azimuth-section">
-            <h2 class="section-title">Sun Position</h2>
-            <div class="input-group">
-                <div class="field-row">
-                    <label for="azimuth">Azimuth:</label>
-                    <input id="azimuth" type="number"/>
+            <section class="input-section timespan-section">
+                <h2 class="section-title">Time Range</h2>
+                <div class="input-group">
+                    <div class="time-inputs">
+                        <input type="time" id="time-from" value="06:00">
+                        <span class="txt">to</span>
+                        <input type="time" id="time-to" value="20:00">
+                    </div>
                 </div>
-                <div class="field-row">
-                    <label for="altitude">Altitude:</label>
-                    <input id="altitude" type="number"/>
+            </section>
+
+            <section class="input-section azimuth-section">
+                <h2 class="section-title">Sun Position</h2>
+                <div class="input-group">
+                    <div class="field-row">
+                        <label for="azimuth">Azimuth:</label>
+                        <input id="azimuth" type="number"/>
+                    </div>
+                    <div class="field-row">
+                        <label for="altitude">Altitude:</label>
+                        <input id="altitude" type="number"/>
+                    </div>
+                    <button id="ok" class="btn">Konvertierung</button>
+                    <div class="result-display">
+                        <span class="txt">(X,Y) = </span>
+                        <span id="result"></span>
+                    </div>
                 </div>
-                <button id="ok" class="btn">Konvertierung</button>
-                <div class="result-display">
-                    <span class="txt">(X,Y) = </span>
-                    <span id="result"></span>
-                </div>
-            </div>
-        </section>
+            </section>
+        </div>
     </aside>
 
     <section class="graph-panel">
