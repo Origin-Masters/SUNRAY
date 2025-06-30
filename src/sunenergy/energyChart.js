@@ -29,8 +29,7 @@ export async function drawEnergyDiagram(eventCoordinates) {
 
 
 
-   // const theData = Array.isArray(eventCoordinates) ? eventCoordinates : sampleData;
-    const theData = await getDailyRadiation(6.995968,49.240474,new Date().getMonth()+1,'06','21');
+    const theData = Array.isArray(eventCoordinates) ? eventCoordinates : sampleData;
     console.log(theData);
     // Initialize the board
 

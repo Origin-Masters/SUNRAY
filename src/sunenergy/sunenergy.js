@@ -1,4 +1,4 @@
- //import { getHourlyRadiation, getMonthlyRadiation, getYearlyRadiation } from './pvgisService.js';
+ import {getDailyRadiation, getHourlyRadiation, getMonthlyRadiation, getYearlyRadiation} from './pvgisService.js';
 import { drawEnergyDiagram } from './energyChart.js';
 // Import the location handlers
 import { handleAddressSearch, handleDetectLocation } from '../sunposition/locationService.js';
@@ -28,46 +28,46 @@ async function handleModeButtonClick(event, modeButtons) {
     const activeButton = event.currentTarget;
     activeButton.classList.add('active');
 
+    let data;
     const selectedMode = activeButton.dataset.mode;
     const today = new Date();
-    let data;
 
     // Get lat/lon from the DOM elements updated by locationService.js
     const lat = parseFloat(document.getElementById('lat').textContent);
     const lon = parseFloat(document.getElementById('lon').textContent);
 
+    const timeFrom = document.getElementById('time-from').value;
+    const timeTo = document.getElementById('time-to').value;
     // Validate that the location has been set.
     if (isNaN(lat) || isNaN(lon)) {
         alert("Location not available. Please set a location first.");
         activeButton.classList.remove('active');
         return;
     }
-
     try {
         // Fetch data based on the selected mode.
         switch (selectedMode) {
             case 'day':
-                // For 'daily', we get hourly radiation for the current day.
+
                 console.log("day mode selected");
-                //TODO
+                 data = await getDailyRadiation(lat, lon, today.getMonth() + 1, today.getDate(), timeFrom, timeTo);
+
                 break;
             case 'month':
-                // For 'monthly', we get the average daily radiation for the current month.
                 console.log("month mode selected");
-                // TODO
+                 data = await getMonthlyRadiation(lat, lon);
                 break;
             case 'year':
                 // For 'yearly', we get the average monthly radiation for the current year.
                 console.log("year mode selected");
-                //TODO
+                data = await getYearlyRadiation(lat, lon);
                  break;
             default:
                 console.error('Unknown mode:', selectedMode);
                 return;
         }
-        // Redraw the diagram with the new data and the selected mode for context.
-        //TODO
-        //drawEnergyDiagram(data, selectedMode);
+        drawEnergyDiagram(data);
+
     } catch (error) {
         console.error(`Failed to fetch ${selectedMode} radiation data:`, error);
         alert(`Could not load data for ${selectedMode} view. Please try again later.`);
