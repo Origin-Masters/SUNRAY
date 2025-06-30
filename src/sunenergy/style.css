@@ -376,7 +376,7 @@ input[type="time"]:focus {
    11. Responsive Adjustments (Mobile-First Bottom Sheet UI)
    ========================================================================== */
 
-@media (max-width: 900px) {
+@media (max-width: 768px) {
     body {
         overflow: hidden;
     }
