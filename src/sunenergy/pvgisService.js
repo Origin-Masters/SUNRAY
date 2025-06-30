@@ -6,6 +6,48 @@ import {consumeResponse} from "../sunposition/sun-nasa-jpl.js";
 
 const CORS_ANYWHERE = 'https://sunray.jpl-proxy.workers.dev';
 
+/* Use an API: NASA POWER API
+NASA’s POWER (Prediction Of Worldwide Energy Resources) API provides monthly average solar radiation data based on coordinates.
+ */
+export async function getMonthlyRadiation(lat, lon) {
+    const url = `https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=ALLSKY_SFC_SW_DWN&community=RE&longitude=${lon}&latitude=${lat}&format=JSON`;
+
+    try {
+        const response = await fetch(`${CORS_ANYWHERE}/?${url}`);
+        const data = await response.json();
+
+        const radiation = data.properties.parameter.ALLSKY_SFC_SW_DWN;
+        console.log("Monthly Solar Radiation (kWh/m²/day):", radiation);
+
+        return radiation;
+    } catch (error) {
+        console.error("Failed to fetch solar radiation data:", error);
+        return null;
+    }
+}
+
+export async function getYearlyRadiation(lat, lon) {
+    const daysInMonth = {
+        JAN: 31, FEB: 28, MAR: 31, APR: 30, MAY: 31, JUN: 30,
+        JUL: 31, AUG: 31, SEP: 30, OCT: 31, NOV: 30, DEC: 31
+    };
+
+    try {
+        const monthly = await getMonthlyRadiation(lat, lon);
+        let yearlyTotal = 0;
+
+        for (const month in monthly) {
+            if (month==='ANN') continue;
+            yearlyTotal += monthly[month] * daysInMonth[month];
+        }
+
+        console.log("Estimated Yearly Solar Radiation (kWh/m²/year):", yearlyTotal.toFixed(2));
+        return yearlyTotal;
+    } catch (err) {
+        console.error("Error fetching or calculating solar radiation:", err);
+        return null;
+    }
+}
 // Holt von PVGIS CSV-Strahlungsdaten für gegebene Koordinaten und Tag
 // Gibt ein Objekt mit durchschnittlicher Sonnenstrahlung (kW/m²) pro Stunde zurück
 export async function getDailyRadiation(longitude, latitude,month,hour_start, hours_end) {
