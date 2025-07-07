@@ -4,10 +4,10 @@
 ## KW 26-28
 
 ### Aktuellen Stand
-(Ausgefüllt von Auftragnehme)
+*  Refactoring der Datenverarbeitung und Visualisierung abgeschlossen
+*  JSXGraph-Funktionen erweitert
 
 ### Feedback vom Auftraggeber
-
 * Vite Build funktioniert noch nicht, jedoch der Grund und eine Lösung sind gefunden.
 * Die Hauptseite `index.html` kann man besser mit CSS gestalten als mit JS. 
   (Sowohl Link und Hover-Effects(= Mouse Enter) kann man mit CSS realisieren)
@@ -21,6 +21,8 @@
 * Branches in Repo klar definieren: 
   * `master` = ready to deploy
   * `sprints` = Sprint Feedback, wird id.R von Auftragsgeber genutzt um Sprints zu aktualisieren, entkoppeln von Entwicklungsschritten. 
+* Design der Subseite an dem Theme anpassen
+* Mobile Ansicht optimieren
 
 
 ## KW 24-26
