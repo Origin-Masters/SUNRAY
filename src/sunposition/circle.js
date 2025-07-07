@@ -46,7 +46,8 @@ function drawSunPath(board, sunData) {
         strokeColor: 'red',
         strokeWidth: 2,
         highlight: true,
-        fixed: true
+        // keepAspectRatio: true // This will prevent stretching
+        fixed: true,
     });
 }
 
