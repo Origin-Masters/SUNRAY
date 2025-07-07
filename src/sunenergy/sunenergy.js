@@ -65,7 +65,7 @@ import {getDailyRadiation, getMonthlyRadiation, getYearlyRadiation} from './pvgi
                 case 'day':
 
                     console.log("day mode selected");
-                     data = await getDailyRadiation(lat, lon, today.getMonth() + 1, today.getDate(), timeFrom, timeTo);
+                     data = await getDailyRadiation(lon, lat, today.getMonth() + 1, today.getDate());
 
                     break;
                 case 'month':

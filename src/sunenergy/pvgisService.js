@@ -50,17 +50,23 @@ export async function getYearlyRadiation(lat, lon) {
 }
 // Holt von PVGIS CSV-Strahlungsdaten für gegebene Koordinaten und Tag
 // Gibt ein Objekt mit durchschnittlicher Sonnenstrahlung (kW/m²) pro Stunde zurück
-export async function getDailyRadiation(longitude, latitude,month,hour_start, hours_end) {
+
+export async function getDailyRadiation(longitude, latitude, month, day) {
     const urlParam = {
         lat: latitude,
         lon: longitude,
         outputformat: 'csv',
         month: month,
+        day: day, // Add the day parameter
         localtime: 1,
-        global:1
+        global: 1
     };
 
-    const request = `${CORS_ANYWHERE}/?${API_URL_PREFIX}/DRcalc?${new URLSearchParams(urlParam)}`;
+    // Correctly construct the request URL with the query string.
+    const requestUrl = new URL(`${API_URL_PREFIX}DRcalc`);
+    requestUrl.search = new URLSearchParams(urlParam).toString();
+    const request = `${CORS_ANYWHERE}/?${requestUrl}`;
+
     const response = await fetch(request);
     if (!response.ok) {
         throw new Error(`Response status: ${response.status}`);
@@ -72,22 +78,19 @@ export async function getDailyRadiation(longitude, latitude,month,hour_start, ho
     let result = []; //results: hours, Global irradiance on a fixed plane (W/m2) and hours as string
 
     for await (const line of generator) {
-        if (isInDataBlock) { //falls bereits in datenblock
-            // end of data
-            if (line.trim().length === 0) { //Ende des datenblocks
+        if (isInDataBlock) { // If already in the data block
+            // End of data
+            if (line.trim().length === 0) { // End of the data block
                 break;
             }
 
             const parts = line.split(/\s+/);
-            const hours = parts[0].substring(0,2);
+            const timeStr = parts[0]; // e.g., "05:30"
+            const hour = parseInt(timeStr.substring(0, 2), 10);
+            const irradiance = parseFloat(parts[1]);
 
-            if (hours < hour_start) {
-                continue;
-            } else if (hours > hours_end) {
-                break;
-            } else {
-                result.push([Number.parseInt(hours),Number.parseFloat(parts[1]),hours]);
-            }
+            // The API returns data for the whole day, so we don't need to filter by hour here.
+            result.push([hour, irradiance, timeStr]);
         }
 
         if (line.trim().startsWith("time")) {
