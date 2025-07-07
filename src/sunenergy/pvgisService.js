@@ -9,64 +9,62 @@ const CORS_ANYWHERE = 'https://sunray.jpl-proxy.workers.dev';
 /* Use an API: NASA POWER API
 NASA’s POWER (Prediction Of Worldwide Energy Resources) API provides monthly average solar radiation data based on coordinates.
  */
-export async function getMonthlyRadiation(lat, lon) {
+export async function getMonthlyRadiation(lat, lon, month , year) {
+    const daysInMonth = new Date(year, month, 0).getDate();
+    const monthlyData = [];
+
+    for (let day = 1; day <= daysInMonth; day++) {
+        const result = await getDailyRadiation(lon, lat, month, day);
+        if (!result || result.length === 0) {
+            monthlyData.push([day, 0]);
+            continue;
+        }
+        let sum = 0;
+        result.forEach(entry => sum += entry[1]);
+        const average = sum / result.length;
+        monthlyData.push([day, average]);
+    }
+    return monthlyData;
+}
+
+// src/sunenergy/pvgisService.js
+
+export async function getYearlyRadiation(lat, lon) {
     const url = `https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=ALLSKY_SFC_SW_DWN&community=RE&longitude=${lon}&latitude=${lat}&format=JSON`;
+    const CORS_ANYWHERE = 'https://sunray.jpl-proxy.workers.dev';
 
     try {
         const response = await fetch(`${CORS_ANYWHERE}/?${url}`);
         const data = await response.json();
 
         const radiation = data.properties.parameter.ALLSKY_SFC_SW_DWN;
-        console.log("Monthly Solar Radiation (kWh/m²/day):", radiation);
-
-        return radiation;
+        // Format: {JAN: 0.85, FEB: 1.59, ...}
+        const months = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+        const result = [];
+        months.forEach((m, i) => {
+            if (radiation[m] !== undefined) {
+                result.push([i + 1, radiation[m], m]);
+            }
+        });
+        return result; // [[1, 0.85, 'JAN'], ...]
     } catch (error) {
         console.error("Failed to fetch solar radiation data:", error);
         return null;
     }
 }
-
-export async function getYearlyRadiation(lat, lon) {
-    const daysInMonth = {
-        JAN: 31, FEB: 28, MAR: 31, APR: 30, MAY: 31, JUN: 30,
-        JUL: 31, AUG: 31, SEP: 30, OCT: 31, NOV: 30, DEC: 31
-    };
-
-    try {
-        const monthly = await getMonthlyRadiation(lat, lon);
-        let yearlyTotal = 0;
-
-        for (const month in monthly) {
-            if (month==='ANN') continue;
-            yearlyTotal += monthly[month] * daysInMonth[month];
-        }
-
-        console.log("Estimated Yearly Solar Radiation (kWh/m²/year):", yearlyTotal.toFixed(2));
-        return yearlyTotal;
-    } catch (err) {
-        console.error("Error fetching or calculating solar radiation:", err);
-        return null;
-    }
-}
 // Holt von PVGIS CSV-Strahlungsdaten für gegebene Koordinaten und Tag
 // Gibt ein Objekt mit durchschnittlicher Sonnenstrahlung (kW/m²) pro Stunde zurück
-
-export async function getDailyRadiation(longitude, latitude, month, day) {
+export async function getDailyRadiation(longitude, latitude,month,hour_start, hours_end) {
     const urlParam = {
         lat: latitude,
         lon: longitude,
         outputformat: 'csv',
         month: month,
-        day: day, // Add the day parameter
         localtime: 1,
-        global: 1
+        global:1
     };
 
-    // Correctly construct the request URL with the query string.
-    const requestUrl = new URL(`${API_URL_PREFIX}DRcalc`);
-    requestUrl.search = new URLSearchParams(urlParam).toString();
-    const request = `${CORS_ANYWHERE}/?${requestUrl}`;
-
+    const request = `${CORS_ANYWHERE}/?${API_URL_PREFIX}/DRcalc?${new URLSearchParams(urlParam)}`;
     const response = await fetch(request);
     if (!response.ok) {
         throw new Error(`Response status: ${response.status}`);
@@ -78,19 +76,22 @@ export async function getDailyRadiation(longitude, latitude, month, day) {
     let result = []; //results: hours, Global irradiance on a fixed plane (W/m2) and hours as string
 
     for await (const line of generator) {
-        if (isInDataBlock) { // If already in the data block
-            // End of data
-            if (line.trim().length === 0) { // End of the data block
+        if (isInDataBlock) { //falls bereits in datenblock
+            // end of data
+            if (line.trim().length === 0) { //Ende des datenblocks
                 break;
             }
 
             const parts = line.split(/\s+/);
-            const timeStr = parts[0]; // e.g., "05:30"
-            const hour = parseInt(timeStr.substring(0, 2), 10);
-            const irradiance = parseFloat(parts[1]);
+            const hours = parts[0].substring(0,2);
 
-            // The API returns data for the whole day, so we don't need to filter by hour here.
-            result.push([hour, irradiance, timeStr]);
+            if (hours < hour_start) {
+                continue;
+            } else if (hours > hours_end) {
+                break;
+            } else {
+                result.push([Number.parseInt(hours),Number.parseFloat(parts[1]),hours]);
+            }
         }
 
         if (line.trim().startsWith("time")) {
