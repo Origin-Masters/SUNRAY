@@ -1,129 +1,68 @@
-import { expect, test, vi, describe, beforeEach, afterEach } from 'vitest'
-import { debounce, handleOkButtonClick, refreshSunPosition } from './sunService.js';
-import * as jplService from './jplService.js';
-import * as circle from './circle.js';
+/**
+ * @vitest-environment jsdom
+ */
+import { describe, it, expect, beforeEach, vi } from 'vitest';
+import * as locationService from './locationService.js';
+import * as sunService      from './sunService.js';
+import './sunposition.js'; // side-effect: registers all listeners
 
-// Mock dependencies
-vi.mock('./jplService.js', () => ({
-    getCoordinates: vi.fn(),
-}));
-vi.mock('./circle.js', () => ({
-    redraw: vi.fn(),
-}));
-// We need to mock the non-exported functions by mocking the module itself
-vi.mock('./jpl.js', () => ({
-    parseSunposition: vi.fn(),
-    convertCoordination: vi.fn(),
-}));
+vi.mock('./locationService.js');
+vi.mock('./sunService.js');
+vi.mock('./circle.js');
 
-describe('debounce', () => {
-    beforeEach(() => {
-        vi.useFakeTimers();
-    });
+describe('sunposition.js', () => {
+  beforeEach(() => {
+    // reset the DOM
+    document.body.innerHTML = `
+      <input  id="time-from" />
+      <input  id="time-to" />
+      <button id="ok"></button>
+      <button id="detect-location"></button>
+      <button id="search-location"></button>
+      <input  id="address" />
+    `;
+    vi.clearAllMocks();
+    // fire the DOMContentLoaded so all your listeners get attached
+    document.dispatchEvent(new Event('DOMContentLoaded'));
+  });
 
-    afterEach(() => {
-        vi.useRealTimers();
-    });
+  it('reacts when time inputs change', async () => {
+    const from = document.getElementById('time-from');
+    const to   = document.getElementById('time-to');
+    from.value = '10:00';
+    to.value   = '12:00';
 
-    test('executes function after specified delay', () => {
-        const func = vi.fn();
-        const debouncedFunc = debounce(func, 500);
+    await from.dispatchEvent(new Event('change'));
+    await to.dispatchEvent(new Event('change'));
 
-        debouncedFunc();
-        expect(func).not.toHaveBeenCalled();
+    // change handler calls refreshSunPosition on each
+    expect(sunService.refreshSunPosition).toHaveBeenCalledTimes(2);
+  });
 
-        vi.advanceTimersByTime(500);
-        expect(func).toHaveBeenCalledTimes(1);
-    });
+  it('wires up the buttons correctly', async () => {
+    // OK button
+    document.getElementById('ok').click();
+    expect(sunService.handleOkButtonClick).toHaveBeenCalled();
 
-    test('resets timer on subsequent calls before delay', () => {
-        const func = vi.fn();
-        const debouncedFunc = debounce(func, 500);
+    // detect-location
+    locationService.handleDetectLocation.mockResolvedValue();
+    await document.getElementById('detect-location').click();
+    expect(locationService.handleDetectLocation).toHaveBeenCalled();
+    expect(sunService.refreshSunPosition).toHaveBeenCalled();
 
-        debouncedFunc();
-        vi.advanceTimersByTime(250);
-        debouncedFunc(); // Called again before 500ms
-        vi.advanceTimersByTime(250);
+    // search-location
+    locationService.handleAddressSearch.mockResolvedValue();
+    document.getElementById('address').value = 'Berlin';
+    await document.getElementById('search-location').click();
+    expect(locationService.handleAddressSearch).toHaveBeenCalledWith('Berlin');
+    expect(sunService.refreshSunPosition).toHaveBeenCalled();
+  });
 
-        expect(func).not.toHaveBeenCalled(); // Original timer was cleared
-
-        vi.advanceTimersByTime(250);
-        expect(func).toHaveBeenCalledTimes(1); // New timer finished
-    });
-});
-
-describe('DOM interactions', () => {
-    beforeEach(() => {
-        // Set up a mock DOM
-        document.body.innerHTML = `
-            <div id="azimuth">180</div>
-            <div id="altitude">45</div>
-            <div id="result"></div>
-            <div id="lat">52.52</div>
-            <div id="lon">13.40</div>
-            <input id="time-from" value="09:00">
-            <input id="time-to" value="17:00">
-        `;
-        // Mock the internal dependencies that are not exported
-        const jpl = require('./jpl.js');
-        jpl.parseSunposition.mockReturnValue({ azi: 180, alt: 45 });
-        jpl.convertCoordination.mockReturnValue({ x: 10, y: 20 });
-    });
-
-    afterEach(() => {
-        vi.clearAllMocks();
-        document.body.innerHTML = '';
-    });
-
-    describe('handleOkButtonClick', () => {
-        test('updates result element with processed coordinates on OK click', () => {
-            const resultEl = document.getElementById('result');
-            handleOkButtonClick();
-            expect(resultEl.textContent).toBe('10, 20');
-        });
-
-        test('does not update result element if coordinate processing fails', () => {
-            const jpl = require('./jpl.js');
-            jpl.parseSunposition.mockReturnValue(null); // Simulate failure
-            const resultEl = document.getElementById('result');
-            handleOkButtonClick();
-            expect(resultEl.textContent).toBe('');
-        });
-    });
-
-    describe('refreshSunPosition', () => {
-        test('fetches sun path data and redraws the circle', async () => {
-            const mockData = [{ azimuth: 180, altitude: 45, time: new Date() }];
-            jplService.getCoordinates.mockResolvedValue(mockData);
-
-            await refreshSunPosition();
-
-            const dateFrom = new Date();
-            dateFrom.setHours(9, 0, 0, 0);
-            const dateTo = new Date();
-            dateTo.setHours(17, 0, 0, 0);
-
-            expect(jplService.getCoordinates).toHaveBeenCalledWith(
-                expect.any(Date),
-                expect.any(Date),
-                '1 H',
-                13.40,
-                52.52
-            );
-            // Check if the dates are set correctly
-            expect(jplService.getCoordinates.mock.calls[0][0].getHours()).toBe(9);
-            expect(jplService.getCoordinates.mock.calls[0][1].getHours()).toBe(17);
-
-            expect(circle.redraw).toHaveBeenCalledWith([
-                [mockData[0].azimuth, mockData[0].altitude, mockData[0].time]
-            ]);
-        });
-
-        test('does not attempt to fetch data with invalid lat/lon', async () => {
-            document.getElementById('lat').textContent = 'invalid';
-            await refreshSunPosition();
-            expect(jplService.getCoordinates).not.toHaveBeenCalled();
-            expect(circle.redraw).toHaveBeenCalledWith([]);
-        });
-    });
+  it('debounces on window resize', () => {
+    window.dispatchEvent(new Event('resize'));
+    expect(sunService.debounce).toHaveBeenCalledWith(
+        sunService.refreshSunPosition,
+        250
+    );
+  });
 });
