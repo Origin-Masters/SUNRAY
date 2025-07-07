@@ -74,6 +74,7 @@ export async function drawEnergyDiagram(eventCoordinates) {
         grid: true,
         showNavigation: true,
         showCopyright: false ,
+        //keepAspectRatio: true // This will prevent stretching
     });
 
 

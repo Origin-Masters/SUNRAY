@@ -351,7 +351,8 @@ input[type="time"]:focus {
 
 /* Hide mobile-only controls by default */
 .handle-bar,
-.btn-close-panel {
+.btn-close-panel,
+.panel-handle {
     display: none;
 }
 
@@ -361,15 +362,9 @@ input[type="time"]:focus {
     display: flex;
     flex-direction: column;
     gap: clamp(18px, 2vw, 24px);
-}
-
-/* Desktop styles for the handle (which just contains the title) */
-.panel-handle {
-    padding: clamp(18px, 2vw, 24px) clamp(18px, 2vw, 24px) 0;
-}
-
-.panel-handle .section-title {
-    margin: 0;
+    /* Add this to allow scrolling within the content on desktop if needed */
+    overflow-y: auto;
+    height: 100%;
 }
 
 /* ==========================================================================
@@ -388,6 +383,25 @@ input[type="time"]:focus {
         border-left: none;
         border-right: none;
         border-top: none;
+        /* Added from 480px query */
+        justify-content: space-between;
+        gap: 16px;
+        padding: 12px var(--main-padding);
+    }
+
+    /* Added from 480px query */
+    header h1 {
+        position: static;
+        transform: none;
+        text-align: right;
+        white-space: normal;
+        font-size: 1.2rem; /* Slightly larger for tablets */
+        line-height: 1.3;
+    }
+
+    /* Added from 480px query */
+    .return-home-link {
+        flex-shrink: 0;
     }
 
     .main-content-area {
@@ -428,6 +442,8 @@ input[type="time"]:focus {
         flex-direction: column;
         padding: 0;
         gap: 0;
+        /* Remove overflow from the panel itself on mobile */
+        overflow-y: hidden;
     }
 
     .panel-toggle-checkbox:checked ~ .main-content-area .controls-panel {
@@ -435,6 +451,7 @@ input[type="time"]:focus {
     }
 
     .panel-handle {
+        display: block; /* Make handle visible on mobile */
         padding: 12px var(--main-padding) 20px;
         cursor: grab;
         text-align: center;
@@ -487,15 +504,16 @@ input[type="time"]:focus {
         overflow-y: auto;
         padding: 0 var(--main-padding) var(--main-padding);
         -webkit-overflow-scrolling: touch;
+        /* Remove desktop-specific height */
+        height: auto;
     }
 }
 
 @media (max-width: 480px) {
     :root { --main-padding: 16px; }
-    header { flex-direction: column; gap: 12px; padding-bottom: 16px; }
-    header h1 { position: static; transform: none; text-align: center; }
-    .return-home-link { margin: 0 auto; }
-
+    header h1 {
+        font-size: 1.1rem; /* Adjust font size for smaller screens */
+    }
     .field-row { flex-direction: column; align-items: stretch; }
     .field-row label { text-align: left; flex-basis: auto; margin-bottom: 4px; }
     .button-group, .time-inputs { flex-direction: column; }
@@ -505,3 +523,18 @@ input[type="time"]:focus {
    12. Remove unused menu styles for this page
    ========================================================================== */
 .menu, .mode-selector { display: none; }
+
+/* ==========================================================================
+   13. Panel Toggle Checkbox (for mobile bottom sheet)
+   ========================================================================== */
+.panel-toggle-checkbox {
+    /* Visually hide the checkbox but keep it accessible */
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
