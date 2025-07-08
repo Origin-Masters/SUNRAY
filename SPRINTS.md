@@ -1,6 +1,24 @@
 # Sprints
 (umgekehrt chronologisch zu führen)
 
+## KW 28-35
+
+### Aktuellen Stand
+(Vom Auftragnehmer auszufüllen)
+
+### Feedback vom Auftraggeber
+
+* Darstellung von Balken Diagram in Sun Energie verbessert (wissenschaftliche Qualität)
+* Das fetch von Energie-Daten verbessert (Weniger fetch, mehr payload pro fetch) 
+* Darstellung der XY-Koordinate in Sun Position beim Mouse Hover entfernen
+* Sound im Hintergrund per Default ausschalten, opt-in einschalten
+* Die Erweiterung von Unit-Test finde ich gut.
+* Das Konzept von auto-Deploy ist auch robust (gut umgesetzt).
+
+### Zielsetzung
+
+
+
 ## KW 26-28
 
 ### Aktuellen Stand
