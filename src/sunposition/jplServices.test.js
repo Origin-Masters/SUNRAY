@@ -11,6 +11,8 @@ describe('jplService', () => {
         vi.clearAllMocks();
     });
 
+
+    // split a CSV line into the correct fields
     it('parseCoordinate() splits a CSV line into the correct fields', () => {
         const line = '2025-05-12 01:00,0,0,123.456789,45.123456';
         expect(parseCoordinate(line)).toEqual({
@@ -33,6 +35,7 @@ describe('jplService', () => {
             '2025-05-12 01:00,0,0,10,20',
             '$$EOE'
         ];
+        // Mock the fetchSunPosition to return an async generator that yields lines
         fetchSunPosition.mockResolvedValue((async function*() {
             for (const l of lines) yield l;
         })());
@@ -50,6 +53,8 @@ describe('jplService', () => {
         }]);
     });
 
+    // Test that getCoordinates() skips header and footer lines
+    //
     it('getCoordinates() propagates fetch errors without wrapping', async () => {
         fetchSunPosition.mockRejectedValue(new Error('network down'));
 
