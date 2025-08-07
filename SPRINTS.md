@@ -1,13 +1,31 @@
 # Sprints
 (umgekehrt chronologisch zu führen)
 
-## KW 26-28
+## KW 28-35
 
 ### Aktuellen Stand
-(Ausgefüllt von Auftragnehmer)
+(Vom Auftragnehmer auszufüllen)
 
 ### Feedback vom Auftraggeber
 
+* Darstellung von Balken Diagram in Sun Energie verbessert (wissenschaftliche Qualität)
+* Das fetch von Energie-Daten verbessert (Weniger fetch, mehr payload pro fetch) 
+* Darstellung der XY-Koordinate in Sun Position beim Mouse Hover entfernen
+* Sound im Hintergrund per Default ausschalten, opt-in einschalten
+* Die Erweiterung von Unit-Test finde ich gut.
+* Das Konzept von auto-Deploy ist auch robust (gut umgesetzt).
+
+### Zielsetzung
+
+
+
+## KW 26-28
+
+### Aktuellen Stand
+*  Refactoring der Datenverarbeitung und Visualisierung abgeschlossen
+*  JSXGraph-Funktionen erweitert
+
+### Feedback vom Auftraggeber
 * Vite Build funktioniert noch nicht, jedoch der Grund und eine Lösung sind gefunden.
 * Die Hauptseite `index.html` kann man besser mit CSS gestalten als mit JS. 
   (Sowohl Link und Hover-Effects(= Mouse Enter) kann man mit CSS realisieren)
@@ -21,6 +39,8 @@
 * Branches in Repo klar definieren: 
   * `master` = ready to deploy
   * `sprints` = Sprint Feedback, wird id.R von Auftragsgeber genutzt um Sprints zu aktualisieren, entkoppeln von Entwicklungsschritten. 
+* Design der Subseite an dem Theme anpassen
+* Mobile Ansicht optimieren
 
 
 ## KW 24-26
