@@ -9,22 +9,32 @@ const CORS_ANYWHERE = 'https://sunray.jpl-proxy.workers.dev';
 /* Use an API: NASA POWER API
 NASA’s POWER (Prediction Of Worldwide Energy Resources) API provides monthly average solar radiation data based on coordinates.
  */
-export async function getMonthlyRadiation(lat, lon, month , year) {
+// Fetch all daily radiation values for a given month in one call
+export async function getMonthlyRadiation(lat, lon, month, year) {
+    const mm = String(month).padStart(2, '0');
     const daysInMonth = new Date(year, month, 0).getDate();
-    const monthlyData = [];
+    const startDate = `${year}${mm}01`;
+    const endDate = `${year}${mm}${daysInMonth}`;
 
-    for (let day = 1; day <= daysInMonth; day++) {
-        const result = await getDailyRadiation(lon, lat, month, day);
-        if (!result || result.length === 0) {
-            monthlyData.push([day, 0]);
-            continue;
-        }
-        let sum = 0;
-        result.forEach(entry => sum += entry[1]);
-        const average = sum / result.length;
-        monthlyData.push([day, average]);
+    const url = `https://power.larc.nasa.gov/api/temporal/daily/point?parameters=ALLSKY_SFC_SW_DWN&start=${startDate}&end=${endDate}&latitude=${lat}&longitude=${lon}&community=RE&format=JSON`;
+
+    try {
+        const res = await fetch(url);
+        const json = await res.json();
+
+        const dailyValues = json.properties.parameter.ALLSKY_SFC_SW_DWN;
+
+        // Convert API object into your [day, average] format and filter out invalid data
+        return Object.entries(dailyValues)
+            .filter(([, value]) => value !== -999)
+            .map(([date, value]) => {
+                const day = parseInt(date.slice(-2), 10);
+                return [day, value]; // value is already daily average in kWh/m²/day
+            });
+    } catch (err) {
+        console.error(`Error fetching monthly radiation:`, err);
+        return [];
     }
-    return monthlyData;
 }
 
 // src/sunenergy/pvgisService.js

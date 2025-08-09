@@ -70,7 +70,7 @@ import {getDailyRadiation, getMonthlyRadiation, getYearlyRadiation} from './pvgi
                     break;
                 case 'month':
                     console.log("month mode selected");
-                     data = await getMonthlyRadiation(lat, lon, today.getMonth() + 1, today.getFullYear());
+                     data = await getMonthlyRadiation(lat, lon, today.getMonth() , today.getFullYear()-1);
                     break;
                 case 'year':
                     // For 'yearly', we get the average monthly radiation for the current year.
