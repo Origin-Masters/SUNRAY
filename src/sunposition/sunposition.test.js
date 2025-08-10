@@ -2,7 +2,7 @@
  * @vitest-environment jsdom
  */
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import * as locationService from './locationService.js';
+import * as locationService from '../shared/locationService.js';
 import * as sunService      from './sunService.js';
 import './sunposition.js'; // side-effect: registers all listeners
 

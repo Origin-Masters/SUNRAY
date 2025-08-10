@@ -1,7 +1,7 @@
 import {getDailyRadiation, getMonthlyRadiation, getYearlyRadiation} from './pvgisService.js';
     import { drawEnergyDiagram } from './energyChart.js';
     // Import the location handlers
-    import { handleAddressSearch, handleDetectLocation } from '../sunposition/locationService.js';
+    import { handleAddressSearch, handleDetectLocation } from '../shared/locationService.js';
 
     // When the page is fully loaded, initialize the chart and set up all button event listeners.
     document.addEventListener('DOMContentLoaded', () => {

@@ -1,7 +1,7 @@
 import {convertCoordination, parseSunposition} from "./jpl.js";
 import {getCoordinates} from "./jplService.js";
 import {redraw} from "./circle.js";
-import { showUserError, clearUserError } from './uiService.js'; // Import UI helpers
+import { showUserError, clearUserError } from '../shared/uiService.js'; // Import UI helpers
 
 /**
  * Processes the manual input of azimuth and altitude.

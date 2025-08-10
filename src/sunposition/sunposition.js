@@ -1,4 +1,4 @@
-import { handleDetectLocation, handleAddressSearch } from './locationService.js';
+import { handleDetectLocation, handleAddressSearch } from '../shared/locationService.js';
 import { handleOkButtonClick, refreshSunPosition, debounce } from './sunService.js';
 import { redraw } from './circle.js';
 
