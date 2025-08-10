@@ -6,10 +6,10 @@ document.addEventListener("DOMContentLoaded", () => {
     redraw();
 
     const timeFrom = document.getElementById('time-from');
-    timeFrom.addEventListener("change", async () => {await refreshSunPosition()});
+    timeFrom.addEventListener("change", refreshSunPosition);
 
     const timeTo = document.getElementById('time-to');
-    timeTo.addEventListener("change", async () => {await refreshSunPosition()});
+    timeTo.addEventListener("change", refreshSunPosition);
 
     const okBtn = document.getElementById("ok");
     okBtn.addEventListener("click", () => {

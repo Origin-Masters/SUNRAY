@@ -1,3 +1,5 @@
+import { showUserError, clearUserError } from './uiService.js';
+
 const API_ENDPOINT = "https://nominatim.openstreetmap.org";
 
 /**
@@ -16,21 +18,32 @@ export function updateLocationDisplay(lat, lon) {
  * and updates the display.
  */
 export async function handleDetectLocation() {
+    clearUserError();
     if (navigator.geolocation) {
         try {
-            // 1. Fetch data
             const position = await new Promise((resolve, reject) => {
-                navigator.geolocation.getCurrentPosition(resolve, reject);
+                // Set a timeout to prevent indefinite waiting
+                const timeoutId = setTimeout(() => reject(new Error("Geolocation timed out.")), 10000);
+                navigator.geolocation.getCurrentPosition(
+                    (pos) => {
+                        clearTimeout(timeoutId);
+                        resolve(pos);
+                    },
+                    (err) => {
+                        clearTimeout(timeoutId);
+                        reject(err);
+                    }
+                );
             });
             const lat = position.coords.latitude;
             const lon = position.coords.longitude;
-            // 2. Update display
             updateLocationDisplay(lat, lon);
         } catch (error) {
-            alert("Geolocation error: " + error.message);
+            console.error("Geolocation error:", error);
+            showUserError("Could not get location. Please grant permission or enter an address manually.");
         }
     } else {
-        alert("Geolocation is not supported by this browser.");
+        showUserError("Geolocation is not supported by this browser.");
     }
 }
 
@@ -40,28 +53,28 @@ export async function handleDetectLocation() {
  * @param {string} address - The address or location name to search for.
  */
 export async function handleAddressSearch(address) {
+    clearUserError();
     if (!address) {
+        showUserError("Please enter an address to search.");
         return;
     }
     try {
-        // 1. Fetch data
         const url = `${API_ENDPOINT}?format=json&q=${encodeURIComponent(address)}`;
         const response = await fetch(url);
         if (!response.ok) {
-            throw new Error(`Nominatim API request failed with status ${response.status}`);
+            throw new Error(`API request failed with status ${response.status}`);
         }
         const data = await response.json();
 
-        // 2. Process data and update display
         if (data && data.length > 0) {
             const lat = parseFloat(data[0].lat);
             const lon = parseFloat(data[0].lon);
             updateLocationDisplay(lat, lon);
         } else {
-            alert("Location not found. Please try again.");
+            showUserError("Location not found. Please try a different search term.");
         }
     } catch (error) {
         console.error("Error finding location:", error);
-        alert("Error finding location. Please try again.");
+        showUserError("Could not search for location. Please check your network connection.");
     }
 }

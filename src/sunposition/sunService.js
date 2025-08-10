@@ -1,6 +1,7 @@
 import {convertCoordination, parseSunposition} from "./jpl.js";
 import {getCoordinates} from "./jplService.js";
 import {redraw} from "./circle.js";
+import { showUserError, clearUserError } from './uiService.js'; // Import UI helpers
 
 /**
  * Processes the manual input of azimuth and altitude.
@@ -14,10 +15,13 @@ function processCoordinates(azimuth, altitude) {
         if (coordinate) {
             return convertCoordination(coordinate);
         }
+        // Return null for invalid, but parsable, input
+        return null;
     } catch (e) {
+        // Error during parsing (e.g., non-numeric input)
         console.error("Error processing coordinate:", e);
+        return null;
     }
-    return null;
 }
 
 /**
@@ -26,7 +30,7 @@ function processCoordinates(azimuth, altitude) {
  * @param {number} lon - Longitude.
  * @param {string} timeFrom - Start time (HH:mm).
  * @param {string} timeTo - End time (HH:mm).
- * @returns {Promise<Array<[number, number, Date]>>} A promise that resolves with the data formatted for visualization.
+ * @returns {Promise<Array<[number, number, Date]>>} A promise that resolves with the data.
  */
 async function getSunPathData(lat, lon, timeFrom, timeTo) {
     if (isNaN(lat) || isNaN(lon)) {
@@ -39,12 +43,16 @@ async function getSunPathData(lat, lon, timeFrom, timeTo) {
     const date_to = new Date();
     date_to.setHours(timeTo.split(':')[0], timeTo.split(':')[1], 0, 0);
 
-    const coordinates = await getCoordinates(date_from, date_to, '1 H', lon, lat);
-    console.log("Fetched coordinates:", coordinates);
-
-    return coordinates.map(c => [c.azimuth, c.altitude, c.time]);
+    try {
+        const coordinates = await getCoordinates(date_from, date_to, '1 H', lon, lat);
+        console.log("Fetched coordinates:", coordinates);
+        return coordinates.map(c => [c.azimuth, c.altitude, c.time]);
+    } catch (error) {
+        console.error("Failed to fetch sun path data from API:", error);
+        // Re-throw the error to be caught by the caller
+        throw new Error("Could not retrieve sun position data.");
+    }
 }
-
 
 // --- DOM Interaction and Event Handlers ---
 
@@ -53,17 +61,17 @@ async function getSunPathData(lat, lon, timeFrom, timeTo) {
  * and updates the result in the DOM.
  */
 export function handleOkButtonClick() {
-    // 1. Read values from the DOM
+    clearUserError(); // Clear previous errors
     const azimuth = document.getElementById("azimuth").value;
     const altitude = document.getElementById("altitude").value;
 
-    // 2. Process data
     const resultCoords = processCoordinates(azimuth, altitude);
 
-    // 3. Update DOM
     if (resultCoords) {
         const el = document.getElementById("result");
         el.textContent = `${resultCoords.x}, ${resultCoords.y}`;
+    } else {
+        showUserError("Invalid azimuth or altitude. Please enter valid numbers.");
     }
 }
 
@@ -72,17 +80,19 @@ export function handleOkButtonClick() {
  * and triggers the redrawing of the visualization.
  */
 export async function refreshSunPosition() {
-    // 1. Read values from the DOM
-    const lat = Number.parseFloat(document.getElementById('lat').textContent);
-    const lon = Number.parseFloat(document.getElementById('lon').textContent);
-    const timeFrom = document.getElementById('time-from').value;
-    const timeTo = document.getElementById('time-to').value;
+    clearUserError(); // Clear previous errors
+    try {
+        const lat = Number.parseFloat(document.getElementById('lat').textContent);
+        const lon = Number.parseFloat(document.getElementById('lon').textContent);
+        const timeFrom = document.getElementById('time-from').value;
+        const timeTo = document.getElementById('time-to').value;
 
-    // 2. Fetch and process data
-    const circleData = await getSunPathData(lat, lon, timeFrom, timeTo);
-
-    // 3. Call visualization
-    redraw(circleData);
+        const circleData = await getSunPathData(lat, lon, timeFrom, timeTo);
+        redraw(circleData);
+    } catch (error) {
+        showUserError(error.message);
+        redraw([]); // Clear the visualization on error
+    }
 }
 
 /**
