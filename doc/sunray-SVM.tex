@@ -132,7 +132,8 @@ im Entwicklungsprozess getroffenen Entscheidungen bezüglich des Designs näherg
 \subsection{Architekturübersicht}
 Wir haben uns bewusst für eine strukturierte, sowie leicht wartbare Softwarearchitektur
 entschieden. Die unterschiedlichen Komponenten sind in einzelne Module unterteilt,
-welche wiederrum klare Aufgaben lösen.
+welche wiederrum klare Aufgaben lösen. \textit{SUNRAY} ist ein komplett FrontEnd
+basiertes Projekt.
 
 \subsection{Komponentenbeschreibung}
 Als nächstes werden dem Leser der Aufbau der zwei zentralen Module, 
@@ -256,12 +257,124 @@ Der Ablauf kann in die folgenden Schritte unterteilt werden:
 
 \section{Nutzung}
 
+Im folgenden werden grundlegende Informationen was die Nutzung von \textit{SUNRAY}
+angeht, geklärt.
+
+\subsection{Zielgruppe \& Voraussetzungen}
+Die Zielgruppe dieses Projekts sind Mathematik und Astronomie interessierte Studierende,
+es könnte ebenfalls für Solartechnik Planner nutzvoll sein. Es liegen keine speziellen \newline
+Voraussetzungen außer einer Internetverbindung, sowie den Location—Rechten zur Bestimmung des 
+Standortes vor.
+
+\subsection{Starten der Anwendung}
+Die Anwendung kann unter \textit{\url{https://markov.htwsaar.de/sunray/}} erreicht werden.
+Diese läuft in allen gängigen Broswern, ebenfalls mit einer Version für mobile Endgeräte.
+
+\subsection{Bedienung}
+\begin{enumerate}
+    \item Anklicken eines der Felder im Home Menu, das trifft die Auswahl ob man an der 
+    Sonnenposition oder Sonneneinstrahlungsenergie interessiert ist.
+    \item Suche nach einem Standort oder die Option \textit{Use my Location} nutzen.
+    \item Wähle das gewünschte Zeitintervall aus.
+    \item Bestätige mit \textit{Search}. Das Ergebnis ist nun sichtbar.
+\end{enumerate}
+
+\subsection{Beispiele der Nutzung}
+
+Im Folgenden wird die Nutzung von \textit{SUNRAY} mittels 3
+Screenshots dargestellt. Das Beispiel zeigt neben dem Home Menu die Berechnung der Sonnenbahn sowie \newline
+der Sonneneinstrahlung für den Standort \textit{Karachi, Pakistan}.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.8\textwidth]{./graphics/sunray-home.png}
+  \caption{Home Menu der SUNRAY Anwendung.}
+  
+\end{figure}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.8\textwidth]{./graphics/sunPath-karachi.png}
+  \caption{Visualisierung der Sonnenposition (\textit{Sun Path}) für Karachi, Pakistan.}
+  
+\end{figure}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.8\textwidth]{./graphics/sunEnergy-karachi.png}
+  \caption{ Sonneneinstrahlung (\textit{Solar Energy}) für Karachi, Pakistan.}
+  
+\end{figure}
+
+\clearpage
 
 \section{Tests und Qualitätssicherung}
+Zur Sicherstellung der Funktionsfähigkeit und Wartbarkeit von \textit{SUNRAY} 
+wurden verschiedene Maßnahmen zur Qualitätssicherung umgesetzt. 
+Diese lassen sich in automatische Tests, Code-Qualität und Deployment-Strategie unterteilen.
+
+\subsection{Unit-Tests}
+Die Kernlogik der Anwendung wird durch Unit-Tests gesichert. 
+Dazu zählen besonders die Funktionen, welche eine hohe Auswirkung auf die \newline
+Projektlogik haben. Hierbei haben wir das Test-Framework \texttt{Vitest} genutzt.
+
+\subsection{Code Qualität}
+Wir haben die Code Qualität unseres Projekts durch das einhalten von \newline
+Prinzipien wie etwa dem \textit{Clean Code} gesichert.
+
+\subsection{Deployment-Strategie}
+Für die Auslieferung von \textit{SUNRAY} wurde ein Deployment Skript 
+eingesetzt. Über (\texttt{autodeploy.sh}) wird der aktuelle 
+Branch Code Stand nach einem erfolgreichen Commit und dem ausführen des Skripts
+ausgeliefert. Dadurch können wir gewährleisten, dass ausschließlich dazuauthorisierte 
+Personen auf den \texttt{markov} Server veröffentlichen können.
+
 
 \section{Ergebnisse und Evaluation}
+Hier evaluieren wir das Projektergebnis mit Blick auf unseren Lösungsansatz.
+
+\subsection{Funktionalität}
+Die Anwendung erfüllt die funktionalen Anforderungen wie etwa der Einbindung von \textit{API}
+Abfragen zum erstellen eines Sonnenverlaufs oder verbildlichung der Sonnenenergie.
+
+\subsection{Visualisierung}
+Die implementierten Buttons auf der Webseite sind interaktiv, die \textit{JSXGraph} \newline
+Diagramme sind nutzerfreundlich gestaltet
+und die ganze Anwendung läuft im Browser ohne Installation.
+
+\subsection{Performance}
+Die Reaktionszeit der Anwendung ist klein, die genutzten \textit{API} Abfragen laufen stabil.
+
+\subsection{Bewertung}
+Nach Abschluss des Projekts \textit{SUNRAY} erfolgt im Folgenden eine kurze Bewertung und Reflexion.
+
+
+\subsubsection{Stärken}
+Es liegt ein einfacher Zugriff auf wertvolle und interessante Informationen da, welche nicht
+hinter einer Paywall versteckt sind. Eine klare Modularität und Clean Code Prinzipien
+unterstützen zusätzlich das Projekt.
+
+\subsubsection{Schwächen}
+Die Einstellung von \textit{Day, Month, Year} in Solar Energy ist immernoch fragwürdig.
+Zudem wurde die Bewölkung an dem jeweiligen Standort nicht berücksichtigt.
 
 \section{Ausblick und Weiterentwicklung}
+In diesem Abschnitt wird ein Ausblick auf mögliche Weiterentwicklungen des Projekts 
+\textit{SUNRAY} gegeben. Dabei werden sowohl funktionale Erweiterungen als auch 
+ein wissenschaftlich-schulischer Bezug betrachtet.
+
+\subsection{Neue Features}
+Eine sinnvolle Erweiterung wäre die Integration zusätzlicher Wetterdaten 
+(Temperatur, Bewölkung, Luftfeuchtigkeit) zur genaueren Energiebestimmung. \newline
+Zudem wäre eine \textit{3D} Simulation der Sonne und dem von Ihr geworfenen Schatten
+visuell ansprechend.
+
+\subsection{Wissenschaftlicher Bezug}
+\textit{SUNRAY} eignet sich als Demonstrationstool für den Geographieunterricht in 
+der Schule. \newline
+Zudem wäre es interessant einen Vergleich zu real gemessenen Sensordaten aufzustellen,
+da somit die Genauigkeit des Modells bestimmt werden könnte.
+
 
 
 
@@ -280,18 +393,10 @@ Der Ablauf kann in die folgenden Schritte unterteilt werden:
 \addcontentsline{toc}{section}{Anhang}
 
 \section{Datenmaterial}
-Li Europan lingues es membres del sam familie. Lor separat existentie es un 
-myth. Por scientie, musica, sport etc, litot Europa usa li sam vocabular. Li 
-lingues differe solmen in li grammatica, li pronunciation e li plu commun 
-vocabules.
+
 
 \section{Web-Standards}
-Omnicos directe al desirabilite de un nov lingua franca: On refusa continuar 
-payar custosi traductores. At solmen va esser necessi far uniform grammatica, 
-pronunciation e plu sommun paroles. Ma quande lingues coalesce, li grammatica 
-del resultant lingue es plu simplic e regulari quam ti del coalescent 
-lingues. Li nov lingua franca va esser plu simplic e regulari quam li 
-existent Europan
+
 
 \end{document}
 

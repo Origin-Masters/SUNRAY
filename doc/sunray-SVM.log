@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.24 (MiKTeX 22.1) (preloaded format=pdflatex 2024.12.11)  25 AUG 2025 23:53
+This is pdfTeX, Version 3.141592653-2.6-1.40.24 (MiKTeX 22.1) (preloaded format=pdflatex 2024.12.11)  26 AUG 2025 01:10
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -480,16 +480,18 @@ Package pdftex.def Info: graphics/htw_logo.pdf  used on input line 5.
 [2
 
 
-] (sunray-SVM.toc)
+] (sunray-SVM.toc
+
+[3
+
+])
 \tf@toc=\write4
 \openout4 = `sunray-SVM.toc'.
 
 
 
-[3
-
-]
-<./graphics/zenith-height.png, id=96, 102.3825pt x 57.93645pt>
+[4]
+<./graphics/zenith-height.png, id=130, 102.3825pt x 57.93645pt>
 File: ./graphics/zenith-height.png Graphic file (type png)
 <use ./graphics/zenith-height.png>
 Package pdftex.def Info: ./graphics/zenith-height.png  used on input line 69.
@@ -501,29 +503,29 @@ Package pdftex.def Info: ./graphics/zenith-height.png  used on input line 69.
  <./graphics/zenith-height.png>]
 
 [2]
-Overfull \hbox (13.84698pt too wide) in paragraph at lines 138--141
+Overfull \hbox (13.84698pt too wide) in paragraph at lines 139--142
 \T1/cmr/m/n/12 Als n^^e4chs-tes wer-den dem Le-ser der Auf-bau der zwei zen-tra-len Mo-du-le, der \T1/cmtt/m/n/12 sunposition
  []
 
 LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <12> not available
-(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 142.
+(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 143.
 
-Overfull \hbox (1.30965pt too wide) in paragraph at lines 143--146
+Overfull \hbox (1.30965pt too wide) in paragraph at lines 144--147
 \T1/cmr/m/n/12 Anbei der Auf-bau des Mo-duls \T1/cmtt/m/n/12 sunposition\T1/cmr/m/n/12 , die Da-tei [][]\T1/cmtt/m/n/12 shared/locationService.js
  []
 
-<./graphics/sunposition-visual.png, id=113, 3651.6425pt x 2433.09pt>
+<./graphics/sunposition-visual.png, id=147, 3651.6425pt x 2433.09pt>
 File: ./graphics/sunposition-visual.png Graphic file (type png)
 <use ./graphics/sunposition-visual.png>
-Package pdftex.def Info: ./graphics/sunposition-visual.png  used on input line 151.
+Package pdftex.def Info: ./graphics/sunposition-visual.png  used on input line 152.
 (pdftex.def)             Requested size: 426.79135pt x 284.34738pt.
 
 
 [3 <./graphics/sunposition-visual.png (PNG copy)>]
-<./graphics/sunenergy-visual.png, id=119, 2017.5375pt x 1716.4125pt>
+<./graphics/sunenergy-visual.png, id=154, 2017.5375pt x 1716.4125pt>
 File: ./graphics/sunenergy-visual.png Graphic file (type png)
 <use ./graphics/sunenergy-visual.png>
-Package pdftex.def Info: ./graphics/sunenergy-visual.png  used on input line 166.
+Package pdftex.def Info: ./graphics/sunenergy-visual.png  used on input line 167.
 (pdftex.def)             Requested size: 298.75264pt x 254.15079pt.
 
 
@@ -531,23 +533,49 @@ Package pdftex.def Info: ./graphics/sunenergy-visual.png  used on input line 166
 
  <./graphics/sunenergy-visual.png (PNG copy)>]
 LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <14.4> not available
-(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 217.
+(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 218.
 
 
 [5]
 
-[6] (sunray-SVM.bbl
+[6]
+<./graphics/sunray-home.png, id=179, 1453.43pt x 825.0825pt>
+File: ./graphics/sunray-home.png Graphic file (type png)
+<use ./graphics/sunray-home.png>
+Package pdftex.def Info: ./graphics/sunray-home.png  used on input line 290.
+(pdftex.def)             Requested size: 341.43437pt x 193.81888pt.
+<./graphics/sunPath-karachi.png, id=180, 1150.2975pt x 796.9775pt>
+File: ./graphics/sunPath-karachi.png Graphic file (type png)
+<use ./graphics/sunPath-karachi.png>
+Package pdftex.def Info: ./graphics/sunPath-karachi.png  used on input line 297.
+(pdftex.def)             Requested size: 341.43437pt x 236.55347pt.
+<./graphics/sunEnergy-karachi.png, id=181, 1145.27875pt x 800.9925pt>
+File: ./graphics/sunEnergy-karachi.png Graphic file (type png)
+<use ./graphics/sunEnergy-karachi.png>
+Package pdftex.def Info: ./graphics/sunEnergy-karachi.png  used on input line 304.
+(pdftex.def)             Requested size: 341.43437pt x 238.79628pt.
+
+
+[7 <./graphics/sunray-home.png>]
+
+[8 <./graphics/sunPath-karachi.png> <./graphics/sunEnergy-karachi.png>]
+
+[9
+
+]
+
+[10] (sunray-SVM.bbl
 Overfull \hbox (140.75064pt too wide) in paragraph at lines 4--11
 \T1/cmtt/m/n/12 Schematic-[]depicting-[]the-[]solar-[]zenith-[]angle-[]solar-[]altitude-[]angle-[]and-[]solar-[]azimuth-[]angle _
  []
 
 )
 
-[7
+[11
 
 ]
 
-[8
+[12
 
 ] (sunray-SVM.aux (sunray-title.aux))
  ***********
@@ -558,17 +586,17 @@ Package rerunfilecheck Info: File `sunray-SVM.out' has not changed.
 (rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
  ) 
 Here is how much of TeX's memory you used:
- 14464 strings out of 473682
- 261471 string characters out of 5707353
- 817209 words of memory out of 5000000
- 37303 multiletter control sequences out of 15000+600000
+ 14527 strings out of 473682
+ 262626 string characters out of 5707353
+ 822209 words of memory out of 5000000
+ 37339 multiletter control sequences out of 15000+600000
  571141 words of font info for 63 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 108i,7n,107p,10982b,505s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 108i,7n,107p,10982b,673s stack positions out of 10000i,1000n,20000p,200000b,200000s
  </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecsx2488.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecbx1200.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ectt1440.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/tcrm1200.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecsx1440.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ectt1200.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecsx1200.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecit1200.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecti1200.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecrm1200.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecsx1728.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecrm1728.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecbx1728.pk>
-Output written on sunray-SVM.pdf (11 pages, 1116793 bytes).
+Output written on sunray-SVM.pdf (16 pages, 8549589 bytes).
 PDF statistics:
- 708 PDF objects out of 1000 (max. 8388607)
- 57 named destinations out of 1000 (max. 500000)
- 253 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 855 PDF objects out of 1000 (max. 8388607)
+ 84 named destinations out of 1000 (max. 500000)
+ 388 words of extra memory for PDF output out of 10000 (max. 10000000)
 
