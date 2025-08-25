@@ -1,0 +1,167 @@
+\documentclass[paper=a4,fontsize=12pt,ngerman]{scrartcl}
+
+\usepackage[utf8]{inputenc}				
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage[ngerman]{babel}
+\usepackage{amsmath}
+\usepackage[a4paper,left=25mm,right=35mm,top=25mm,bottom=30mm]{geometry}
+\usepackage{parskip}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+
+	
+
+\begin{document}
+
+\pagenumbering{roman}
+\pagestyle{plain}
+
+% Einbinden der Titelseite
+\include{sunray-title}
+
+% Hier ist der Abstract
+\section*{Abstract}
+Sunray ist ein webbasiertes und Benutzerintuitives Projekt, welches Interessierten ermöglicht die Sonnenbahn sowie die Sonnenstrahlungsenergie abhängig 
+von an einem bestimmten Ort zu visualisieren. Es lässt sich hierbei ein Benutzerdefinierters Zeitintervall auswählen.
+Die dafür benötigten Daten werden von der \textit{NASA Jet Propulsion Lab} API bereitgestellt.
+Die Visualisierung wird durch die Open Source Library \textit{JSXGraph} \cite{jsxGraph} realisiert.
+Das Projekt wird mittels eines Automatischen Deployments unter \textit{\url{https://markov.htwsaar.de/sunray/}} ausgeliefert, und ist Browserunabhängig. 
+
+
+
+
+
+% Das Inhaltsverzeichnis
+\clearpage
+\tableofcontents 
+
+\clearpage
+\pagenumbering{arabic}
+
+% Hier beginnt das erste Kapitel
+\section{Einleitung}
+Das Projekt ist für alle Nutzer*innen gedacht, welche sich praktisch mit der Astronomie unserer Sonne auseinander setzen möchten.
+Oftmals ist der Zugang zu der Benutzer-relativen Position der Sonne sowie zu Informationen über der von Ihr ausgestrahlten Energie
+erst nach der Überwindung einer Paywall innerhalb von Astronomie-Software möglich, dies grenzt das Projekt \textit{SUNRAY} ab.
+Durch die Nutzung von Open-Source Libraries und einer nutzerfreundlichen Oberfläche ist der benötigte Overhead gering, und 
+die Antworten präzise und schnell.
+
+
+
+\subsection{Grundlagen und Begriffe}
+Die einzelnen Fachbegriffe aus der Himmelsmechanik können am Anfang schwer verständlich wirken, lassen sich 
+aber mittels einer bildlichen Visualisierung gut erläutern. 
+
+
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[height = 5cm]{./graphics/zenith-height.png}
+    \caption{\textit{Visualisierung des Zenits, Azimuts und der Höhe} (nach \cite{sunLightFig})}   
+\end{figure}
+
+\subsection{Definitionen}
+Im folgenden notieren wir einige Definitionen, welche zum Verständnis
+des Projekts sowie der resultierenden Sonnenposition beitragen. 
+Der Ausgangspunkt ist hierbei eine Ebene auf welcher sich der Betrachter befindet.
+
+
+\subsubsection{Zenitwinkel}
+Der \textit{Zenitwinkel} ist der Winkel zwischen der Senkrechten über dem Betrachter
+(Zenit) und der Verbindungslinie zur Sonne.
+
+
+\subsubsection{Azimutwinkel}
+Der \textit{Azimutwinkel} ist der Winkel zwischen der senkrechten Abbildung der Sonne auf der Ebene des Betrachters
+und des Nordens (im Uhrzeigersinn gezählt). Dieser beschreibt also in welcher Himmelsrichtung sich die Sonne befindet.
+
+
+\subsubsection{Höhenwinkel}
+Der \textit{Höhenwinkel} ist der Winkel zwischen der Sonne und der Ebene des Betrachters.
+Hierbei beschreibt er wie hoch die Sonne über dem Horizont steht. Am Horizont liegt dieser bei 0° 
+und im Zenit bei 90°
+
+
+\section{Anforderungen und Ziele}
+Hier möchten wir die an unsere Webanwendung gestellten Anforderungen auflisten.
+Diese lassen sich in funktionale, technische, sowie qualitative einordnen.
+
+\subsection{Funktionale Anforderungen}
+Funktionale Anforderungen beziehen sich auf praktische Erwartungen, welche unser
+Projekt erfüllen sollte, und beschreiben konkreten Funktionen welche die Anwendung bereitstellen muss. 
+Wir unterscheiden zwischen den zentralen Elementen der Sonnenposition
+und der Sonnenstrahlungsenergie.
+
+\subsubsection{Sonnenposition}
+Die Sonnenposition soll auf Basis des ausgewählten Standortes innerhalb eines bestimmten Zeitintervalls
+visualisiert werden.
+
+\subsubsection{Sonnenenergie}
+Die Sonnenenergie soll in einem bestimmten Zeitraum, unter Berücksichtigung von meteorologischen
+Daten (Bewölkung, Luftverschmutzung, etc.) prognostiziert und in einem geeigneten Datenformat wie einem Diagramm dargestellt werden.
+
+
+\subsection{Technische Anforderungen}
+Technische Anforderungen beziehen sich auf die Erwartungen gegenüber der 
+zugrunde liegenden Architektur der Anwendung.
+Es soll ein eine webbasierte, barrierefreie Anwendung ohne eine vorher benötigte 
+lokale Installation entwickelt werden.
+Die für das Programm benötigten Daten sollen per \textit{API} Anfragen gesammelt, sowie 
+durch ausschließlich \textit{Open-Source} Bibliotheken (NASA JPL API, JSXGraph, etc.) verarbeitet und dargestellt werden.
+
+\subsection{Qualitative Anforderungen}
+Qualitative, oder auch bekannt als nicht-funktionale Anforderungen beziehen sich auf Erwartungen welche keine direkten
+Auswirkungen auf die praktische Nutzung der Anwendung haben.    
+Dies beinhaltet etwa die Dokumentation der Software (wie diese), aber auch Aspekte wie ein
+automatisiertes Deployment und einen Wartbaren, modularen Aufbau des Projekts.
+
+\section{Architektur \& Design}
+
+
+
+\section{Implementierung}
+
+
+\section{Nutzung}
+
+
+\section{Tests und Qualitätssicherung}
+
+\section{Ergebnisse und Evaluation}
+
+\section{Ausblick und Weiterentwicklung}
+
+
+
+% Hier beginnt das Literaturverzeichnis
+\clearpage
+\renewcommand\refname{Literaturverzeichnis}
+\bibliographystyle{plainurl}
+\bibliography{literatur}
+\addcontentsline{toc}{section}{Literaturverzeichnis}
+
+
+% Hier beginnt der Anhang
+\clearpage
+\appendix
+\part*{Anhang}
+\addcontentsline{toc}{section}{Anhang}
+
+\section{Datenmaterial}
+Li Europan lingues es membres del sam familie. Lor separat existentie es un 
+myth. Por scientie, musica, sport etc, litot Europa usa li sam vocabular. Li 
+lingues differe solmen in li grammatica, li pronunciation e li plu commun 
+vocabules.
+
+\section{Web-Standards}
+Omnicos directe al desirabilite de un nov lingua franca: On refusa continuar 
+payar custosi traductores. At solmen va esser necessi far uniform grammatica, 
+pronunciation e plu sommun paroles. Ma quande lingues coalesce, li grammatica 
+del resultant lingue es plu simplic e regulari quam ti del coalescent 
+lingues. Li nov lingua franca va esser plu simplic e regulari quam li 
+existent Europan
+
+\end{document}
+
