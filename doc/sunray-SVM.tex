@@ -9,6 +9,7 @@
 \usepackage{parskip}
 \usepackage[hidelinks]{hyperref}
 \usepackage{url}
+\usepackage{verbatim}
 
 
 	
@@ -25,9 +26,9 @@
 \section*{Abstract}
 Sunray ist ein webbasiertes und Benutzerintuitives Projekt, welches Interessierten ermöglicht die Sonnenbahn sowie die Sonnenstrahlungsenergie abhängig 
 von an einem bestimmten Ort zu visualisieren. Es lässt sich hierbei ein Benutzerdefinierters Zeitintervall auswählen.
-Die dafür benötigten Daten werden von der \textit{NASA Jet Propulsion Lab} API bereitgestellt.
+Die dafür benötigten Daten werden von der \textit{NASA Jet Propulsion Lab} API bereitgestellt. \newline
 Die Visualisierung wird durch die Open Source Library \textit{JSXGraph} \cite{jsxGraph} realisiert.
-Das Projekt wird mittels eines Automatischen Deployments unter \textit{\url{https://markov.htwsaar.de/sunray/}} ausgeliefert, und ist Browserunabhängig. 
+Das Projekt wird mittels eines Automatischen Deployments unter \newline \textit{\url{https://markov.htwsaar.de/sunray/}} ausgeliefert, und ist Browserunabhängig. 
 
 
 
@@ -107,9 +108,9 @@ Daten (Bewölkung, Luftverschmutzung, etc.) prognostiziert und in einem geeignet
 Technische Anforderungen beziehen sich auf die Erwartungen gegenüber der 
 zugrunde liegenden Architektur der Anwendung.
 Es soll ein eine webbasierte, barrierefreie Anwendung ohne eine vorher benötigte 
-lokale Installation entwickelt werden.
+lokale Installation entwickelt werden. \newline
 Die für das Programm benötigten Daten sollen per \textit{API} Anfragen gesammelt, sowie 
-durch ausschließlich \textit{Open-Source} Bibliotheken (NASA JPL API, JSXGraph, etc.) verarbeitet und dargestellt werden.
+durch ausschließlich \textit{Open-Source} Bibliotheken (\textit{NASA JPL API, JSXGraph}, etc.) verarbeitet und dargestellt werden.
 
 \subsection{Qualitative Anforderungen}
 Qualitative, oder auch bekannt als nicht-funktionale Anforderungen beziehen sich auf Erwartungen welche keine direkten
@@ -118,8 +119,45 @@ Dies beinhaltet etwa die Dokumentation der Software (wie diese), aber auch Aspek
 automatisiertes Deployment und einen Wartbaren, modularen Aufbau des Projekts.
 
 \section{Architektur \& Design}
+Im folgenden werden dem Leser die Architektur von \textit{SUNRAY} sowie die 
+im Entwicklungsprozess getroffenen Entscheidungen bezüglich des Designs nähergebracht.
+
+\subsection{Architekturübersicht}
+Wir haben uns bewusst für eine strukturierte, sowie leicht wartbare Softwarearchitektur
+entschieden. Die unterschiedlichen Komponenten sind in einzelne Module unterteilt,
+welche wiederrum klare Aufgaben lösen.
+
+\subsection{Komponentenbeschreibung}
+Als nächstes wird dem Leser der Aufbau der zwei zentralen Module, der \texttt{sunposition}
+und \texttt{sunenergy} visualisiert dargestellt. Diese sind die zwei primären Bausteine
+des Projekts.
+
+\subsubsection{Modul \texttt{sunPosition}}
+Anbei der Aufbau des Moduls \texttt{sunposition}, die Datei
+\verb|shared/locationService.js| befasst sich mit der Abfrage des benötigten Standortes.
 
 
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{./graphics/sunposition-visual.png}
+  \caption{Abhängigkeiten im Modul \texttt{sunposition}}
+  
+\end{figure}
+
+\clearpage
+
+\subsubsection{Modul \texttt{sunEnergy}}
+Der Aufbau von dem Modul \texttt{sunEnergy} ist ebenfalls strukturiert.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.7\textwidth]{./graphics/sunenergy-visual.png}
+  \caption{Abhängigkeiten im Modul \texttt{sunposition}}
+  
+\end{figure}
+
+\newpage
 
 \section{Implementierung}
 

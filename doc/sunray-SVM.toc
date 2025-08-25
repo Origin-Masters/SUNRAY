@@ -12,13 +12,17 @@
 \contentsline {subsection}{\numberline {2.2}Technische Anforderungen}{2}{subsection.2.2}%
 \contentsline {subsection}{\numberline {2.3}Qualitative Anforderungen}{2}{subsection.2.3}%
 \contentsline {section}{\numberline {3}Architektur \& Design}{3}{section.3}%
-\contentsline {section}{\numberline {4}Implementierung}{3}{section.4}%
-\contentsline {section}{\numberline {5}Nutzung}{3}{section.5}%
-\contentsline {section}{\numberline {6}Tests und Qualit^^c3^^a4tssicherung}{3}{section.6}%
-\contentsline {section}{\numberline {7}Ergebnisse und Evaluation}{3}{section.7}%
-\contentsline {section}{\numberline {8}Ausblick und Weiterentwicklung}{3}{section.8}%
-\contentsline {section}{Literaturverzeichnis}{4}{section*.3}%
-\contentsline {section}{Anhang}{5}{part*.5}%
-\contentsline {section}{\numberline {A}Datenmaterial}{5}{appendix.A}%
-\contentsline {section}{\numberline {B}Web-Standards}{5}{appendix.B}%
+\contentsline {subsection}{\numberline {3.1}Architektur^^c3^^bcbersicht}{3}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Komponentenbeschreibung}{3}{subsection.3.2}%
+\contentsline {subsubsection}{\numberline {3.2.1}Modul \texttt {sunPosition}}{3}{subsubsection.3.2.1}%
+\contentsline {subsubsection}{\numberline {3.2.2}Modul \texttt {sunEnergy}}{4}{subsubsection.3.2.2}%
+\contentsline {section}{\numberline {4}Implementierung}{5}{section.4}%
+\contentsline {section}{\numberline {5}Nutzung}{5}{section.5}%
+\contentsline {section}{\numberline {6}Tests und Qualit^^c3^^a4tssicherung}{5}{section.6}%
+\contentsline {section}{\numberline {7}Ergebnisse und Evaluation}{5}{section.7}%
+\contentsline {section}{\numberline {8}Ausblick und Weiterentwicklung}{5}{section.8}%
+\contentsline {section}{Literaturverzeichnis}{6}{section*.3}%
+\contentsline {section}{Anhang}{7}{part*.5}%
+\contentsline {section}{\numberline {A}Datenmaterial}{7}{appendix.A}%
+\contentsline {section}{\numberline {B}Web-Standards}{7}{appendix.B}%
 \providecommand \tocbasic@end@toc@file {}\tocbasic@end@toc@file 
