@@ -11,6 +11,13 @@
 \usepackage{url}
 \usepackage{verbatim}
 
+\usepackage{newunicodechar}
+
+\newunicodechar{├}{|--}
+\newunicodechar{─}{-}
+\newunicodechar{│}{|}
+\newunicodechar{└}{`--}
+
 
 	
 
@@ -128,11 +135,12 @@ entschieden. Die unterschiedlichen Komponenten sind in einzelne Module unterteil
 welche wiederrum klare Aufgaben lösen.
 
 \subsection{Komponentenbeschreibung}
-Als nächstes wird dem Leser der Aufbau der zwei zentralen Module, der \texttt{sunposition}
-und \texttt{sunenergy} visualisiert dargestellt. Diese sind die zwei primären Bausteine
+Als nächstes werden dem Leser der Aufbau der zwei zentralen Module, 
+der \texttt{sunposition} und \texttt{sunenergy} visualisiert dargestellt. Diese sind die zwei primären Bausteine
 des Projekts.
 
 \subsubsection{Modul \texttt{sunPosition}}
+Dieses Modul ist für die Berechnung und Visualisierung der Sonnenposition1 zuständig. \newline
 Anbei der Aufbau des Moduls \texttt{sunposition}, die Datei
 \verb|shared/locationService.js| befasst sich mit der Abfrage des benötigten Standortes.
 
@@ -141,25 +149,109 @@ Anbei der Aufbau des Moduls \texttt{sunposition}, die Datei
 \begin{figure}[ht]
   \centering
   \includegraphics[width=\textwidth]{./graphics/sunposition-visual.png}
-  \caption{Abhängigkeiten im Modul \texttt{sunposition}}
+  \caption{Abhängigkeiten im Modul \texttt{sunPosition}}
   
 \end{figure}
 
 \clearpage
 
 \subsubsection{Modul \texttt{sunEnergy}}
-Der Aufbau von dem Modul \texttt{sunEnergy} ist ebenfalls strukturiert.
+Dieses Modul ist für die Prognose und Darstellung der Sonneneinstrahlungsenergie verantwortlich. 
+Der Aufbau ist hier ebenfalls strukturiert. \newline
+Wie auch in dem vorherigen Modul wird \verb|shared/locationService.js|
+für die \textit{API} Abfrage benutzt.
 
 \begin{figure}[ht]
   \centering
   \includegraphics[width=0.7\textwidth]{./graphics/sunenergy-visual.png}
-  \caption{Abhängigkeiten im Modul \texttt{sunposition}}
+  \caption{Abhängigkeiten im Modul \texttt{sunEnergy}}
   
 \end{figure}
 
 \newpage
 
 \section{Implementierung}
+Hier wird die konkrete Umsetzung des Sunray Projekts beschrieben.
+
+\subsection{Projektstruktur}
+Im folgenden wird die Projektstruktur innerhalb des \verb|src/| Directories veranschaulicht.
+Die Dateien sind nach ihren jeweiligen Zuständigkeiten gegliedert :
+
+\begin{verbatim}
+src/
+├── demo/
+│   ├── sun-nasa-jpl.demo.html
+│   ├── sun-nasa-jpl.demo.js
+│   └── sun-nasa-jpl.demo.test.js
+├── index.html
+├── menu/
+│   ├── images/
+│   └── style.css
+├── shared/
+│   ├── locationService.js
+│   └── uiService.js
+├── sunenergy/
+│   ├── energyChart.js
+│   ├── pvgisService.js
+│   ├── style.css
+│   ├── sunenergy.html
+│   └── sunenergy.js
+└── sunposition/
+    ├── circle.html
+    ├── circle.js
+    ├── coordinate.js
+    ├── jpl.js
+    ├── jplService.js
+    ├── jplServices.test.js
+    ├── styles.css
+    ├── sun-nasa-jpl.js
+    ├── sun-nasa-jpl.test.js
+    ├── sunService.js
+    ├── sunpath.html
+    ├── sunposition.js
+    └── sunposition.test.js
+
+7 directories, 25 files
+\end{verbatim}
+
+\subsection{Ablauf im Modul \texttt{sunPosition}}
+Das Modul \texttt{sunPosition} berechnet und visualisiert die Sonnenposition. 
+Der Ablauf lässt sich in vier Schritte gliedern:
+
+\begin{enumerate}
+  \item \textbf{Standortbestimmung :} Erfolgt über \texttt{shared/locationService.js} \newline
+ entweder per \textit{Geolocation-API} \verb|handleDetectLocation| \newline
+ oder Adresssuche \verb |handleAddressSearch|.
+
+  \item \textbf{Berechnung :} \texttt{sunposition/jpl.js} ermittelt auf Basis 
+  von Koordinaten, \newline Datum, und Uhrzeit die Sonnenposition (\textit{Azimut, Höhe}).
+
+  \item \textbf{Umrechnung :} Die Funktion \verb|convertCoordination| 
+  wandelt astronomische Koordinaten in kartesische (\textit{x,y}) Werte um.
+ 
+  \item \textbf{Visualisierung :} \texttt{sunposition/circle.js} zeichnet mit 
+  \textit{JSXGraph} den Sonnenverlauf auf, und fügt konzentrische Kreise hinzu.
+\end{enumerate}
+
+\subsection{Ablauf im Modul \texttt{sunEnergy}}
+Das Modul \texttt{sunEnergy} berechnet und visualisiert die Sonneneinstrahlungsenergie.
+Der Ablauf kann in die folgenden Schritte unterteilt werden:
+
+\begin{enumerate}
+  \item \textbf{Eingaben :} Standortdaten werden durch \texttt{shared/locationService.js} 
+  gewährleistet, dazu noch das gewünschte Zeitintervall.
+
+  \item \textbf{Sonnenposition :} Weiterverarbeitung der Ergebnisse aus dem Modul \newline
+  \texttt{sunposition/jpl.js} (\textit{Azimut, Höhe}).
+
+  \item \textbf{Energieberechnung :} \texttt{sunenergy/pvgisService.js} nutzt die \newline
+  bereitgestellten Informationen um die Sonneneinstrahlung zu bestimmen.
+
+  \item \textbf{Visualisierung :} \texttt{sunenergy/energyChart.js} stellt 
+  die erhaltenen Ergebnisse als \textit{JSXGraph} Diagramm dar.
+  
+\end{enumerate}
+
 
 
 \section{Nutzung}

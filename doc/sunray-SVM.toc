@@ -17,12 +17,15 @@
 \contentsline {subsubsection}{\numberline {3.2.1}Modul \texttt {sunPosition}}{3}{subsubsection.3.2.1}%
 \contentsline {subsubsection}{\numberline {3.2.2}Modul \texttt {sunEnergy}}{4}{subsubsection.3.2.2}%
 \contentsline {section}{\numberline {4}Implementierung}{5}{section.4}%
-\contentsline {section}{\numberline {5}Nutzung}{5}{section.5}%
-\contentsline {section}{\numberline {6}Tests und Qualit^^c3^^a4tssicherung}{5}{section.6}%
-\contentsline {section}{\numberline {7}Ergebnisse und Evaluation}{5}{section.7}%
-\contentsline {section}{\numberline {8}Ausblick und Weiterentwicklung}{5}{section.8}%
-\contentsline {section}{Literaturverzeichnis}{6}{section*.3}%
-\contentsline {section}{Anhang}{7}{part*.5}%
-\contentsline {section}{\numberline {A}Datenmaterial}{7}{appendix.A}%
-\contentsline {section}{\numberline {B}Web-Standards}{7}{appendix.B}%
+\contentsline {subsection}{\numberline {4.1}Projektstruktur}{5}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Ablauf im Modul \texttt {sunPosition}}{6}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Ablauf im Modul \texttt {sunEnergy}}{6}{subsection.4.3}%
+\contentsline {section}{\numberline {5}Nutzung}{6}{section.5}%
+\contentsline {section}{\numberline {6}Tests und Qualit^^c3^^a4tssicherung}{6}{section.6}%
+\contentsline {section}{\numberline {7}Ergebnisse und Evaluation}{6}{section.7}%
+\contentsline {section}{\numberline {8}Ausblick und Weiterentwicklung}{6}{section.8}%
+\contentsline {section}{Literaturverzeichnis}{7}{section*.3}%
+\contentsline {section}{Anhang}{8}{part*.5}%
+\contentsline {section}{\numberline {A}Datenmaterial}{8}{appendix.A}%
+\contentsline {section}{\numberline {B}Web-Standards}{8}{appendix.B}%
 \providecommand \tocbasic@end@toc@file {}\tocbasic@end@toc@file 
