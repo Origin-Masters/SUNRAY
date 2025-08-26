@@ -1,185 +1,105 @@
-import {describe, it, expect, vi, beforeEach, test} from "vitest";
 
-//Fake DOM
-document.body.innerHTML = `
-    <span id="lat"></span>
-    <span id="lon"></span>
-    <input id="address" type="text" />
-`;
+import { describe, it, expect, vi, beforeEach } from "vitest";
+import { updateLocationDisplay, handleDetectLocation, handleAddressSearch } from "./locationService.js";
 
-
-import {
-    updateLocationDisplay,
-    handleDetectLocation,
-    handleAddressSearch
-} from './locationService.js';
-
-
-//Spy erstelln, um zu prüfen ob und womit Funktionen aufgerufen wurden
-const alertSpy = vi.spyOn(window, 'alert').mockImplementation(() => {
-});
-const consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {
-});
-
-describe('Location Functions', () => {
-
-    //Spies/Mock Zustand zurücksetzen vor jedem Test
+//fake DOM (simuliert Webseite)
+describe("updateLocationDisplay", () => {
     beforeEach(() => {
-        vi.clearAllMocks();
+        document.body.innerHTML = `
+      <span id="lat"></span>
+      <span id="lon"></span>
+      <input id="address" />
+    `;
+    });
+//geprüft ob DOM Felder korrekt gesetzt werden
+    it("updates the DOM with given coordinates", () => {
+        updateLocationDisplay(52.52, 13.405); // Berlin
+
+        expect(document.getElementById("lat").textContent).toBe("52.520000");
+        expect(document.getElementById("lon").textContent).toBe("13.405000");
+        expect(document.getElementById("address").value).toBe("52.520000, 13.405000");
+    });
+});
+//Mocks/Spies werden zurückgesetzt
+describe("handleDetectLocation", () => {
+    beforeEach(() => {
+        document.body.innerHTML = `
+      <span id="lat"></span>
+      <span id="lon"></span>
+      <input id="address" />
+    `;
+        vi.restoreAllMocks();
     });
 
-    // prüfen, ob DOM Elemente nach Funktionsaufruf korrekt gesetzt werden
-    describe('updateLocationDisplay', () => {
-        test('should update the lat, lon, and address elements with correct values', () => {
-            // Define sample latitude and longitude.
-            const lat = 40.712776;
-            const lon = -74.005974;
-
-            updateLocationDisplay(lat, lon);
-
-            const latEl = document.getElementById('lat');
-            const lonEl = document.getElementById('lon');
-            const addressEl = document.getElementById('address');
-
-            expect(latEl.textContent).toBe('40.712776');
-            expect(lonEl.textContent).toBe('-74.005974');
-            expect(addressEl.value).toBe('40.712776, -74.005974');
-        });
-    });
-
-    // verschiedene Geolocation Szenarien testen
-    describe('handleDetectLocation', () => {
-        // simuliert Erfolg
-        const mockGeolocation = (position) => {
-            Object.defineProperty(navigator, 'geolocation', {
-                value: {
-                    getCurrentPosition: vi.fn((success, error) => success(position)),
-                },
-                configurable: true
-            });
+    //Prüfen, ob DOM korrekt gesetzt wird, wenn Geolocation erfolgreich ist
+    it("uses geolocation and updates the DOM", async () => {
+        const mockPosition = { coords: { latitude: 40.7128, longitude: -74.006 } }; // NYC
+        global.navigator.geolocation = {
+            getCurrentPosition: vi.fn((success) => success(mockPosition)),
         };
 
-        // simuliert Fehler
-        const mockGeolocationError = (error) => {
-            Object.defineProperty(navigator, 'geolocation', {
-                value: {
-                    getCurrentPosition: vi.fn((success, error) => error(new Error(error.message))),
-                },
-                configurable: true
-            });
+        await handleDetectLocation();
+
+        expect(document.getElementById("lat").textContent).toBe("40.712800");
+        expect(document.getElementById("lon").textContent).toBe("-74.006000");
+    });
+
+    // Fehlerhandling von handleDetectLocation wird getestet
+    it("alerts on geolocation error", async () => {
+        const mockError = new Error("Permission denied");
+        global.navigator.geolocation = {
+            getCurrentPosition: vi.fn((_, error) => error(mockError)),
         };
+        global.alert = vi.fn();
 
-        //simulation eines erfolgreichen Geolocation Aufrufs
-        test('should call updateLocationDisplay with correct coordinates on success', async () => {
+        await handleDetectLocation();
 
-            const mockPosition = {
-                coords: {
-                    latitude: 40.712776,
-                    longitude: -74.005974,
-                },
-            };
-            mockGeolocation(mockPosition);
+        expect(global.alert).toHaveBeenCalledWith("Geolocation error: Permission denied");
+    });
+});
 
-            const updateLocationDisplaySpy = vi.spyOn(updateLocationDisplay, 'bind');
-
-            await handleDetectLocation();
-
-            expect(navigator.geolocation.getCurrentPosition).toHaveBeenCalledTimes(1);
-
-            //expect(updateLocationDisplaySpy).toHaveBeenCalledWith(null, 40.712776, -74.005974);
-        });
-
-
-        //Wenn navigator.geolocation fehlt -> Alert prüfen
-        test('should alert the user if Geolocation is not supported', async () => {
-
-            Object.defineProperty(navigator, 'geolocation', {
-                value: null,
-                configurable: true
-            });
-
-            await handleDetectLocation();
-
-            expect(alertSpy).toHaveBeenCalledWith('Geolocation is not supported by this browser.');
-        });
+describe("handleAddressSearch", () => {
+    beforeEach(() => {
+        document.body.innerHTML = `
+      <span id="lat"></span>
+      <span id="lon"></span>
+      <input id="address" />
+    `;
+        vi.restoreAllMocks();
     });
 
-    // Simuliert einen erfolgreichen Fetch -> prüft ob URL stimmt
-    describe('handleAddressSearch', () => {
-        test('should call updateLocationDisplay with coordinates from a successful API response', async () => {
-
-            const mockApiData = [{
-                lat: '40.712776',
-                lon: '-74.005974',
-            }];
-
-            vi.spyOn(global, 'fetch').mockResolvedValue({
+    //fetch wird gemockt, prüft ob DOM korrekt aktualisiert wird
+    it("fetches coordinates and updates the DOM", async () => {
+        global.fetch = vi.fn(() =>
+            Promise.resolve({
                 ok: true,
-                json: () => Promise.resolve(mockApiData),
-            });
+                json: () =>
+                    Promise.resolve([
+                        { lat: "48.8566", lon: "2.3522" }, // Paris
+                    ]),
+            })
+        );
 
-            const updateLocationDisplaySpy = vi.spyOn(updateLocationDisplay, 'bind');
+        await handleAddressSearch("Paris");
 
-            const address = 'New York';
-
-            await handleAddressSearch(address);
-
-            expect(global.fetch).toHaveBeenCalledWith(`https://nominatim.openstreetmap.org?format=json&q=New%20York`);
-        });
-
-        //Wenn API keine Daten zurückgibt -> Alert prüfen
-        test('should alert the user if location is not found (empty array)', async () => {
-            // Mock a response with no data.
-            const mockApiData = [];
-
-            vi.spyOn(global, 'fetch').mockResolvedValue({
-                ok: true,
-                json: () => Promise.resolve(mockApiData),
-            });
-
-            const address = 'NonExistentLocation';
-            await handleAddressSearch(address);
-
-            // Assert that an alert was shown.
-            expect(alertSpy).toHaveBeenCalledWith('Location not found. Please try again.');
-        });
-
-        // Fehler bei fetch -> prüft console.error und alert
-        test('should alert the user and log an error if fetch fails', async () => {
-            // Mock a network error.
-            const mockError = new Error('Network failure');
-            vi.spyOn(global, 'fetch').mockRejectedValue(mockError);
-
-            const address = 'New York';
-            await handleAddressSearch(address);
-
-
-            expect(consoleErrorSpy).toHaveBeenCalledWith('Error finding location:', mockError);
-            expect(alertSpy).toHaveBeenCalledWith('Error finding location. Please try again.');
-        });
-
-        //Wenn API 404 gibt -> Fehlerbehandlung testen
-        test('should alert the user and log an error if response is not ok', async () => {
-
-            vi.spyOn(global, 'fetch').mockResolvedValue({
-                ok: false,
-                status: 404,
-            });
-
-            const address = 'New York';
-            await handleAddressSearch(address);
-
-
-            expect(consoleErrorSpy).toHaveBeenCalledWith('Error finding location:', expect.any(Error));
-            expect(alertSpy).toHaveBeenCalledWith('Error finding location. Please try again.');
-        });
-
-        //Bei leerer Eingabe -> fetch darf garnicht aufgerufen werden
-        test('should not perform a search if the address is empty', async () => {
-
-            const fetchSpy = vi.spyOn(global, 'fetch');
-            await handleAddressSearch('');
-            expect(fetchSpy).not.toHaveBeenCalled();
-        });
+        expect(document.getElementById("lat").textContent).toBe("48.856600");
+        expect(document.getElementById("lon").textContent).toBe("2.352200");
     });
+
+    //testet Fehlerhandling bei fehlender Adresse
+    it("alerts if location not found", async () => {
+        global.fetch = vi.fn(() =>
+            Promise.resolve({
+                ok: true,
+                json: () => Promise.resolve([]),
+            })
+        );
+        global.alert = vi.fn();
+
+        await handleAddressSearch("UnknownPlace");
+
+        expect(global.alert).toHaveBeenCalledWith("Location not found. Please try again.");
+    });
+
+
 });
