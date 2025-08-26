@@ -1,6 +1,7 @@
 import { expect, test, describe, vi, afterEach } from 'vitest'
 import {getDailyRadiation, getMonthlyRadiation, getYearlyRadiation} from './pvgisService'
 
+//getMonthlyRadiation testen ohne echte API zu kontaktieren
 test('get monthly radiation from NASA API', async () => {
     const mockRadiation = {
         ANN: 6.0446,
@@ -36,7 +37,7 @@ test('get monthly radiation from NASA API', async () => {
 
     const lat = 23.658512;
     const lon =  -102.007710;
-    const radiation = await getMonthlyRadiation(lat, lon);
+    const radiation = await getMonthlyRadiation(lat, lon); //ruft gemockte API auf
     expect(radiation).toEqual(mockRadiation); //Funktion soll Monatsobjekt zurückgeben
 
     // prüft, dass genau ein HTTP Aufruf gemacht wurde
@@ -86,7 +87,7 @@ test('get yearly radiation from NASA API', async () => {
     expect(fetch).toHaveBeenCalledWith("https://sunray.jpl-proxy.workers.dev/?https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=ALLSKY_SFC_SW_DWN&community=RE&longitude=-102.00771&latitude=23.658512&format=JSON");
 });
 
-//für streaming response zu simulieren (CSV)
+//simuliert den streaming response (CSV Daten)
 function makeStreamFromString(text) {
     return new ReadableStream({
         start(controller) {
@@ -151,7 +152,7 @@ PVGIS (c) European Union, 2001-2025
     const lat = 23.658512;
     const lon =  -102.007710;
 
-    const radiation = await getDailyRadiation(lon,lat,2,8,17); // Iteartion über Zeilen und extrahiert
+    const radiation = await getDailyRadiation(lon,lat,2,8,17); //verarbeitet CSV Zeilen und extrahiert Strahlungswerte
     expect(radiation.length,"length > 0").gt(0); //sicherstellen dass Stundenwerte extrahiert wurden
     expect(fetch).toHaveBeenCalledTimes(1); //sicherstellen, dass genau ein Request gemacht wurde
     console.log(radiation);
