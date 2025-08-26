@@ -1,78 +1,112 @@
-/**
- * @vitest-environment jsdom
- */
-import { describe, it, expect, beforeEach, vi } from 'vitest';
-import * as locationService from '../shared/locationService.js';
-import * as sunService      from './sunService.js';
-import './sunposition.js'; // side-effect: registers all listeners
 
-// https://vitest.dev/guide/mocking
-// isolate the module under test
+import { describe, it, expect, vi, beforeEach } from "vitest";
 
-vi.mock('./locationService.js');
-vi.mock('./sunService.js');
-vi.mock('./circle.js');
 
-// beore each test, reset the DOM and mocks
+vi.mock("./locationService.js", () => ({
+    handleDetectLocation: vi.fn(),
+    handleAddressSearch: vi.fn(),
+}));
+vi.mock("./sunService.js", () => ({
+    handleOkButtonClick: vi.fn(),
+    refreshSunPosition: vi.fn(),
+    debounce: vi.fn((fn) => fn),
+}));
+vi.mock("./circle.js", () => ({
+    redraw: vi.fn(),
+}));
 
-describe('sunposition.js', () => {
-  beforeEach(() => {
-    // reset the DOM
-    document.body.innerHTML = `
-      <input  id="time-from" />
-      <input  id="time-to" />
-      <button id="ok"></button>
-      <button id="detect-location"></button>
-      <button id="search-location"></button>
-      <input  id="address" />
-    `;
-    vi.clearAllMocks();
-    // fire the DOMContentLoaded so all your listeners get attached
-    document.dispatchEvent(new Event('DOMContentLoaded'));
-  });
+// Reimport mocks
+import { handleDetectLocation, handleAddressSearch } from "./locationService.js";
+import { handleOkButtonClick, refreshSunPosition } from "./sunService.js";
+import { redraw } from "./circle.js";
 
-  it('reacts when time inputs change', async () => {
-    const from = document.getElementById('time-from');
-    const to   = document.getElementById('time-to');
-    //simulate user input
-    from.value = '10:00';
-    to.value   = '12:00';
 
-    // simulate change events
-    await from.dispatchEvent(new Event('change'));
-    await to.dispatchEvent(new Event('change'));
+import "./sunposition.js";
 
-    // change handler calls refreshSunPosition on each input change
-    expect(sunService.refreshSunPosition).toHaveBeenCalledTimes(2);
-  });
+// kreieren künstlichen DOM mit leerem Body (Browser Simulation)
+describe("main.js DOM event bindings", () => {
+    function createDom() {
+        document.body.innerHTML = "";
 
-  it('wires up the buttons correctly', async () => {
-    // OK button
-    document.getElementById('ok').click();
-    expect(sunService.handleOkButtonClick).toHaveBeenCalled();
+        const timeFrom = document.createElement("input");
+        timeFrom.id = "time-from";
 
-    // detect-location, simulate user clicking the button
-    locationService.handleDetectLocation.mockResolvedValue();
-    await document.getElementById('detect-location').click();
-    expect(locationService.handleDetectLocation).toHaveBeenCalled();
-    expect(sunService.refreshSunPosition).toHaveBeenCalled();
+        const timeTo = document.createElement("input");
+        timeTo.id = "time-to";
 
-    // search-location
-    // simulate user clicking the button with Berlin as input
-    locationService.handleAddressSearch.mockResolvedValue();
-    document.getElementById('address').value = 'Berlin';
-    await document.getElementById('search-location').click();
-    expect(locationService.handleAddressSearch).toHaveBeenCalledWith('Berlin');
-    expect(sunService.refreshSunPosition).toHaveBeenCalled();
-  });
+        const okBtn = document.createElement("button");
+        okBtn.id = "ok";
 
-  // check that the resize listener is registered
-  // and that it debounces the refreshSunPosition call
-  it('debounces on window resize', () => {
-    window.dispatchEvent(new Event('resize'));
-    expect(sunService.debounce).toHaveBeenCalledWith(
-        sunService.refreshSunPosition,
-        250
-    );
-  });
+        const detectLocationBtn = document.createElement("button");
+        detectLocationBtn.id = "detect-location";
+
+        const searchLocationBtn = document.createElement("button");
+        searchLocationBtn.id = "search-location";
+
+        const addressInput = document.createElement("input");
+        addressInput.id = "address";
+        addressInput.value = "Test Address";
+
+        document.body.appendChild(timeFrom);
+        document.body.appendChild(timeTo);
+        document.body.appendChild(okBtn);
+        document.body.appendChild(detectLocationBtn);
+        document.body.appendChild(searchLocationBtn);
+        document.body.appendChild(addressInput);
+    }
+
+    beforeEach(() => {
+        createDom(); //DOM wird neu aufgebaut
+        vi.clearAllMocks(); //Mock-Aufrufe löschen
+        document.dispatchEvent(new Event("DOMContentLoaded"));
+    });
+    //DOM Events testen
+
+    //testen, ob redraw automatisch aufgerufen wird, sobald Seite geladen wird
+    it("calls redraw() on DOMContentLoaded", () => {
+        expect(redraw).toHaveBeenCalled();
+    });
+
+    //simuliert User ändert Feld
+    it("calls refreshSunPosition when #time-from changes", async () => {
+        document.getElementById("time-from").dispatchEvent(new Event("change"));
+        await Promise.resolve();
+        expect(refreshSunPosition).toHaveBeenCalled();
+    });
+
+    //simuliert Änderung im Feld time-to
+    it("calls refreshSunPosition when #time-to changes", async () => {
+        document.getElementById("time-to").dispatchEvent(new Event("change"));
+        await Promise.resolve();
+        expect(refreshSunPosition).toHaveBeenCalled();
+    });
+
+    //Klick auf ok Button
+    it("calls handleOkButtonClick when #ok is clicked", () => {
+        document.getElementById("ok").click();
+        expect(handleOkButtonClick).toHaveBeenCalled();
+    });
+
+    //Klick auf detect-location Button
+    it("calls handleDetectLocation and refreshSunPosition when #detect-location is clicked", async () => {
+        document.getElementById("detect-location").click();
+        await Promise.resolve();
+        expect(handleDetectLocation).toHaveBeenCalled();
+        expect(refreshSunPosition).toHaveBeenCalled();
+    });
+
+    //Klick auf search-location
+    it("calls handleAddressSearch and refreshSunPosition when #search-location is clicked", async () => {
+        document.getElementById("search-location").click();
+        await Promise.resolve();
+        expect(handleAddressSearch).toHaveBeenCalledWith("Test Address");
+        expect(refreshSunPosition).toHaveBeenCalled();
+    });
+
+    //simuliert Fenster wird resized
+    it("calls refreshSunPosition on window resize (debounced)", async () => {
+        window.dispatchEvent(new Event("resize"));
+        await Promise.resolve();
+        expect(refreshSunPosition).toHaveBeenCalled();
+    });
 });
