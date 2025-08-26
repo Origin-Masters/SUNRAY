@@ -1,6 +1,7 @@
 {
   "name": "sunray",
   "version": "1.0.0",
+  "type": "module",
   "description": "Eine Webanwendung zur Bestimmung von Sonnenposition und Sonnenstrahlungsenergie",
   "main": "index.js",
   "scripts": {

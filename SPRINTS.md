@@ -108,7 +108,7 @@
 
 * Test driven development praktizieren (= Unittest während der Entwicklung schreiben, nicht nachher)
 * Repository aufräumen, alle Source Code in jegliche Form in Unterordner `src` platzieren.
-  Setzt `root: 'src'` in vite.config.mjs
+  Setzt `root: 'src'` in vite.config.js
 * Overlay überarbeiten – Anpassung an verschiedene Gerätegrößen (responsive Design)
 * JavaScript-Code aufräumen – Entflechten, strukturieren und modularer gestalten
 * Vitest-Test-coverage erweitern – Verbesserung der Codequalität durch mehr Tests
