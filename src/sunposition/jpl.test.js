@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { toRad, toDeg, convertCoordination, parseSunposition } from "./jpl";
-// adjust path to your file
+
 
 describe("toRad()", () => {
     it("should convert degrees to radians correctly", () => {
