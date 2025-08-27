@@ -64,10 +64,10 @@ export async function getYearlyRadiation(lat, lon) {
 }
 // Holt von PVGIS CSV-Strahlungsdaten für gegebene Koordinaten und Tag
 // Gibt ein Objekt mit durchschnittlicher Sonnenstrahlung (kW/m²) pro Stunde zurück
-export async function getDailyRadiation(longitude, latitude,month,hour_start, hours_end) {
+export async function getDailyRadiation(lat, lon,month,hour_start, hours_end) {
     const urlParam = {
-        lat: latitude,
-        lon: longitude,
+        lat: lat,
+        lon: lon,
         outputformat: 'csv',
         month: month,
         localtime: 1,
