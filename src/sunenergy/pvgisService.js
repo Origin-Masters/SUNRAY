@@ -1,4 +1,4 @@
-/* Photovoltaic Geographical Information System (PVGIS) Service */
+
 
 const API_URL_PREFIX = 'https://re.jrc.ec.europa.eu/api/';
 import {consumeResponse} from "../sunposition/sun-nasa-jpl.js";
@@ -6,9 +6,7 @@ import {consumeResponse} from "../sunposition/sun-nasa-jpl.js";
 
 const CORS_ANYWHERE = 'https://sunray.jpl-proxy.workers.dev';
 
-/* Use an API: NASA POWER API
-NASA’s POWER (Prediction Of Worldwide Energy Resources) API provides monthly average solar radiation data based on coordinates.
- */
+
 // Fetch all daily radiation values for a given month in one call
 export async function getMonthlyRadiation(lat, lon, month, year) {
     const mm = String(month).padStart(2, '0');
@@ -37,7 +35,7 @@ export async function getMonthlyRadiation(lat, lon, month, year) {
     }
 }
 
-// src/sunenergy/pvgisService.js
+
 
 export async function getYearlyRadiation(lat, lon) {
     const url = `https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=ALLSKY_SFC_SW_DWN&community=RE&longitude=${lon}&latitude=${lat}&format=JSON`;
