@@ -22,7 +22,4 @@
 <script setup>
 </script>
 
-<style>
-
-@import "./menu/style.css";
-</style>
+<style></style>
