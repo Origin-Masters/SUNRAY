@@ -11,6 +11,7 @@
 \usepackage{url}
 \usepackage{verbatim}
 
+\usepackage{caption}
 \usepackage{subcaption}
 
 \usepackage{newunicodechar}
@@ -96,15 +97,15 @@ Der Ausgangspunkt ist hierbei eine Ebene auf welcher sich der Betrachter befinde
 \subsubsection{Azimutwinkel}
 Der \textit{Azimutwinkel} ist der Winkel zwischen ``dem Nordpunkt und dem Schnittpunkt 
 des Vertikalkreises durch das Gestirn'' \cite{leifiphysik}.
-In den beigelegten Zeichnungen wird der Azimut mit \(A\) bezeichnet.
+In den beigelegten Zeichnungen wird der Azimut mit \textit{\textbf{A}} bezeichnet.
 
 \subsubsection{Höhenwinkel}
 Der \textit{Höhenwinkel} ist der Winkel zwischen ``dem Gestirn und der Horizontebene'' \cite{leifiphysik}.
-Man bezeichnet diesen Winkel als Höhe \(h\).
+Man bezeichnet diesen Winkel als Höhe \textit{\textbf{h}}.
 Am Horizont liegt dieser bei 0° und im Zenit bei 90°.
 
 \subsubsection{Zenitwinkel}
-Der \textit{Zenitwinkel} wird mit \(z\) notiert und beschreibt den Winkel zwischen dem
+Der \textit{Zenitwinkel} wird mit \textit{\textbf{z}} notiert und beschreibt den Winkel zwischen dem
 ``Zenit und dem Gestirn. Es gilt demnach : \(z + h = 90^\circ\) '' \cite{leifiphysik}.
 
 
@@ -161,9 +162,19 @@ der \texttt{sunposition} und \texttt{sunenergy} visualisiert dargestellt. Diese 
 des Projekts.
 
 \subsubsection{Modul \texttt{sunPosition}}
-Dieses Modul ist für die Berechnung und Visualisierung der Sonnenposition1 zuständig. \newline
-Anbei der Aufbau des Moduls \texttt{sunposition}, die Datei
-\verb|shared/locationService.js| befasst sich mit der Abfrage des benötigten Standortes.
+Dieses Modul ist für die Berechnung und Visualisierung der Sonnenposition zuständig.
+Die Datei \verb|shared/locationService.js| befasst sich mit der Abfrage des benötigten Standortes. \\
+Zunächst werden die gegebenen Winkel, Azimut \textit{\textbf{A}} und die Höhe \textit{\textbf{h}}, welche im Gradmaß
+vorliegen, in 2D-Koordinaten überführt. Das geschieht wie folgt : 
+
+\begin{equation}
+\theta_{rad} = \theta_{deg} \cdot \frac{\pi}{180}  
+\label{eq:degToRad}
+\end{equation}
+
+Die Gleichung \ref{eq:degToRad} zeigt die Umrechnung von Gradmaß in Radian.
+
+
 
 
 
