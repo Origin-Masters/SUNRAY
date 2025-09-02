@@ -163,21 +163,39 @@ des Projekts.
 
 \subsubsection{Modul \texttt{sunPosition}}
 Dieses Modul ist für die Berechnung und Visualisierung der Sonnenposition zuständig.
-Die Datei \verb|shared/locationService.js| befasst sich mit der Abfrage des benötigten Standortes. \\
-Zunächst werden die gegebenen Winkel, Azimut \textit{\textbf{A}} und die Höhe \textit{\textbf{h}}, welche im Gradmaß
-vorliegen, in 2D-Koordinaten überführt. Das geschieht wie folgt : 
+Die Datei \verb|shared/locationService.js| befasst sich mit der Abfrage des benötigten Standortes. 
+Um die für die Visualisierung benötigten Koordinaten zu erhalten, werden in \texttt{src/sunposition/jpl.js}
+der Azimut \textit{\textbf{A}} und die Höhe \textit{\textbf{h}} in 2D-Koordinaten überführt.
+
+\paragraph{Umrechnung in \texttt{jpl.js}}:
+\newline Zunächst werden die gegebenen Winkel, Azimut \textit{\textbf{A}} und die Höhe \textit{\textbf{h}}, welche im Gradmaß
+vorliegen, mit der Funktion \texttt{toRad()} in Bogenmaß überführt : 
 
 \begin{equation}
-\theta_{rad} = \theta_{deg} \cdot \frac{\pi}{180}  
-\label{eq:degToRad}
+  \theta_\text{rad} = \theta_\text{deg} \cdot \frac{\pi}{180}  
+  \label{eq:degToRad}
 \end{equation}
 
-Die Gleichung \ref{eq:degToRad} zeigt die Umrechnung von Gradmaß in Radian.
+\clearpage
+Anschließend wird zur Umrechnung auf das kartesische Koordinatensystem der 
+Azimutwinkel um \(90^\circ\) verschoben und eine Projektion auf den Einheitskreis durchgeführt:
 
+\begin{align}
+  \text{Azimut im Plotwinkel:} \; A' &= 90^\circ - A \label{eq:azimutPolar} \\[0.5em]
+  \text{Im Bogenmaß:} \; h_\text{rad} = h \cdot \frac{\pi}{180} , \quad A'_\text{rad} &= A' \cdot \frac{\pi}{180} \label{eq:azimutRad} 
+\end{align}
 
+Wobei gilt: $ A'_\text{rad} = A' \cdot \frac{\pi}{180} = \frac{\pi}{2} - A_\text{rad} $.
 
+Die Berechnung der karteischen Koordinaten \textit{\textbf{x,y}} sieht wie folgt aus :
 
+\begin{align}
+  s &= \cos(h_\text{rad}) \label{eq:radiusProjection} \\[0.5em]
+  x &= s \cdot \cos(A'_\text{rad}) \label{eq:xCoordinate} \\[0.5em]
+  y &= s \cdot \sin(A'_\text{rad}) \label{eq:yCoordinate}
+\end{align}
 
+Hierbei ist \textit{\textbf{s}} der Radius nach der Projektion auf die horizontale Ebene.
 
 
 \subsubsection{Modul \texttt{sunEnergy}}
