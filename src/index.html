@@ -1,56 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
     <title>Sunray ☀️</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="./menu/style.css">
 </head>
 <body>
-<nav class="menu">
-    <div class="logo">Sunray</div>
-    <input type="checkbox" id="menu-toggle" class="menu-toggle">
-    <label for="menu-toggle" class="menu-icon">
-        <span></span>
-        <span></span>
-        <span></span>
-    </label>
-    <ul class="menu-links">
-        <li><a href="/">Home</a></li>
-        <li><a href="./sunposition/sunpath.html">Sun Path</a></li>
-        <li><a href="./sunenergy/sunenergy.html">Sun Energy</a></li>
-    </ul>
-</nav>
-
-<main class="search-container">
-    <a href="./sunenergy/sunenergy.html" class="slice-link">
-        <div class="slice" id="slice1">
-            <div class="content">
-                <h2>Solar Energy</h2>
-                <p>Discover the potential of solar energy.</p>
-            </div>
-        </div>
-    </a>
-    <a href="./sunposition/sunpath.html" class="slice-link">
-        <div class="slice" id="slice2">
-            <div class="content">
-                <h2>Sun Path</h2>
-                <p>Track the sun's path at your location.</p>
-            </div>
-        </div>
-    </a>
-    <a href="#" class="slice-link">
-        <div class="slice" id="slice3">
-            <div class="content">
-                <h2>Landscapes</h2>
-                <p>Explore breathtaking, sunlit landscapes.</p>
-            </div>
-        </div>
-    </a>
-</main>
-
+<div id="app"></div>
+<script type="module" src="/main.js"></script>
 </body>
 </html>
