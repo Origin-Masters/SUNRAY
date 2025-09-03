@@ -9,7 +9,7 @@ import './sunposition.js'; // side-effect: registers all listeners
 // https://vitest.dev/guide/mocking
 // isolate the module under test
 
-vi.mock('./locationService.js');
+vi.mock('../shared/locationService.js');
 vi.mock('./sunService.js');
 vi.mock('./circle.js');
 

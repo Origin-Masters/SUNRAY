@@ -5,15 +5,16 @@ describe("uiService", () => {
     let errorDisplay;
 
     beforeEach(() => {
-        // create mock DOM element
+        // künstlicher error display in DOM eingefügt
         errorDisplay = document.createElement("div");
         errorDisplay.id = "error-display";
         document.body.appendChild(errorDisplay);
 
-        vi.spyOn(console, "warn").mockImplementation(() => {}); // silence console.warn
+        vi.spyOn(console, "warn").mockImplementation(() => {}); // console.warn wird überwacht(stummgeschaltet)
     });
 
     afterEach(() => {
+        //aufräumen
         document.body.innerHTML = "";
         vi.restoreAllMocks();
     });
@@ -42,7 +43,6 @@ describe("uiService", () => {
 
     describe("clearUserError", () => {
         it("should clear text and hide element", () => {
-            // simulate element already has content
             errorDisplay.textContent = "Error here";
             errorDisplay.style.display = "block";
 

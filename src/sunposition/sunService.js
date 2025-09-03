@@ -18,7 +18,6 @@ function processCoordinates(azimuth, altitude) {
         // Return null for invalid, but parsable, input
         return null;
     } catch (e) {
-        // Error during parsing (e.g., non-numeric input)
         console.error("Error processing coordinate:", e);
         return null;
     }
