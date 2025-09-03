@@ -4,8 +4,8 @@
       <h2 class="section-title">Location</h2>
       <input v-model="address" type="text" placeholder="Enter address or city"/>
       <div class="button-group">
-        <button class="btn" @click="$emit('search', address)">Search</button>
-        <button class="btn" @click="$emit('detect')">Use my location</button>
+        <button class="btn" @click="onSearch">Search</button>
+        <button class="btn" @click="onDetect">Use my location</button>
       </div>
       <div class="coordinates-display">
         Lat: <span>{{ lat }}</span>, Lon: <span>{{ lon }}</span>
@@ -15,9 +15,7 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { useLocation } from '../logic/useLocation.js'
 
-const address = ref('')
-const lat = ref('')
-const lon = ref('')
+const { address, lat, lon, onDetect, onSearch } = useLocation()
 </script>

@@ -6,7 +6,8 @@ import SunEnergy from '../views/SunEnergy.vue'
 const routes = [
     { path: '/', name: 'Home', component: Home },
     { path: '/sunpath', name: 'SunPath', component: SunPath },
-    { path: '/sunenergy', name: 'SunEnergy', component: SunEnergy },
+    { path: '/sunenergy', name: 'SunEnergy', component: SunEnergy},
+    { path: '/:pathMatch(.*)*', redirect: '/' }, // catch-all redirect to home
 ]
 
 const router = createRouter({
