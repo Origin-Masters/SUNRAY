@@ -11,6 +11,9 @@
 \usepackage{url}
 \usepackage{verbatim}
 
+\usepackage{caption}
+\usepackage{subcaption}
+
 \usepackage{newunicodechar}
 
 \newunicodechar{├}{|--}
@@ -66,8 +69,22 @@ aber mittels einer bildlichen Visualisierung gut erläutern.
 
 \begin{figure}[ht]
     \centering
-    \includegraphics[height = 5cm]{./graphics/zenith-height.png}
-    \caption{\textit{Visualisierung des Zenits, Azimuts und der Höhe} (nach \cite{sunLightFig})}   
+    \begin{subfigure}[t]{0.4\textwidth}
+        \centering
+        \includegraphics[height=6cm]{./graphics/zenith-height.png}
+        \caption{\textit{Zenit, Azimut, Höhe}} \cite{sunLightFig}
+        \label{fig:zenith-height}
+    \end{subfigure}
+    \hfill
+    %\rule{0.4pt}{6cm}
+    \begin{subfigure}[t]{0.4\textwidth}
+        \centering
+        \includegraphics[height=6cm]{./graphics/himmelsKugel.png}
+        \caption{\textit{Orientierung am Himmel} \cite{leifiphysik}}
+        \label{fig:himmelskugel}
+    \end{subfigure}
+    \caption{Visualisierung der behandleten Winkel}
+    \label{fig:vergleich}
 \end{figure}
 
 \subsection{Definitionen}
@@ -76,20 +93,24 @@ des Projekts sowie der resultierenden Sonnenposition beitragen.
 Der Ausgangspunkt ist hierbei eine Ebene auf welcher sich der Betrachter befindet.
 
 
-\subsubsection{Zenitwinkel}
-Der \textit{Zenitwinkel} ist der Winkel zwischen der Senkrechten über dem Betrachter
-(Zenit) und der Verbindungslinie zur Sonne.
-
 
 \subsubsection{Azimutwinkel}
-Der \textit{Azimutwinkel} ist der Winkel zwischen der senkrechten Abbildung der Sonne auf der Ebene des Betrachters
-und des Nordens (im Uhrzeigersinn gezählt). Dieser beschreibt also in welcher Himmelsrichtung sich die Sonne befindet.
-
+Der \textit{Azimutwinkel} ist der Winkel zwischen ``dem Nordpunkt und dem Schnittpunkt 
+des Vertikalkreises durch das Gestirn'' \cite{leifiphysik}.
+In den beigelegten Zeichnungen wird der Azimut mit \textit{\textbf{A}} bezeichnet.
 
 \subsubsection{Höhenwinkel}
-Der \textit{Höhenwinkel} ist der Winkel zwischen der Sonne und der Ebene des Betrachters.
-Hierbei beschreibt er wie hoch die Sonne über dem Horizont steht. Am Horizont liegt dieser bei 0° 
-und im Zenit bei 90°
+Der \textit{Höhenwinkel} ist der Winkel zwischen ``dem Gestirn und der Horizontebene'' \cite{leifiphysik}.
+Man bezeichnet diesen Winkel als Höhe \textit{\textbf{h}}.
+Am Horizont liegt dieser bei 0° und im Zenit bei 90°.
+
+\subsubsection{Zenitwinkel}
+Der \textit{Zenitwinkel} wird mit \textit{\textbf{z}} notiert und beschreibt den Winkel zwischen dem
+``Zenit und dem Gestirn. Es gilt demnach : \(z + h = 90^\circ\) '' \cite{leifiphysik}.
+
+
+
+
 
 
 \section{Anforderungen und Ziele}
@@ -114,7 +135,7 @@ Daten (Bewölkung, Luftverschmutzung, etc.) prognostiziert und in einem geeignet
 \subsection{Technische Anforderungen}
 Technische Anforderungen beziehen sich auf die Erwartungen gegenüber der 
 zugrunde liegenden Architektur der Anwendung.
-Es soll ein eine webbasierte, barrierefreie Anwendung ohne eine vorher benötigte 
+Es soll ein eine webbasierte, benutzerfreundliche Anwendung ohne eine vorher benötigte 
 lokale Installation entwickelt werden. \newline
 Die für das Programm benötigten Daten sollen per \textit{API} Anfragen gesammelt, sowie 
 durch ausschließlich \textit{Open-Source} Bibliotheken (\textit{NASA JPL API, JSXGraph}, etc.) verarbeitet und dargestellt werden.
@@ -141,20 +162,41 @@ der \texttt{sunposition} und \texttt{sunenergy} visualisiert dargestellt. Diese 
 des Projekts.
 
 \subsubsection{Modul \texttt{sunPosition}}
-Dieses Modul ist für die Berechnung und Visualisierung der Sonnenposition1 zuständig. \newline
-Anbei der Aufbau des Moduls \texttt{sunposition}, die Datei
-\verb|shared/locationService.js| befasst sich mit der Abfrage des benötigten Standortes.
+Dieses Modul ist für die Berechnung und Visualisierung der Sonnenposition zuständig.
+Die Datei \verb|shared/locationService.js| befasst sich mit der Abfrage des benötigten Standortes. 
+Um die für die Visualisierung benötigten Koordinaten zu erhalten, werden in \texttt{src/sunposition/jpl.js}
+der Azimut \textit{\textbf{A}} und die Höhe \textit{\textbf{h}} in 2D-Koordinaten überführt.
 
+\paragraph{Umrechnung in \texttt{jpl.js}}:
+\newline Zunächst werden die gegebenen Winkel, Azimut \textit{\textbf{A}} und die Höhe \textit{\textbf{h}}, welche im Gradmaß
+vorliegen, mit der Funktion \texttt{toRad()} in Bogenmaß überführt : 
 
-
-\begin{figure}[ht]
-  \centering
-  \includegraphics[width=\textwidth]{./graphics/sunposition-visual.png}
-  \caption{Abhängigkeiten im Modul \texttt{sunPosition}}
-  
-\end{figure}
+\begin{equation}
+  \theta_\text{rad} = \theta_\text{deg} \cdot \frac{\pi}{180}  
+  \label{eq:degToRad}
+\end{equation}
 
 \clearpage
+Anschließend wird zur Umrechnung auf das kartesische Koordinatensystem der 
+Azimutwinkel um \(90^\circ\) verschoben und eine Projektion auf den Einheitskreis in \texttt{convertCoordination()} durchgeführt:
+
+\begin{align}
+  \text{Azimut im Plotwinkel:} \; A' &= 90^\circ - A \label{eq:azimutPolar} \\[0.5em]
+  \text{Im Bogenmaß:} \; h_\text{rad} = h \cdot \frac{\pi}{180} , \quad A'_\text{rad} &= A' \cdot \frac{\pi}{180} \label{eq:azimutRad} 
+\end{align}
+
+Wobei gilt: $ A'_\text{rad} = A' \cdot \frac{\pi}{180} = \frac{\pi}{2} - A_\text{rad} $.
+
+Die Berechnung der karteischen Koordinaten \textit{\textbf{x,y}} sieht wie folgt aus :
+
+\begin{align}
+  s &= \cos(h_\text{rad}) \label{eq:radiusProjection} \\[0.5em]
+  x &= s \cdot \cos(A'_\text{rad}) \label{eq:xCoordinate} \\[0.5em]
+  y &= s \cdot \sin(A'_\text{rad}) \label{eq:yCoordinate}
+\end{align}
+
+Hierbei ist \textit{\textbf{s}} der Radius nach der Projektion auf die horizontale Ebene.
+
 
 \subsubsection{Modul \texttt{sunEnergy}}
 Dieses Modul ist für die Prognose und Darstellung der Sonneneinstrahlungsenergie verantwortlich. 
@@ -162,14 +204,9 @@ Der Aufbau ist hier ebenfalls strukturiert. \newline
 Wie auch in dem vorherigen Modul wird \verb|shared/locationService.js|
 für die \textit{API} Abfrage benutzt.
 
-\begin{figure}[ht]
-  \centering
-  \includegraphics[width=0.7\textwidth]{./graphics/sunenergy-visual.png}
-  \caption{Abhängigkeiten im Modul \texttt{sunEnergy}}
-  
-\end{figure}
+Um Informationen über die genannte Sonnenenergie darzustellen zu können, werden vorher in \texttt{src/sunenergy/pvgisService.js}
+stündliche, tägliche, monatliche und jährliche Abfragen zusammengestellt. Diese werden dann and die jeweilige API geschickt.
 
-\newpage
 
 \section{Implementierung}
 Hier wird die konkrete Umsetzung des Sunray Projekts beschrieben.
@@ -179,40 +216,17 @@ Im folgenden wird die Projektstruktur innerhalb des \verb|src/| Directories vera
 Die Dateien sind nach ihren jeweiligen Zuständigkeiten gegliedert :
 
 \begin{verbatim}
-src/
-├── demo/
-│   ├── sun-nasa-jpl.demo.html
-│   ├── sun-nasa-jpl.demo.js
-│   └── sun-nasa-jpl.demo.test.js
+ tree src -L 1
+src
+├── demo
 ├── index.html
-├── menu/
-│   ├── images/
-│   └── style.css
-├── shared/
-│   ├── locationService.js
-│   └── uiService.js
-├── sunenergy/
-│   ├── energyChart.js
-│   ├── pvgisService.js
-│   ├── style.css
-│   ├── sunenergy.html
-│   └── sunenergy.js
-└── sunposition/
-    ├── circle.html
-    ├── circle.js
-    ├── coordinate.js
-    ├── jpl.js
-    ├── jplService.js
-    ├── jplServices.test.js
-    ├── styles.css
-    ├── sun-nasa-jpl.js
-    ├── sun-nasa-jpl.test.js
-    ├── sunService.js
-    ├── sunpath.html
-    ├── sunposition.js
-    └── sunposition.test.js
+├── menu
+├── shared
+├── sunenergy
+├── sunposition
+└── test
 
-7 directories, 25 files
+7 directories, 1 file
 \end{verbatim}
 
 \subsection{Ablauf im Modul \texttt{sunPosition}}
@@ -342,21 +356,21 @@ Die implementierten Buttons auf der Webseite sind interaktiv, die \textit{JSXGra
 Diagramme sind nutzerfreundlich gestaltet
 und die ganze Anwendung läuft im Browser ohne Installation.
 
-\subsection{Performance}
-Die Reaktionszeit der Anwendung ist klein, die genutzten \textit{API} Abfragen laufen stabil.
+% PERFORMANCE CUT
 
 \subsection{Bewertung}
 Nach Abschluss des Projekts \textit{SUNRAY} erfolgt im Folgenden eine kurze Bewertung und Reflexion.
 
-
+% PAYWALL CUT
 \subsubsection{Stärken}
-Es liegt ein einfacher Zugriff auf wertvolle und interessante Informationen da, welche nicht
-hinter einer Paywall versteckt sind. Eine klare Modularität und Clean Code Prinzipien
+Es liegt ein einfacher Zugriff auf wertvolle und interessante Informationen da, welche 
+passend visualisiert werden. Eine klare Modularität und Clean Code Prinzipien
 unterstützen zusätzlich das Projekt.
 
+% AXIS FIX 
 \subsubsection{Schwächen}
-Die Einstellung von \textit{Day, Month, Year} in Solar Energy ist immernoch fragwürdig.
-Zudem wurde die Bewölkung an dem jeweiligen Standort nicht berücksichtigt.
+Zusätzliche meteorologische Daten wie etwa die Bewölkung an dem jeweiligen Standort wurden
+nicht berücksichtigt.
 
 \section{Ausblick und Weiterentwicklung}
 In diesem Abschnitt wird ein Ausblick auf mögliche Weiterentwicklungen des Projekts 
