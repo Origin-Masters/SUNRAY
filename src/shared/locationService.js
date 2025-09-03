@@ -11,7 +11,7 @@ export async function handleDetectLocation() {
 
     try {
         const position = await new Promise((resolve, reject) => {
-            const timeoutId = setTimeout(() => reject(new Error("Geolocation timed out.")), 10000)
+            const timeoutId = setTimeout(() => reject(new Error("Geolocation timed out.")), 20000)
             navigator.geolocation.getCurrentPosition(
                 (pos) => {
                     clearTimeout(timeoutId)
