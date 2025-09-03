@@ -2,7 +2,7 @@
 import { describe, it, expect } from 'vitest';
 import { toRad, toDeg, convertCoordination, parseSunposition } from './jpl.js';
 
-const EPS = 1e-10;
+const EPS = 1e-10; // Toleranz
 
 describe('toRad', () => {
     it('converts degrees to radians correctly for common angles', () => {
