@@ -178,7 +178,7 @@ vorliegen, mit der Funktion \texttt{toRad()} in Bogenmaß überführt :
 
 \clearpage
 Anschließend wird zur Umrechnung auf das kartesische Koordinatensystem der 
-Azimutwinkel um \(90^\circ\) verschoben und eine Projektion auf den Einheitskreis durchgeführt:
+Azimutwinkel um \(90^\circ\) verschoben und eine Projektion auf den Einheitskreis in \texttt{convertCoordination()} durchgeführt:
 
 \begin{align}
   \text{Azimut im Plotwinkel:} \; A' &= 90^\circ - A \label{eq:azimutPolar} \\[0.5em]
@@ -204,7 +204,8 @@ Der Aufbau ist hier ebenfalls strukturiert. \newline
 Wie auch in dem vorherigen Modul wird \verb|shared/locationService.js|
 für die \textit{API} Abfrage benutzt.
 
-
+Um Informationen über die genannte Sonnenenergie darzustellen zu können, werden vorher in \texttt{src/sunenergy/pvgisService.js}
+stündliche, tägliche, monatliche und jährliche Abfragen zusammengestellt. Diese werden dann and die jeweilige API geschickt.
 
 
 \section{Implementierung}
