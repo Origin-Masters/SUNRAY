@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import {
-    updateLocationDisplay,
+
     handleDetectLocation,
     handleAddressSearch,
 } from "./locationService.js";
@@ -36,15 +36,6 @@ describe("locationService with mock DOM", () => {
         vi.restoreAllMocks();
     });
 
-    describe("updateLocationDisplay", () => {
-        it("should update DOM elements", () => {
-            updateLocationDisplay(10.123456, 20.654321);
-
-            expect(document.getElementById("lat").textContent).toBe("10.123456");
-            expect(document.getElementById("lon").textContent).toBe("20.654321");
-            expect(document.getElementById("address").value).toBe("10.123456, 20.654321");
-        });
-    });
 
     describe("handleDetectLocation", () => {
         it("should update DOM on geolocation success", async () => {
@@ -55,11 +46,13 @@ describe("locationService with mock DOM", () => {
                 getCurrentPosition: (success) => success(mockPosition),
             };
 
-            await handleDetectLocation();
+            const result = await handleDetectLocation();
+
 
             expect(clearUserError).toHaveBeenCalled();
-            expect(latEl.textContent).toBe("1.230000");
-            expect(lonEl.textContent).toBe("4.560000");
+            expect(result.lat).toBe(1.23);
+            expect(result.lon).toBe(4.56);
+
         });
 
 
@@ -97,14 +90,16 @@ describe("locationService with mock DOM", () => {
             global.fetch = vi.fn().mockResolvedValue({
                 ok: true,
                 json: () =>
-                    Promise.resolve([{ lat: "11.1111", lon: "22.2222" }]),
+                    Promise.resolve([{ lat: 11.1111, lon: 22.2222 }]),
             });
 
-            await handleAddressSearch("test address");
+
+            const result = await handleAddressSearch("test address");
 
             expect(clearUserError).toHaveBeenCalled();
-            expect(latEl.textContent).toBe("11.111100");
-            expect(lonEl.textContent).toBe("22.222200");
+            expect(result.lat).toBe(11.1111);
+            expect(result.lon).toBe(22.2222);
+            expect(result.address).toBe("test address");
         });
 
         it("should show error if no results returned", async () => {
