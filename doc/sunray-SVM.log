@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.24 (MiKTeX 22.1) (preloaded format=pdflatex 2024.12.11)  3 SEP 2025 01:48
+This is pdfTeX, Version 3.141592653-2.6-1.40.24 (MiKTeX 22.1) (preloaded format=pdflatex 2024.12.11)  3 SEP 2025 14:25
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -567,36 +567,38 @@ Overfull \hbox (77.50479pt too wide) in paragraph at lines 180--182
 
 ]
 LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <14.4> not available
-(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 232.
+(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 238.
 
 
 [5]
-<./graphics/sunray-home.png, id=194, 1453.43pt x 825.0825pt>
+<./graphics/sunray-home.png, id=196, 1453.43pt x 825.0825pt>
 File: ./graphics/sunray-home.png Graphic file (type png)
 <use ./graphics/sunray-home.png>
-Package pdftex.def Info: ./graphics/sunray-home.png  used on input line 304.
+Package pdftex.def Info: ./graphics/sunray-home.png  used on input line 310.
 (pdftex.def)             Requested size: 341.43437pt x 193.81888pt.
-<./graphics/sunPath-karachi.png, id=195, 1150.2975pt x 796.9775pt>
+<./graphics/sunPath-karachi.png, id=197, 1150.2975pt x 796.9775pt>
 File: ./graphics/sunPath-karachi.png Graphic file (type png)
 <use ./graphics/sunPath-karachi.png>
-Package pdftex.def Info: ./graphics/sunPath-karachi.png  used on input line 311.
+Package pdftex.def Info: ./graphics/sunPath-karachi.png  used on input line 317.
 (pdftex.def)             Requested size: 341.43437pt x 236.55347pt.
-<./graphics/sunEnergy-karachi.png, id=196, 1145.27875pt x 800.9925pt>
+<./graphics/sunEnergy-karachi.png, id=198, 1145.27875pt x 800.9925pt>
 File: ./graphics/sunEnergy-karachi.png Graphic file (type png)
 <use ./graphics/sunEnergy-karachi.png>
-Package pdftex.def Info: ./graphics/sunEnergy-karachi.png  used on input line 318.
+Package pdftex.def Info: ./graphics/sunEnergy-karachi.png  used on input line 324.
 (pdftex.def)             Requested size: 341.43437pt x 238.79628pt.
 
 
-[6 <./graphics/sunray-home.png>]
+[6]
 
-[7 <./graphics/sunPath-karachi.png> <./graphics/sunEnergy-karachi.png>]
+[7 <./graphics/sunray-home.png> <./graphics/sunPath-karachi.png>]
 
-[8
+[8 <./graphics/sunEnergy-karachi.png>]
+
+[9
 
 ]
 
-[9] (sunray-SVM.bbl
+[10] (sunray-SVM.bbl
 Overfull \hbox (140.75064pt too wide) in paragraph at lines 4--11
 \T1/cmtt/m/n/12 Schematic-[]depicting-[]the-[]solar-[]zenith-[]angle-[]solar-[]altitude-[]angle-[]and-[]solar-[]azimuth-[]angle _
  []
@@ -613,11 +615,11 @@ Underfull \hbox (badness 10000) in paragraph at lines 20--25
 
 )
 
-[10
+[11
 
 ]
 
-[11
+[12
 
 ] (sunray-SVM.aux (sunray-title.aux))
  ***********
@@ -628,17 +630,17 @@ Package rerunfilecheck Info: File `sunray-SVM.out' has not changed.
 (rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
  ) 
 Here is how much of TeX's memory you used:
- 16008 strings out of 473682
- 292011 string characters out of 5707353
+ 16011 strings out of 473682
+ 292042 string characters out of 5707353
  832759 words of memory out of 5000000
  38798 multiletter control sequences out of 15000+600000
  574828 words of font info for 68 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  108i,10n,107p,10982b,673s stack positions out of 10000i,1000n,20000p,200000b,200000s
  </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecsx2488.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecbx1200.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ectt1440.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecrm0800.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/tcrm1200.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecbi1200.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecti1095.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecrm1095.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecsx1440.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ectt1200.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecsx1200.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecit1200.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecti1200.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecrm1200.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecsx1728.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecrm1728.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecbx1728.pk></Users/michalroziel/Library/Application Support/MiKTeX/texmfs/install/fonts/type1/public/amsfonts/cm/cmmi12.pfb></Users/michalroziel/Library/Application Support/MiKTeX/texmfs/install/fonts/type1/public/amsfonts/cm/cmmi8.pfb></Users/michalroziel/Library/Application Support/MiKTeX/texmfs/install/fonts/type1/public/amsfonts/cm/cmr12.pfb></Users/michalroziel/Library/Application Support/MiKTeX/texmfs/install/fonts/type1/public/amsfonts/cm/cmr8.pfb></Users/michalroziel/Library/Application Support/MiKTeX/texmfs/install/fonts/type1/public/amsfonts/cm/cmsy10.pfb></Users/michalroziel/Library/Application Support/MiKTeX/texmfs/install/fonts/type1/public/amsfonts/cm/cmsy8.pfb>
-Output written on sunray-SVM.pdf (15 pages, 7865895 bytes).
+Output written on sunray-SVM.pdf (16 pages, 7869056 bytes).
 PDF statistics:
- 948 PDF objects out of 1000 (max. 8388607)
- 89 named destinations out of 1000 (max. 500000)
+ 961 PDF objects out of 1000 (max. 8388607)
+ 92 named destinations out of 1000 (max. 500000)
  375 words of extra memory for PDF output out of 10000 (max. 10000000)
 
