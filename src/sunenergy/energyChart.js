@@ -27,11 +27,13 @@ export async function drawEnergyDiagram(eventCoordinates) {
     ];
 
 
+    console.log("given data for energy chart:", eventCoordinates);
 
-
-    const theData = Array.isArray(eventCoordinates) ? eventCoordinates : sampleData;
-    console.log(theData);
+    // Use sample data if the passed array is missing or empty
+    const hasData = Array.isArray(eventCoordinates) && eventCoordinates.length > 0;
+    const theData = hasData ? eventCoordinates : sampleData;
     // Initialize the board
+    console.log("used data will be  ", theData);
 
     // Calculate data bounds
     // if we set minX to Max_VALUE and maxX to MIN_VALUE ->  find the actual bounds of the data
