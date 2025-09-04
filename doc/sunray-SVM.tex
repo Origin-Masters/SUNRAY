@@ -351,6 +351,8 @@ $N_h$ = Anzahl der Einträge pro Stunde $h$
 
 \section{Implementierung}
 Hier wird die konkrete Umsetzung des Sunray Projekts beschrieben.
+Das \textit{SUNRAY} Projekt wurde in \texttt{JavaScript } und \texttt{html} umgesetzt.
+
 
 \subsection{Projektstruktur}
 Im folgenden wird die Projektstruktur innerhalb des \verb|src/| Directories veranschaulicht.
@@ -359,37 +361,75 @@ Die Dateien sind nach ihren jeweiligen Zuständigkeiten gegliedert :
 \begin{verbatim}
  tree src -L 1
 src
-├── demo
+├── App.vue
+├── assets
+├── components
 ├── index.html
-├── menu
+├── main.js
+├── router
 ├── shared
+├── styles
 ├── sunenergy
 ├── sunposition
-└── test
+├── test
+└── views
 
-7 directories, 1 file
+10 directories, 3 files
 \end{verbatim}
+
+\subsection{Vue \& Vue Komponenten}
+Mittels der Einbindung des Frameworks \textit{\textbf{VueJS}} konnten wir auf 
+repetitive Elemente im Code verzichten und somit die Modularität unserer Anwendung
+gewährleisten.
 
 \subsection{Ablauf im Modul \texttt{sunPosition}}
 Das Modul \texttt{sunPosition} berechnet und visualisiert die Sonnenposition. 
 Der Ablauf lässt sich in vier Schritte gliedern:
 
 \begin{enumerate}
-  \item \textbf{Standortbestimmung :} Erfolgt über \texttt{shared/locationService.js} \newline
- entweder per \textit{Geolocation-API} \verb|handleDetectLocation| \newline
- oder Adresssuche \verb |handleAddressSearch|.
+  \item \textbf{Eingaben} \ \\
+   \texttt{shared/locationService.js} liefert die Standortkoordinaten (\(lat,lon\)).
+  Die Sonnenwinkel werden als \texttt{\textbf{azi}} (Azimut in Grad, 0\(^\circ\) = Nord, Uhrzeigersinn)
+  und \texttt{\textbf{alt}} (Höhe in Grad) an das Modul übergeben.
 
-  \item \textbf{Berechnung :} \texttt{sunposition/jpl.js} ermittelt auf Basis 
-  von Koordinaten, \newline Datum, und Uhrzeit die Sonnenposition (\textit{Azimut, Höhe}).
+  \item \textbf{Parsen} \ \\
+   Innerhalb von \texttt{sunposition/jpl.js} werden die Felder via \\
+   \verb|parseSunposition({azi, alt})| geliefert. 
 
-  \item \textbf{Umrechnung :} Die Funktion \verb|convertCoordination| 
-  wandelt astronomische Koordinaten in kartesische (\textit{x,y}) Werte um.
- 
-  \item \textbf{Visualisierung :} \texttt{sunposition/circle.js} zeichnet mit 
-  \textit{JSXGraph} den Sonnenverlauf auf, und fügt konzentrische Kreise hinzu.
+  \item \textbf{Berechnung}
+    \verb|toRad(deg)| rechnet Werte in Bogenmaß um :
+    \[
+    \theta_\text{rad} = \theta_\text{deg} \cdot \frac{\pi}{180}  
+    \]
+
+    Der Azimut wird für das später zu visualisierende 2D Koordinatensystem gedreht :
+    \textit{\textbf{x}} nach Osten, \textit{\textbf{y}} nach Norden):
+    \[
+      A' = 90^\circ - A,\quad
+      h_\text{rad}=h\frac{\pi}{180},\quad
+      A'_\text{rad}=A'\frac{\pi}{180}.
+    \]
+
+    Die Projektion auf den Einheitskreis wird mit \\
+    \verb|convertCoordination({azimuth, altitude})| durchgeführt:
+
+    \[
+    s=\cos(h_\text{rad}),\qquad
+    x=s\cos(A'_\text{rad}),\qquad
+    y=s\sin(A'_\text{rad}).
+    \]
+
+    Die Rückgabe der Funktion lautet: \verb|{ x, y }|.
+
+  \item \textbf{Visualisierung} \ \\
+  \texttt{sunposition/circle.js} nutzt \textit{JSXGraph}, um die Punkte \textit{\textbf{(x,y)}}
+  auf dem Kreis darzustellen. Ausgehend von dem Betrachter werden hier auch konzentrische Kreise
+  hinzugefügt.
+
 \end{enumerate}
 
-\subsection{Ablauf im Modul \texttt{sunEnergy}}
+
+\subsection{Ablauf im Modul \texttt{sunEnergy}} 
 Das Modul \texttt{sunEnergy} berechnet und visualisiert die Sonneneinstrahlungsenergie.
 Der Ablauf kann in die folgenden Schritte unterteilt werden:
 
@@ -418,12 +458,12 @@ angeht, geklärt.
 \subsection{Zielgruppe \& Voraussetzungen}
 Die Zielgruppe dieses Projekts sind Mathematik und Astronomie interessierte Studierende,
 es könnte ebenfalls für Solartechnik Planner nutzvoll sein. Es liegen keine speziellen \newline
-Voraussetzungen außer einer Internetverbindung, sowie den Location—Rechten zur Bestimmung des 
+Voraussetzungen außer einer Internetverbindung, sowie der Erlaubnis zur Nutzung der \textit{Use my Location} Funktion zur Bestimmung des 
 Standortes vor.
 
 \subsection{Starten der Anwendung}
 Die Anwendung kann unter \textit{\url{https://markov.htwsaar.de/sunray/}} erreicht werden.
-Diese läuft in allen gängigen Broswern, ebenfalls mit einer Version für mobile Endgeräte.
+Diese läuft in allen gängigen Broswern, ebenfalls ausgestattet mit einer Version für mobile Endgeräte.
 
 \subsection{Bedienung}
 \begin{enumerate}
@@ -475,7 +515,9 @@ Projektlogik haben. Hierbei haben wir das Test-Framework \texttt{Vitest} genutzt
 
 \subsection{Code Qualität}
 Wir haben die Code Qualität unseres Projekts durch das einhalten von \newline
-Prinzipien wie etwa dem \textit{Clean Code} gesichert.
+Prinzipien wie etwa dem \textit{Clean Code} gesichert. Eines davon ist das 
+\textit{Low Coupling \& High Cohesion} Konzept, hier sind unsere Module wie etwa \texttt{sunposition}
+und \texttt{sunenergy} strikt voneinander getrennt, innerhalb hängen sie aber stark zusammen.
 
 \subsection{Deployment-Strategie}
 Für die Auslieferung von \textit{SUNRAY} wurde ein Deployment Skript 
