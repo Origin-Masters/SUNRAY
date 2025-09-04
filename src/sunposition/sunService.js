@@ -31,7 +31,7 @@ function processCoordinates(azimuth, altitude) {
  * @param {string} timeTo - End time (HH:mm).
  * @returns {Promise<Array<[number, number, Date]>>} A promise that resolves with the data.
  */
-async function getSunPathData(lat, lon, timeFrom, timeTo) {
+export async function getSunPathData(lat, lon, timeFrom, timeTo) {
     if (isNaN(lat) || isNaN(lon)) {
         return [];
     }
