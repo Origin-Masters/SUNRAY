@@ -1,15 +1,15 @@
 # Fdb version 4
-["bibtex sunray-SVM"] 1756999465.0251 "sunray-SVM.aux" "sunray-SVM.bbl" "sunray-SVM" 1756999469.77544 0
+["bibtex sunray-SVM"] 1757007560.47786 "sunray-SVM.aux" "sunray-SVM.bbl" "sunray-SVM" 1757007926.79496 0
   "./literatur.bib" 1756824300.06647 1188 7f8b3431902ff30107a5bb043859d694 ""
   "/Users/michalroziel/Library/Application Support/MiKTeX/texmfs/install/bibtex/bst/urlbst/plainurl.bst" 1756140600.60997 33495 46cfb45e24a877059f9f7e142c7fc61c ""
-  "sunray-SVM.aux" 1756999468.71003 19934 164b5a8ab49e6022bd4576f55ff3c071 "pdflatex"
-  "sunray-title.aux" 1756999467.1523 776 e3e6730df80bd6d5334f3c5407811704 "pdflatex"
+  "sunray-SVM.aux" 1757007925.79617 19934 1fc78ff8f6c070e54a9d553700496105 "pdflatex"
+  "sunray-title.aux" 1757007924.27029 776 e3e6730df80bd6d5334f3c5407811704 "pdflatex"
   (generated)
   "sunray-SVM.bbl"
   "sunray-SVM.blg"
   (rewritten before read)
-["pdflatex"] 1756999465.44813 "/Users/michalroziel/Documents/HTW SAAR/Semester 4/ProjektArbeit/sunray/doc/sunray-SVM.tex" "sunray-SVM.pdf" "sunray-SVM" 1756999469.77566 0
-  "/Users/michalroziel/Documents/HTW SAAR/Semester 4/ProjektArbeit/sunray/doc/sunray-SVM.tex" 1756999457.48422 20410 05ddffd693f116f09dcc8336562da02f ""
+["pdflatex"] 1757007922.8829 "/Users/michalroziel/Documents/HTW SAAR/Semester 4/ProjektArbeit/sunray/doc/sunray-SVM.tex" "sunray-SVM.pdf" "sunray-SVM" 1757007926.79517 0
+  "/Users/michalroziel/Documents/HTW SAAR/Semester 4/ProjektArbeit/sunray/doc/sunray-SVM.tex" 1757007922.21682 21418 06ae2191c679c3921933d140c2f06ff5 ""
   "/Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/map/pdftex/pdftex.map" 1756986356.12127 159039 077e0723f647f59f7aa7a77f94c40d54 ""
   "/Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecbi1200.pk" 1750107916.62098 42728 253cfdb4cfd93395ec93707f6f50a9c5 ""
   "/Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecbx1200.pk" 1744886753.67407 31952 0641681c0de8d0d88b5ff382abf8e23c ""
@@ -65,6 +65,7 @@
   "/Users/michalroziel/Library/Application Support/MiKTeX/texmfs/install/fonts/tfm/public/cm/cmsy10.tfm" 1701187848.76794 1124 6c73e740cf17375f03eec0ee63599741 ""
   "/Users/michalroziel/Library/Application Support/MiKTeX/texmfs/install/fonts/tfm/public/cm/cmsy6.tfm" 1701187848.76815 1116 933a60c408fc0a863a92debe84b2d294 ""
   "/Users/michalroziel/Library/Application Support/MiKTeX/texmfs/install/fonts/tfm/public/cm/cmsy8.tfm" 1701187848.76834 1120 8b7d695260f3cff42e636090a8002094 ""
+  "/Users/michalroziel/Library/Application Support/MiKTeX/texmfs/install/fonts/type1/public/amsfonts/cm/cmex10.pfb" 1701187847.18554 30251 6afa5cb1d0204815a708a080681d4674 ""
   "/Users/michalroziel/Library/Application Support/MiKTeX/texmfs/install/fonts/type1/public/amsfonts/cm/cmmi12.pfb" 1701187847.1944 36741 fa121aac0049305630cf160b86157ee4 ""
   "/Users/michalroziel/Library/Application Support/MiKTeX/texmfs/install/fonts/type1/public/amsfonts/cm/cmmi8.pfb" 1701187847.2008 35469 70d41d2b9ea31d5d813066df7c99281c ""
   "/Users/michalroziel/Library/Application Support/MiKTeX/texmfs/install/fonts/type1/public/amsfonts/cm/cmr12.pfb" 1701187847.20634 32722 d7379af29a190c3f453aba36302ff5a9 ""
@@ -166,12 +167,12 @@
   "graphics/sunPath-karachi.png" 1756205913.70914 801089 74bcfb4ffc689b89af39e756858d1ec6 ""
   "graphics/sunray-home.png" 1756205913.71731 5948521 7c76d20599b83e1ae2e6ac76e89eb557 ""
   "graphics/zenith-height.png" 1756993368.98321 171663 a5023a0882ac9a556ab0e9e774a958ad ""
-  "sunray-SVM.aux" 1756999468.71003 19934 164b5a8ab49e6022bd4576f55ff3c071 "pdflatex"
-  "sunray-SVM.bbl" 1756999465.39253 915 5fc76d5972347d7cad2ce0cbacf5fc40 "bibtex sunray-SVM"
-  "sunray-SVM.out" 1756999467.09999 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
-  "sunray-SVM.tex" 1756999457.48422 20410 05ddffd693f116f09dcc8336562da02f ""
-  "sunray-SVM.toc" 1756999468.71827 4099 6b853b1aab1441d116dad29341d811a2 "pdflatex"
-  "sunray-title.aux" 1756999467.1523 776 e3e6730df80bd6d5334f3c5407811704 "pdflatex"
+  "sunray-SVM.aux" 1757007925.79617 19934 1fc78ff8f6c070e54a9d553700496105 "pdflatex"
+  "sunray-SVM.bbl" 1757007560.87228 915 5fc76d5972347d7cad2ce0cbacf5fc40 "bibtex sunray-SVM"
+  "sunray-SVM.out" 1757007924.21842 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
+  "sunray-SVM.tex" 1757007922.21682 21418 06ae2191c679c3921933d140c2f06ff5 ""
+  "sunray-SVM.toc" 1757007925.80311 4099 0e69df6a5d15d757aefa918095703dd9 "pdflatex"
+  "sunray-title.aux" 1757007924.27029 776 e3e6730df80bd6d5334f3c5407811704 "pdflatex"
   "sunray-title.tex" 1756815902.62101 520 74333ff8f2082073b208e536c8e25800 ""
   (generated)
   "sunray-SVM.aux"

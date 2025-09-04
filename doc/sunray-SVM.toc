@@ -20,15 +20,15 @@
 \contentsline {paragraph}{\nonumberline Bestimmung der Sonneneinstrahlungsenergie in pvgisService.js}{4}{paragraph*.7}%
 \contentsline {subparagraph}{\nonumberline API-Workflow:}{4}{subparagraph*.9}%
 \contentsline {paragraph}{\nonumberline Verarbeitung in jeder Funktion:}{5}{paragraph*.11}%
-\contentsline {section}{\numberline {4}Implementierung}{5}{section.4}%
+\contentsline {section}{\numberline {4}Implementierung}{6}{section.4}%
 \contentsline {subsection}{\numberline {4.1}Projektstruktur}{6}{subsection.4.1}%
 \contentsline {subsection}{\numberline {4.2}Ablauf im Modul \texttt {sunPosition}}{6}{subsection.4.2}%
-\contentsline {subsection}{\numberline {4.3}Ablauf im Modul \texttt {sunEnergy}}{6}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.3}Ablauf im Modul \texttt {sunEnergy}}{7}{subsection.4.3}%
 \contentsline {section}{\numberline {5}Nutzung}{7}{section.5}%
 \contentsline {subsection}{\numberline {5.1}Zielgruppe \& Voraussetzungen}{7}{subsection.5.1}%
 \contentsline {subsection}{\numberline {5.2}Starten der Anwendung}{7}{subsection.5.2}%
 \contentsline {subsection}{\numberline {5.3}Bedienung}{7}{subsection.5.3}%
-\contentsline {subsection}{\numberline {5.4}Beispiele der Nutzung}{7}{subsection.5.4}%
+\contentsline {subsection}{\numberline {5.4}Beispiele der Nutzung}{8}{subsection.5.4}%
 \contentsline {section}{\numberline {6}Tests und Qualit^^c3^^a4tssicherung}{10}{section.6}%
 \contentsline {subsection}{\numberline {6.1}Unit-Tests}{10}{subsection.6.1}%
 \contentsline {subsection}{\numberline {6.2}Code Qualit^^c3^^a4t}{10}{subsection.6.2}%
