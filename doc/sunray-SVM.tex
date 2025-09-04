@@ -11,6 +11,8 @@
 \usepackage{url}
 \usepackage{verbatim}
 
+
+
 \usepackage{caption}
 \usepackage{subcaption}
 
@@ -21,6 +23,7 @@
 
 % listings für die pvg / nasa POWER
 \usepackage{amsmath}
+\usepackage{amssymb}
 \usepackage{listings}
 % https://tex.stackexchange.com/questions/89574/
 
@@ -271,9 +274,10 @@ Die Sonnenenergie wird mit verschiednen \textit{\textbf{API}}'s abgefragt. Für 
 \paragraph{Verarbeitung in jeder Funktion:}
 \begin{description}
   \item[\texttt{getMonthlyRadiation(lat,lon,month,year)}] \ \\
-    Zeitraum: ganzer Monat \([d=1,...,n]\). \\
-    Einheit: \si[per-mode=reciprocal]{\kilo\watt\hour\per\square\metre\per\day} \\
     Quelle: \textbf{NASA POWER}. \\
+    Zeitraum: ganzer Monat \([d=1,...,n]\). \\
+    Format : JSON \\
+    Einheit: \si[per-mode=reciprocal]{\kilo\watt\hour\per\square\metre\per\day}. \\
     Endpoint: \texttt{temporal/daily/point}. \\
     Parameter: ``\texttt{ALLSKY\_SFC\_SW\_DWN}'' :
 
@@ -285,9 +289,41 @@ Die Sonnenenergie wird mit verschiednen \textit{\textbf{API}}'s abgefragt. Für 
     \end{itemize}
 
     Das Ergebnis nach dem Filtern sieht wie folgt aus: 
-    \[
-      \mathcal{M}=\{(d,\;E_{\text{day}}(d))\mid d=1,\dots,n\}.
-    \]
+      % Das ist die Menge der Werte Paare
+      % Tag d und dazugehörige Energie E_day(d)
+      \[
+      \mathcal{M} = [ (1,\, E_{\text{day}}(1)),\ (2,\, E_{\text{day}}(2)),  \ldots  , (n,\, E_{\text{day}}(n)) ].
+      \]
+
+
+
+  \item[\texttt{getYearlyRadiation(lat,lon)}]  \ \\
+  Quelle: \textbf{NASA POWER}. \\
+  Zeitraum: [JAN–DEC](Mittel). \\
+  Format : JSON \\
+  Einheit: \si[per-mode=reciprocal]{\kilo\watt\hour\per\square\metre\per\day}. \\
+  Endpoint \texttt{temporal/climatology/point}. \\
+  Parameter \texttt{ALLSKY\_SFC\_SW\_DWN}.\\
+
+  Das Ergebnis sieht wie folgt aus :
+  \[
+    \mathcal{Y} = \{ (m, E_{ \text{month}}(m)) \mid m=1, \ldots ,12\}
+  \]
+
+
+  \item[\texttt{getDailyRadiation(lat,lon,month,h\_start,h\_end)}] \ \\
+  Quelle: \textbf{PVGIS}.\\
+  Zeitraum: gewählter Monat, Stunden \(h\in[h_{\min},h_{\max}]\). \\
+  Format : CSV. \\
+  Einheit: \si[per-mode=reciprocal]{\watt\per\square\meter}.\\
+  Endpoint : \texttt{DRcalc} : lokale Zeit, stündliche Globalstrahlung. \\
+
+  Ergebnis :
+  \[
+    \mathcal{D}=\{(h,\;G(h))\mid h_{\min}\le h\le h_{\max}\}.
+  \]
+
+
 
 \end{description}
 
