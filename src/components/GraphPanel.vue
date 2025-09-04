@@ -1,34 +1,46 @@
- <template>
-    <section class="graph-panel">
-      <div id="box" class="graph-box"></div>
-    </section>
-  </template>
+<template>
+  <section class="graph-panel">
+    <div id="box" class="graph-box"></div>
+  </section>
+</template>
 
-  <script setup>
-    import { onMounted } from 'vue';
-    import { redraw as drawSunPathChart } from '../sunposition/circle.js';
-    import { drawEnergyDiagram as drawEnergyChart } from '../sunenergy/energyChart.js';
+<script setup>
+import { onMounted, watch } from 'vue'
+import { redraw as drawSunPathChart } from '../sunposition/circle.js'
+import { drawEnergyDiagram as drawEnergyChart } from '../sunenergy/energyChart.js'
 
-    const props = defineProps({
-      chartType: {
-        type: String,
-        required: true,
-        validator: (value) => ['sunpath', 'sunenergy'].includes(value)
-      },
-      chartData: {
-        type: Array,
-        default: () => []
-      }
-    });
+const props = defineProps({
+  chartType: {
+    type: String,
+    required: true,
+    validator: (value) => ['sunpath', 'sunenergy'].includes(value),
+  },
+  chartData: {
+    type: Array,
+    default: () => [],
+  },
+})
 
-    onMounted(() => {
-      if (props.chartType === 'sunpath') {
-        drawSunPathChart([]);
-      } else if (props.chartType === 'sunenergy') {
-        drawEnergyChart([]);
-      }
-    });
-  </script>
+function drawChart(data) {
+  if (props.chartType === 'sunpath') {
+    drawSunPathChart(data)
+  } else if (props.chartType === 'sunenergy') {
+    drawEnergyChart(data)
+  }
+}
+
+onMounted(() => {
+  drawChart(props.chartData)
+})
+
+watch(
+    () => props.chartData,
+    (newData) => {
+      drawChart(newData)
+    },
+    { deep: true }
+)
+</script>
 
 <style>
 /* ==========================================================================

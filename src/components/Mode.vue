@@ -18,13 +18,17 @@
 <script setup>
 import { ref } from 'vue'
 
+const emit = defineEmits(['mode-changed'])
+
 const modes = ['Day', 'Month', 'Year']
 const activeMode = ref('Day')
 
 function setMode(mode) {
   activeMode.value = mode
+  emit('mode-changed', mode)
 }
 </script>
+
 
 <style scoped>
 
