@@ -20,7 +20,7 @@ import GraphPanel from '../components/GraphPanel.vue'
 
 import {getSunPathData} from '../sunposition/sunService.js'
 
-// --- State ---
+
 const lat = ref(null)
 const lon = ref(null)
 const from = ref('06:00')

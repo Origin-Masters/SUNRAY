@@ -41,7 +41,7 @@
   display: flex;
   height: 100vh;
   width: 100%;
-  padding: 60px 10px 10px; /* Platz für Menü */
+  padding: 60px 10px 10px;
   box-sizing: border-box;
 }
 

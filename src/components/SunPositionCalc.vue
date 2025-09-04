@@ -20,14 +20,25 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+  import { ref } from 'vue';
+  import { parseSunposition, convertCoordination } from '../sunposition/jpl.js';
 
-const azimuth = ref(null)
-const altitude = ref(null)
-const result = ref("")
+  const azimuth = ref(null);
+  const altitude = ref(null);
+  const result = ref("");
+  const errorMsg = ref("");
 
-function calculate() {
-  // Dummy conversion logic for demonstration
-  result.value = `(${azimuth.value}, ${altitude.value})`
+  function calculate() {
+  errorMsg.value = "";
+
+  try {
+  const coords = parseSunposition({ azi: azimuth.value, alt: altitude.value });
+  const xy = convertCoordination(coords);
+  result.value = `(${xy.x.toFixed(3)}, ${xy.y.toFixed(3)})`;
+} catch (e) {
+  errorMsg.value = e.message || "Ungültige Eingabe!";
+  result.value = "";
+}
 }
 </script>
+

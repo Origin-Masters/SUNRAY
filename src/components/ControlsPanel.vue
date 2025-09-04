@@ -27,10 +27,10 @@
   flex: 0 0 360px;
   overflow-y: auto;
   gap: clamp(18px, 2vw, 24px);
-  padding: 0; /* Padding is now on child elements */
+  padding: 0;
 }
 
-/* Input sections inside the panel */
+
 .controls-panel .input-section {
   background-color: var(--surface-2);
   padding: clamp(14px, 1.8vw, 20px);
