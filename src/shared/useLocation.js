@@ -1,5 +1,5 @@
 import { ref } from 'vue'
-import { handleDetectLocation, handleAddressSearch } from '../shared/locationService.js'
+import { handleDetectLocation, handleAddressSearch } from './locationService.js'
 
 export function useLocation() {
     const address = ref('')

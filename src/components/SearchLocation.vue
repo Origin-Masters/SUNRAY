@@ -15,7 +15,7 @@
 </template>
 
 <script setup>
-import { useLocation } from '../logic/useLocation.js'
+import { useLocation } from '../shared/useLocation.js'
 
 const emit = defineEmits(['location-updated'])
 
