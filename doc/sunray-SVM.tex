@@ -14,12 +14,59 @@
 \usepackage{caption}
 \usepackage{subcaption}
 
+% for the Unit of the suns energy 
+\usepackage{siunitx}
+\sisetup{inter-unit-product=\ensuremath{{}\cdot{}}}
+
+
+% listings für die pvg / nasa POWER
+\usepackage{amsmath}
+\usepackage{listings}
+% https://tex.stackexchange.com/questions/89574/
+
+\lstdefinelanguage{JavaScript}{
+  keywords={typeof, new, true, false, catch, function, return, null, catch, switch, var, if, in, while, do, else, case, break},
+  keywordstyle=\color{blue}\bfseries,
+  ndkeywords={class, export, boolean, throw, implements, import, this},
+  ndkeywordstyle=\color{darkgray}\bfseries,
+  identifierstyle=\color{black},
+  sensitive=false,
+  comment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  commentstyle=\color{purple}\ttfamily,
+  stringstyle=\color{red}\ttfamily,
+  morestring=[b]',
+  morestring=[b]"
+}
+
+
+\lstset{
+    basicstyle=\ttfamily\small,
+    language=JavaScript,
+    frame=single,
+    columns=fixed,                % Better alignment than fullflexible
+    breaklines=true,              % Allow line wrapping
+    showstringspaces=false,       % Don't show spaces in strings
+    numbers=left,                 % Line numbers on left
+    numberstyle=\tiny\color{gray}, % Small gray line numbers
+    tabsize=2,                    % Tab size
+    commentstyle=\color{green!60!black},  % Color comments
+    keywordstyle=\color{blue},    % Color keywords
+    stringstyle=\color{red},      % Color strings
+    breakatwhitespace=false,      % Break lines at any character
+    captionpos=b                  % Caption position at bottom
+}
+
+
+
 \usepackage{newunicodechar}
 
 \newunicodechar{├}{|--}
 \newunicodechar{─}{-}
 \newunicodechar{│}{|}
 \newunicodechar{└}{`--}
+
+
 
 
 	
@@ -211,8 +258,38 @@ stündliche, tägliche, monatliche und jährliche Abfragen zusammengestellt. Die
 \paragraph{Bestimmung der Sonneneinstrahlungsenergie in pvgisService.js} :
 
 Die Sonnenenergie wird mit verschiednen \textit{\textbf{API}}'s abgefragt. Für die monatliche und jährliche Einstrahlung wird die 
-\textit{NASA POWER} \textit{\textbf{API}} benutzt, während für die Werte pro Stunde und Pro Tag \textit{PVGIS} verwendet wird.
+\textit{NASA POWER} \textit{\textbf{API}} benutzt, während für die Werte pro Stunde und Pro Tag die \textit{PVGIS} \textit{\textbf{API}} verwendet wird.
 
+\subparagraph{API-Workflow:}
+\begin{enumerate}
+  \item URL mit Parametern für Standort/Zeit bauen.
+  \item Antwort abrufen und parsen (JSON bei NASA POWER, CSV-Stream bei PVGIS).
+  \item Ungültige Werte filtern.
+  \item In Paare \((\text{Index},\,\text{Wert})\) abbilden, ggf. gruppieren/mitteln.
+\end{enumerate}
+
+\paragraph{Verarbeitung in jeder Funktion:}
+\begin{description}
+  \item[\texttt{getMonthlyRadiation(lat,lon,month,year)}] \ \\
+    Zeitraum: ganzer Monat \([d=1,...,n]\). \\
+    Einheit: \si[per-mode=reciprocal]{\kilo\watt\hour\per\square\metre\per\day} \\
+    Quelle: \textbf{NASA POWER}. \\
+    Endpoint: \texttt{temporal/daily/point}. \\
+    Parameter: ``\texttt{ALLSKY\_SFC\_SW\_DWN}'' :
+
+    \begin{itemize}
+      \item Mit Bewölkung
+      \item an der Oberfläche
+      \item kurzwelliger solarer Bereich
+      \item nach unten gerichtet
+    \end{itemize}
+
+    Das Ergebnis nach dem Filtern sieht wie folgt aus: 
+    \[
+      \mathcal{M}=\{(d,\;E_{\text{day}}(d))\mid d=1,\dots,n\}.
+    \]
+
+\end{description}
 
 \section{Implementierung}
 Hier wird die konkrete Umsetzung des Sunray Projekts beschrieben.

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.24 (MiKTeX 22.1) (preloaded format=pdflatex 2024.12.11)  3 SEP 2025 14:25
+This is pdfTeX, Version 3.141592653-2.6-1.40.24 (MiKTeX 22.1) (preloaded format=pdflatex 2024.12.11)  4 SEP 2025 15:45
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -389,46 +389,117 @@ Package caption Info: New subtype `subfigure' on input line 238.
 \c@subfigure=\count302
 Package caption Info: New subtype `subtable' on input line 238.
 \c@subtable=\count303
-) (/Users/michalroziel/Library/Application Support/MiKTeX/texmfs/install/tex/latex/newunicodechar/newunicodechar.sty
+) (/Users/michalroziel/Library/Application Support/MiKTeX/texmfs/install/tex/latex/siunitx/siunitx.sty
+Package: siunitx 2025-07-09 v3.4.14 A comprehensive (SI) units package
+\l__siunitx_number_uncert_offset_int=\count304
+\l__siunitx_number_exponent_fixed_int=\count305
+\l__siunitx_number_min_decimal_int=\count306
+\l__siunitx_number_min_integer_int=\count307
+\l__siunitx_number_round_precision_int=\count308
+\l__siunitx_number_lower_threshold_int=\count309
+\l__siunitx_number_upper_threshold_int=\count310
+\l__siunitx_number_group_first_int=\count311
+\l__siunitx_number_group_size_int=\count312
+\l__siunitx_number_group_minimum_int=\count313
+\l__siunitx_angle_tmp_dim=\dimen176
+\l__siunitx_angle_marker_box=\box56
+\l__siunitx_angle_unit_box=\box57
+\l__siunitx_compound_count_int=\count314
+ (/Users/michalroziel/Library/Application Support/MiKTeX/texmfs/install/tex/latex/translations/translations.sty
+Package: translations 2022/02/05 v1.12 internationalization of LaTeX2e packages (CN)
+)
+\l__siunitx_table_tmp_box=\box58
+\l__siunitx_table_tmp_dim=\dimen177
+\l__siunitx_table_column_width_dim=\dimen178
+\l__siunitx_table_integer_box=\box59
+\l__siunitx_table_decimal_box=\box60
+\l__siunitx_table_uncert_box=\box61
+\l__siunitx_table_before_box=\box62
+\l__siunitx_table_after_box=\box63
+\l__siunitx_table_before_dim=\dimen179
+\l__siunitx_table_carry_dim=\dimen180
+\l__siunitx_unit_tmp_int=\count315
+\l__siunitx_unit_position_int=\count316
+\l__siunitx_unit_total_int=\count317
+ (/Users/michalroziel/Library/Application Support/MiKTeX/texmfs/install/tex/latex/tools/array.sty
+Package: array 2024/10/17 v2.6g Tabular extension package (FMi)
+\col@sep=\dimen181
+\ar@mcellbox=\box64
+\extrarowheight=\dimen182
+\NC@list=\toks28
+\extratabsurround=\skip69
+\backup@length=\skip70
+\ar@cellbox=\box65
+)) (/Users/michalroziel/Library/Application Support/MiKTeX/texmfs/install/tex/latex/listings/listings.sty
+\lst@mode=\count318
+\lst@gtempboxa=\box66
+\lst@token=\toks29
+\lst@length=\count319
+\lst@currlwidth=\dimen183
+\lst@column=\count320
+\lst@pos=\count321
+\lst@lostspace=\dimen184
+\lst@width=\dimen185
+\lst@newlines=\count322
+\lst@lineno=\count323
+\lst@maxwidth=\dimen186
+ (/Users/michalroziel/Library/Application Support/MiKTeX/texmfs/install/tex/latex/listings/lstpatch.sty
+File: lstpatch.sty 2024/09/23 1.10c (Carsten Heinz)
+) (/Users/michalroziel/Library/Application Support/MiKTeX/texmfs/install/tex/latex/listings/lstmisc.sty
+File: lstmisc.sty 2024/09/23 1.10c (Carsten Heinz)
+\c@lstnumber=\count324
+\lst@skipnumbers=\count325
+\lst@framebox=\box67
+) (/Users/michalroziel/Library/Application Support/MiKTeX/texmfs/install/tex/latex/listings/listings.cfg
+File: listings.cfg 2024/09/23 1.10c listings configuration
+))
+Package: listings 2024/09/23 1.10c (Carsten Heinz)
+ (/Users/michalroziel/Library/Application Support/MiKTeX/texmfs/install/tex/latex/newunicodechar/newunicodechar.sty
 Package: newunicodechar 2018/04/08 v1.2 Defining Unicode characters
-) (/Users/michalroziel/Library/Application Support/MiKTeX/texmfs/install/tex/latex/l3backend/l3backend-pdftex.def
+) (/Users/michalroziel/Library/Application Support/MiKTeX/texmfs/install/tex/latex/graphics/color.sty
+Package: color 2024/06/23 v1.3e Standard LaTeX Color (DPC)
+ (/Users/michalroziel/Library/Application Support/MiKTeX/texmfs/install/tex/latex/graphics-cfg/color.cfg
+File: color.cfg 2016/01/02 v1.6 sample color configuration
+)
+Package color Info: Driver file: pdftex.def on input line 149.
+ (/Users/michalroziel/Library/Application Support/MiKTeX/texmfs/install/tex/latex/graphics/mathcolor.ltx)) (/Users/michalroziel/Library/Application Support/MiKTeX/texmfs/install/tex/latex/l3backend/l3backend-pdftex.def
 File: l3backend-pdftex.def 2024-05-08 L3 backend support: PDF output (pdfTeX)
-\l__color_backend_stack_int=\count304
-\l__pdf_internal_box=\box56
+\l__color_backend_stack_int=\count326
+\l__pdf_internal_box=\box68
 ) (sunray-SVM.aux (sunray-title.aux))
 \openout1 = `sunray-SVM.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 27.
-LaTeX Font Info:    ... okay on input line 27.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 27.
-LaTeX Font Info:    ... okay on input line 27.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 27.
-LaTeX Font Info:    ... okay on input line 27.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 27.
-LaTeX Font Info:    ... okay on input line 27.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 27.
-LaTeX Font Info:    ... okay on input line 27.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 27.
-LaTeX Font Info:    ... okay on input line 27.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 27.
-LaTeX Font Info:    ... okay on input line 27.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 27.
-LaTeX Font Info:    ... okay on input line 27.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 27.
-LaTeX Font Info:    ... okay on input line 27.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 74.
+LaTeX Font Info:    ... okay on input line 74.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 74.
+LaTeX Font Info:    ... okay on input line 74.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 74.
+LaTeX Font Info:    ... okay on input line 74.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 74.
+LaTeX Font Info:    ... okay on input line 74.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 74.
+LaTeX Font Info:    ... okay on input line 74.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 74.
+LaTeX Font Info:    ... okay on input line 74.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 74.
+LaTeX Font Info:    ... okay on input line 74.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 74.
+LaTeX Font Info:    ... okay on input line 74.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 74.
+LaTeX Font Info:    ... okay on input line 74.
  (/Users/michalroziel/Library/Application Support/MiKTeX/texmfs/install/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count305
-\scratchdimen=\dimen176
-\scratchbox=\box57
-\nofMPsegments=\count306
-\nofMParguments=\count307
-\everyMPshowfont=\toks28
-\MPscratchCnt=\count308
-\MPscratchDim=\dimen177
-\MPnumerator=\count309
-\makeMPintoPDFobject=\count310
-\everyMPtoPDFconversion=\toks29
+\scratchcounter=\count327
+\scratchdimen=\dimen187
+\scratchbox=\box69
+\nofMPsegments=\count328
+\nofMParguments=\count329
+\everyMPshowfont=\toks30
+\MPscratchCnt=\count330
+\MPscratchDim=\dimen188
+\MPnumerator=\count331
+\makeMPintoPDFobject=\count332
+\everyMPtoPDFconversion=\toks31
 ) (/Users/michalroziel/Library/Application Support/MiKTeX/texmfs/install/tex/latex/epstopdf-pkg/epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
 Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 485.
@@ -469,7 +540,7 @@ File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-Package hyperref Info: Link coloring OFF on input line 27.
+Package hyperref Info: Link coloring OFF on input line 74.
 (sunray-SVM.out) (sunray-SVM.out)
 \@outlinefile=\write3
 \openout3 = `sunray-SVM.out'.
@@ -481,15 +552,23 @@ Class scrartcl Info: loading recommended package `bookmark'.
 (scrartcl)           `bookmarkpackage=false' before \begin{document} and
 (scrartcl)           you can avoid this message adding:
 (scrartcl)             \usepackage{bookmark}
-(scrartcl)           before \begin{document} on input line 27.
+(scrartcl)           before \begin{document} on input line 74.
  (/Users/michalroziel/Library/Application Support/MiKTeX/texmfs/install/tex/latex/bookmark/bookmark.sty
 Package: bookmark 2023-12-10 v1.31 PDF bookmarks (HO)
  (/Users/michalroziel/Library/Application Support/MiKTeX/texmfs/install/tex/latex/bookmark/bkm-pdftex.def
 File: bkm-pdftex.def 2023-12-10 v1.31 bookmark driver for pdfTeX and luaTeX (HO)
-\BKM@id=\count311
+\BKM@id=\count333
 ))
 Package caption Info: Begin \AtBeginDocument code.
+Package caption Info: listings package is loaded.
 Package caption Info: End \AtBeginDocument code.
+ (/Users/michalroziel/Library/Application Support/MiKTeX/texmfs/install/tex/latex/translations/dicts/translations-basic-dictionary-german.trsl
+File: translations-basic-dictionary-german.trsl (german translation file `translations-basic-dictionary')
+)
+Package translations Info: loading dictionary `translations-basic-dictionary' for `german'. on input line 74.
+\c@lstlisting=\count334
+Package tocbasic Info: setting babel extension for `lol' on input line 74.
+\scr@dte@lstlisting@maxnumwidth=\skip71
 \openout2 = `sunray-title.aux'.
 
  (sunray-title.tex
@@ -521,26 +600,21 @@ Package pdftex.def Info: graphics/htw_logo.pdf  used on input line 5.
 
 
 [4]
-<./graphics/zenith-height.png, id=128, 102.3825pt x 57.93645pt>
+<./graphics/zenith-height.png, id=128, 723.20187pt x 508.39937pt>
 File: ./graphics/zenith-height.png Graphic file (type png)
 <use ./graphics/zenith-height.png>
-Package pdftex.def Info: ./graphics/zenith-height.png  used on input line 74.
-(pdftex.def)             Requested size: 301.75705pt x 170.71652pt.
+Package pdftex.def Info: ./graphics/zenith-height.png  used on input line 121.
+(pdftex.def)             Requested size: 242.83968pt x 170.71652pt.
 
-Overfull \hbox (131.04312pt too wide) in paragraph at lines 74--75
+Overfull \hbox (72.12575pt too wide) in paragraph at lines 121--122
  [][] 
  []
 
-<./graphics/himmelsKugel.png, id=131, 589.20125pt x 525.965pt>
+<./graphics/himmelsKugel.png, id=131, 507.8975pt x 519.44063pt>
 File: ./graphics/himmelsKugel.png Graphic file (type png)
 <use ./graphics/himmelsKugel.png>
-Package pdftex.def Info: ./graphics/himmelsKugel.png  used on input line 82.
-(pdftex.def)             Requested size: 191.24539pt x 170.71652pt.
-
-Overfull \hbox (20.53146pt too wide) in paragraph at lines 82--83
- [][] 
- []
-
+Package pdftex.def Info: ./graphics/himmelsKugel.png  used on input line 129.
+(pdftex.def)             Requested size: 166.91695pt x 170.71652pt.
 
 
 [1
@@ -548,16 +622,16 @@ Overfull \hbox (20.53146pt too wide) in paragraph at lines 82--83
  <./graphics/zenith-height.png> <./graphics/himmelsKugel.png>]
 
 [2]
-Overfull \hbox (13.84698pt too wide) in paragraph at lines 160--163
+Overfull \hbox (13.84698pt too wide) in paragraph at lines 207--210
 \T1/cmr/m/n/12 Als n^^e4chs-tes wer-den dem Le-ser der Auf-bau der zwei zen-tra-len Mo-du-le, der \T1/cmtt/m/n/12 sunposition
  []
 
 LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <12> not available
-(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 164.
+(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 211.
 
 
 [3]
-Overfull \hbox (77.50479pt too wide) in paragraph at lines 180--182
+Overfull \hbox (77.50479pt too wide) in paragraph at lines 227--229
 \T1/cmr/m/n/12 mut-win-kel um $\OT1/cmr/m/n/12 90[]$ \T1/cmr/m/n/12 ver-scho-ben und ei-ne Pro-jek-ti-on auf den Ein-heits-kreis in \T1/cmtt/m/n/12 convertCoordination()
  []
 
@@ -566,33 +640,39 @@ Overfull \hbox (77.50479pt too wide) in paragraph at lines 180--182
 [4
 
 ]
+
+Package siunitx Info: Option "per-mode = reciprocal" has been deprecated in
+(siunitx)             this release.
+(siunitx)             
+(siunitx)             Use "per-mode = power" as a replacement.
+
 LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <14.4> not available
-(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 238.
+(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 315.
 
 
 [5]
-<./graphics/sunray-home.png, id=196, 1453.43pt x 825.0825pt>
+
+[6]
+<./graphics/sunray-home.png, id=208, 1453.43pt x 825.0825pt>
 File: ./graphics/sunray-home.png Graphic file (type png)
 <use ./graphics/sunray-home.png>
-Package pdftex.def Info: ./graphics/sunray-home.png  used on input line 310.
+Package pdftex.def Info: ./graphics/sunray-home.png  used on input line 387.
 (pdftex.def)             Requested size: 341.43437pt x 193.81888pt.
-<./graphics/sunPath-karachi.png, id=197, 1150.2975pt x 796.9775pt>
+<./graphics/sunPath-karachi.png, id=209, 1150.2975pt x 796.9775pt>
 File: ./graphics/sunPath-karachi.png Graphic file (type png)
 <use ./graphics/sunPath-karachi.png>
-Package pdftex.def Info: ./graphics/sunPath-karachi.png  used on input line 317.
+Package pdftex.def Info: ./graphics/sunPath-karachi.png  used on input line 394.
 (pdftex.def)             Requested size: 341.43437pt x 236.55347pt.
-<./graphics/sunEnergy-karachi.png, id=198, 1145.27875pt x 800.9925pt>
+<./graphics/sunEnergy-karachi.png, id=210, 1145.27875pt x 800.9925pt>
 File: ./graphics/sunEnergy-karachi.png Graphic file (type png)
 <use ./graphics/sunEnergy-karachi.png>
-Package pdftex.def Info: ./graphics/sunEnergy-karachi.png  used on input line 324.
+Package pdftex.def Info: ./graphics/sunEnergy-karachi.png  used on input line 401.
 (pdftex.def)             Requested size: 341.43437pt x 238.79628pt.
 
 
-[6]
+[7 <./graphics/sunray-home.png>]
 
-[7 <./graphics/sunray-home.png> <./graphics/sunPath-karachi.png>]
-
-[8 <./graphics/sunEnergy-karachi.png>]
+[8 <./graphics/sunPath-karachi.png> <./graphics/sunEnergy-karachi.png>]
 
 [9
 
@@ -630,17 +710,17 @@ Package rerunfilecheck Info: File `sunray-SVM.out' has not changed.
 (rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
  ) 
 Here is how much of TeX's memory you used:
- 16011 strings out of 473682
- 292042 string characters out of 5707353
- 832759 words of memory out of 5000000
- 38798 multiletter control sequences out of 15000+600000
+ 21405 strings out of 473682
+ 437394 string characters out of 5707353
+ 946487 words of memory out of 5000000
+ 44150 multiletter control sequences out of 15000+600000
  574828 words of font info for 68 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 108i,10n,107p,10982b,673s stack positions out of 10000i,1000n,20000p,200000b,200000s
- </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecsx2488.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecbx1200.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ectt1440.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecrm0800.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/tcrm1200.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecbi1200.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecti1095.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecrm1095.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecsx1440.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ectt1200.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecsx1200.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecit1200.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecti1200.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecrm1200.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecsx1728.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecrm1728.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecbx1728.pk></Users/michalroziel/Library/Application Support/MiKTeX/texmfs/install/fonts/type1/public/amsfonts/cm/cmmi12.pfb></Users/michalroziel/Library/Application Support/MiKTeX/texmfs/install/fonts/type1/public/amsfonts/cm/cmmi8.pfb></Users/michalroziel/Library/Application Support/MiKTeX/texmfs/install/fonts/type1/public/amsfonts/cm/cmr12.pfb></Users/michalroziel/Library/Application Support/MiKTeX/texmfs/install/fonts/type1/public/amsfonts/cm/cmr8.pfb></Users/michalroziel/Library/Application Support/MiKTeX/texmfs/install/fonts/type1/public/amsfonts/cm/cmsy10.pfb></Users/michalroziel/Library/Application Support/MiKTeX/texmfs/install/fonts/type1/public/amsfonts/cm/cmsy8.pfb>
-Output written on sunray-SVM.pdf (16 pages, 7869056 bytes).
+ 108i,10n,107p,10982b,1257s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecsx2488.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ectt1440.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecbx1200.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecrm0800.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/tcrm1200.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecbi1200.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecti1095.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecrm1095.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecsx1440.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ectt1200.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecsx1200.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecit1200.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecti1200.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecrm1200.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecsx1728.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecrm1728.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecbx1728.pk></Users/michalroziel/Library/Application Support/MiKTeX/texmfs/install/fonts/type1/public/amsfonts/cm/cmmi12.pfb></Users/michalroziel/Library/Application Support/MiKTeX/texmfs/install/fonts/type1/public/amsfonts/cm/cmmi8.pfb></Users/michalroziel/Library/Application Support/MiKTeX/texmfs/install/fonts/type1/public/amsfonts/cm/cmr12.pfb></Users/michalroziel/Library/Application Support/MiKTeX/texmfs/install/fonts/type1/public/amsfonts/cm/cmr8.pfb></Users/michalroziel/Library/Application Support/MiKTeX/texmfs/install/fonts/type1/public/amsfonts/cm/cmsy10.pfb></Users/michalroziel/Library/Application Support/MiKTeX/texmfs/install/fonts/type1/public/amsfonts/cm/cmsy8.pfb>
+Output written on sunray-SVM.pdf (16 pages, 8028963 bytes).
 PDF statistics:
- 961 PDF objects out of 1000 (max. 8388607)
- 92 named destinations out of 1000 (max. 500000)
+ 990 PDF objects out of 1000 (max. 8388607)
+ 100 named destinations out of 1000 (max. 500000)
  375 words of extra memory for PDF output out of 10000 (max. 10000000)
 
