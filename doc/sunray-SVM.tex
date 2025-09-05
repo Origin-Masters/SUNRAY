@@ -378,9 +378,28 @@ src
 \end{verbatim}
 
 \subsection{Vue \& Vue Komponenten}
-Mittels der Einbindung des Frameworks \textit{\textbf{VueJS}} konnten wir auf 
-repetitive Elemente im Code verzichten und somit die Modularität unserer Anwendung
-gewährleisten.
+Wir haben uns in diesem Projekt für das Frontend-Framework Vue.js entschieden, 
+da es sich besonders für die Entwicklung mehrerer ähnlicher Anwendungsseiten eignet.
+
+\subsubsection{Code-Wiederverwendbarkeit}
+Da das Projekt mehrere ähnlich aufgebaute Unterseiten (z.B. sunpath, sunenergy) enthält, 
+ermöglicht die komponentenbasierte Architektur von Vue die Wiederverwendung von UI-Elementen und 
+Funktionalitäten zwischen verschiedenen Seiten.
+
+\subsubsection{Reactive Data Binding}
+Vues reaktives System sorgt dafür, dass sich die UI automatisch aktualisiert, etwa 
+bei Änderungen der Location oder beim Wechsel des Modus, ohne dass manuelles DOM-Management erforderlich ist.
+
+\subsubsection{Modulare Entwicklung}
+Die Vue-Komponenten ermöglichen eine saubere Trennung der Features und erleichtern die Wartung
+der verschiedenen Funktionalitäten.
+
+\subsubsection{Einfache Integration}
+Vue lässt sich nahtlos mit bestehender JavaScript-Logik wie \texttt{circle.js} \\
+oder \texttt{energyChart.js} verbinden.
+
+Diese Kombination macht Vue zur idealen Wahl für unser Projekt mit mehreren Seiten, 
+die gemeinsame Funktionalität teilen.
 
 \subsection{Ablauf im Modul \texttt{sunPosition}}
 Das Modul \texttt{sunPosition} berechnet und visualisiert die Sonnenposition. 
