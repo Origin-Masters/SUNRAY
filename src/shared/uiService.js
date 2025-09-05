@@ -1,5 +1,3 @@
-//const errorDisplay = document.getElementById("error-display");
-
 /**
  * Displays an error message to the user.
  * @param {string} message The message to display.

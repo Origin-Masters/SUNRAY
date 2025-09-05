@@ -2,6 +2,16 @@ import { showUserError, clearUserError } from './uiService.js'
 
 const API_ENDPOINT = "https://nominatim.openstreetmap.org"
 
+/**
+ * Attempts to detect the user's current location using the browser's Geolocation API.
+ * Returns latitude, longitude, and a formatted address string.
+ * Displays user-friendly error messages if detection fails.
+ *
+ * @async
+ * @function
+ * @returns {Promise<{lat: number, lon: number, address: string} | null>}
+ * An object containing the detected latitude, longitude, and formatted address, or null if detection fails.
+ */
 export async function handleDetectLocation() {
     clearUserError()
     if (!navigator.geolocation) {
@@ -35,6 +45,17 @@ export async function handleDetectLocation() {
     }
 }
 
+/**
+ * Searches for a location by a given address string using the OpenStreetMap Nominatim API.
+ * Returns latitude, longitude, and the original address if a match is found.
+ * Displays user-friendly error messages if the search fails or no results are found.
+ *
+ * @async
+ * @function
+ * @param {string} address - The address string to search for.
+ * @returns {Promise<{lat: number, lon: number, address: string} | null>}
+ * An object containing the latitude, longitude, and address if found, or null if the search fails.
+ */
 export async function handleAddressSearch(address) {
     clearUserError()
     if (!address) {
