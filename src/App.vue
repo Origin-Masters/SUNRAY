@@ -154,6 +154,5 @@
   .menu-toggle:checked ~ .menu-icon span:nth-child(2) { opacity: 0; }
   .menu-toggle:checked ~ .menu-icon span:nth-child(3) { transform: rotate(-45deg) translate(5px, -6px); }
 }
-
 </style>
 

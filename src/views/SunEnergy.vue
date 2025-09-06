@@ -1,4 +1,5 @@
 <template>
+  <input type="checkbox" id="panel-toggle" class="panel-toggle-checkbox">
   <main class="main-content-area">
     <ControlsPanel>
       <SearchLocation @location-updated="onLocationUpdate" />
@@ -89,6 +90,17 @@ async function fetchData() {
 </script>
 
 <style scoped>
+.panel-toggle-checkbox {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
 .main-content-area {
   display: flex;
   flex-direction: row;

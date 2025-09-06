@@ -101,12 +101,12 @@ body {
    Global Form Elements
    ========================================================================== */
 label {
-                                                                                       display: block;
-                                                                                       margin-bottom: 8px;
-                                                                                       color: var(--text-secondary);
-                                                                                       font-size: clamp(0.75rem, 1.8vw, 0.85rem);
-                                                                                       font-weight: 500;
-                                                                                   }
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-secondary);
+    font-size: clamp(0.75rem, 1.8vw, 0.85rem);
+    font-weight: 500;
+}
 
 input[type="text"],
 input[type="number"],
@@ -173,6 +173,18 @@ body, html {
     overflow-y: auto;
 }
 }
+@media (max-width: 768px) {
+    .panel-toggle-checkbox:checked ~ .main-content-area .controls-panel {
+        transform: translateY(0) !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .controls-panel {
+        transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    }
+}
+
 
 @media (max-width: 480px) {
     :root {
