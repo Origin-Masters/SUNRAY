@@ -54,34 +54,28 @@ async function fetchData() {
 }
 </script>
 
-<style>
-/* ==========================================================================
-   Main Content Area (Wrapper for Controls + Graph)
-   ========================================================================== */
-
+<style scoped>
 .main-content-area {
   display: flex;
   flex-direction: row;
   flex-grow: 1;
   padding: 0 var(--main-padding) var(--main-padding) var(--main-padding);
-  padding-top: 90px !important; /* Increase value and force override */
   justify-content: center;
   width: 100%;
+  height: calc(100vh - 80px); /* Höhe minus Header */
   overflow: hidden;
   gap: 16px;
+  margin-top: 80px; /* Platz für das fixe Menü */
 }
-
-/* ==========================================================================
-   Responsive Adjustments
-   ========================================================================== */
 
 @media (max-width: 768px) {
   .main-content-area {
     flex-direction: column;
     padding: 0;
-    padding-top: 90px !important; /* Increase mobile value */
     position: relative;
     overflow: hidden;
+    margin-top: 70px;
+    height: calc(100vh - 70px); /* Angepasst für mobiles Menü */
   }
 }
 </style>

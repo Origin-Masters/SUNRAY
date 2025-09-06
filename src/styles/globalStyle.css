@@ -58,8 +58,7 @@
     100% { background-size: 100% 100%; }
 }
 
-/* Variante 1: Minimal Body Reset */
-body, html {
+html {
     margin: 0;
     padding: 0;
     font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -71,7 +70,7 @@ body, html {
     animation: pulse-background 15s ease-in-out infinite;
 }
 
-/* Variante 2: Detaillierter Body Style */
+
 body {
     font-family: var(--font-sans);
     color: var(--text-primary);
@@ -87,4 +86,96 @@ body {
     background: radial-gradient(circle at 50% 50%, var(--background-light), var(--background-dark));
     background-size: 100% 100%;
     animation: pulse-background 15s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   Global Reset
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* ==========================================================================
+   Global Form Elements
+   ========================================================================== */
+label {
+                                                                                       display: block;
+                                                                                       margin-bottom: 8px;
+                                                                                       color: var(--text-secondary);
+                                                                                       font-size: clamp(0.75rem, 1.8vw, 0.85rem);
+                                                                                       font-weight: 500;
+                                                                                   }
+
+input[type="text"],
+input[type="number"],
+input[type="time"] {
+    background-color: var(--background-light);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-small);
+    padding: 10px 14px;
+    width: 100%;
+    font-size: clamp(0.85rem, 2vw, 0.95rem);
+    font-family: var(--font-mono);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+input[type="time"]:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 3px var(--accent-primary-glow);
+}
+
+/* ==========================================================================
+   Global Button Styles
+   ==========================================================================*/
+.btn,
+.mode-btn {
+    background: transparent;
+    color: var(--accent-primary);
+    border: 1px solid var(--accent-primary);
+    padding: 12px 18px;
+    border-radius: var(--border-radius-small);
+    font-weight: 600;
+    font-size: clamp(0.85rem, 2.1vw, 0.95rem);
+    transition: all var(--transition-fast);
+    cursor: pointer;
+    width: 100%;
+    text-align: center;
+}
+
+.btn:hover, .btn:focus,
+.mode-btn:hover, .mode-btn:focus {
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px var(--accent-primary-glow);
+    background-color: var(--accent-primary);
+    color: var(--background-dark);
+    outline: none;
+}
+
+.mode-btn.active {
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px var(--accent-primary-glow);
+    background-color: var(--accent-primary);
+    color: var(--background-dark);
+    cursor: default;
+}
+
+/* ==========================================================================
+   Mobile Responsive Adjustments
+   ========================================================================== */
+@media (max-width: 768px) {
+body, html {
+    overflow-y: auto;
+}
+}
+
+@media (max-width: 480px) {
+    :root {
+        --main-padding: 16px;
+    }
 }

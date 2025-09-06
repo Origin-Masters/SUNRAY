@@ -36,3 +36,53 @@ async function onDetectClicked() {
 }
 </script>
 
+<style scoped>
+.input-section {
+  background-color: var(--surface-2);
+  padding: clamp(14px, 1.8vw, 20px);
+  border-radius: var(--border-radius);
+  border: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+}
+
+.section-title {
+  color: var(--text-accent);
+  font-size: clamp(1.1rem, 2vw, 1.25rem);
+  margin-bottom: 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 10px;
+  font-weight: 600;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.button-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.coordinates-display {
+  margin-top: 12px;
+  color: var(--text-secondary);
+  font-size: clamp(0.8rem, 2vw, 0.9rem);
+  font-family: var(--font-mono);
+  background: var(--background-light);
+  padding: 8px 12px;
+  border-radius: var(--border-radius-small);
+  border: 1px solid var(--border-color);
+}
+
+.coordinates-display span {
+  color: var(--text-accent);
+  font-weight: 600;
+}
+</style>
+
