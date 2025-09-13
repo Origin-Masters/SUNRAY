@@ -1,13 +1,4 @@
-// src/sunenergy/energyChart.js
-
-import JXG from 'jsxgraph';
-import { getDailyRadiation }from "./pvgisService.js";
-
-// Use the global JXG object instead of importing it
 export async function drawEnergyDiagram(eventCoordinates) {
-
-
-    // Sample data for testing
     const sampleData = [
         [6, 0.02, '06:00'],
         [7, 0.10, '07:00'],
@@ -16,7 +7,7 @@ export async function drawEnergyDiagram(eventCoordinates) {
         [10, 0.65, '10:00'],
         [11, 0.80, '11:00'],
         [12, 0.90, '12:00'],
-        [13, 0.95, '13:00'], // Peak energy generation
+        [13, 0.95, '13:00'],
         [14, 0.88, '14:00'],
         [15, 0.75, '15:00'],
         [16, 0.55, '16:00'],
@@ -26,83 +17,132 @@ export async function drawEnergyDiagram(eventCoordinates) {
         [20, 0.01, '20:00']
     ];
 
-
-    console.log("given data for energy chart:", eventCoordinates);
-
-    // Use sample data if the passed array is missing or empty
     const hasData = Array.isArray(eventCoordinates) && eventCoordinates.length > 0;
     const theData = hasData ? eventCoordinates : sampleData;
-    // Initialize the board
-    console.log("used data will be  ", theData);
 
-    // Calculate data bounds
-    // if we set minX to Max_VALUE and maxX to MIN_VALUE ->  find the actual bounds of the data
     let minX = Number.MAX_VALUE, maxX = Number.MIN_VALUE;
-    let maxY = 0; // Energy Data cannot be negative
-
+    let maxY = 0;
 
     for (const point of theData) {
-
-        // for each point :
-        // point[0] is the x value (time in hours)
-        // point[1] is the y value (energy)
-
-        // update minX to smallest  value encountered so far
         minX = Math.min(minX, point[0]);
-        // update maxX to largest value encountered so far
         maxX = Math.max(maxX, point[0]);
-        // update maxY to largest value encountered so far
         maxY = Math.max(maxY, point[1]);
     }
 
-    // Add  bound padding
-    const xPadding = (maxX - minX) * 0.1; // 10% padding on X
-    const yPadding = maxY * 0.1; // 10% padding on top
-
-
-    // Fix bounds -> visibility
-    const vertScalFactor = 1.1;
-    const leftPaddingFactor = 5.0;
-
-
+    const xPadding = (maxX - minX) * 0.15;
+    const yPadding = maxY * 0.15;
 
     const board = JXG.JSXGraph.initBoard('box', {
         boundingbox: [
-            minX - (xPadding*leftPaddingFactor) , // left bound
-            maxY * vertScalFactor,                // top bound
-            maxX + xPadding ,                     // right bound
-            -0.1 * maxY ] ,                       // bottom bound
-        axis: true,
+            minX - xPadding * 2,
+            maxY * 1.3,
+            maxX + xPadding,
+            -0.15 * maxY  // Mehr Platz unten für die Labels
+        ],
+        axis: false,
         grid: true,
+        gridX: 1,
+        gridY: maxY / 10,
         showNavigation: true,
-        showCopyright: false ,
-        //keepAspectRatio: true // This will prevent stretching
+        showCopyright: false
     });
 
+    // Nur noch horizontale Gitterlinien
+    for (let i = 0; i <= maxY; i += maxY / 10) {
+        board.create('line', [[minX - xPadding, i], [maxX + xPadding, i]], {
+            strokeColor: '#E5E5E5',
+            strokeWidth: 0.5,
+            dash: 1
+        });
+    }
 
-    // extract X, Y, Labels from theData
+    // Achsen
+    const xAxis = board.create('line', [[minX - xPadding, 0], [maxX + xPadding, 0]], {
+        strokeColor: '#333',
+        strokeWidth: 2
+    });
+
+    const yAxis = board.create('line', [[minX - xPadding, 0], [minX - xPadding, maxY * 1.1]], {
+        strokeColor: '#333',
+        strokeWidth: 2
+    });
+
+    // X-Achsen Labels aus den Daten (dritter Wert)
+    for (let i = 0; i < theData.length; i++) {
+        const [x, y, label] = theData[i];
+
+
+        // Erstelle das Label unter der X-Achse
+        board.create('text', [x, -0.08 * maxY, label], {
+            fontSize: 10,
+            anchorX: 'middle',
+            color: '#333',
+            fontWeight: 'bold'
+        });
+    }
+
+    // Skalierung Y-Achse
+    for (let i = 0; i <= maxY; i += maxY / 5) {
+        board.create('point', [minX - xPadding, i], {
+            size: 0,
+            name: i.toFixed(2) + ' kWh',
+            label: { offset: [-10, 0], fontSize: 10, anchorX: 'right' }
+        });
+    }
+
+    // Achsenbeschriftungen
+    board.create('text', [maxX + xPadding * 0.5, -0.05 * maxY, 'Zeitraum'], {
+        fontSize: 14,
+        fontWeight: 'bold',
+        anchorX: 'middle'
+    });
+
+    board.create('text', [minX - xPadding * 1.5, maxY * 0.55, 'Energieertrag'], {
+        fontSize: 14,
+        fontWeight: 'bold',
+        anchorX: 'middle',
+        rotate: 90
+    });
+
+    // Titel mit Untertitel
+    board.create('text', [(minX + maxX) / 2, maxY * 1.2, 'Solarenergie-Erzeugung'], {
+        fontSize: 18,
+        fontWeight: 'bold',
+        anchorX: 'middle'
+    });
+
+    // Farbverlauf basierend auf Energiehöhe
     const xData = theData.map(p => p[0]);
     const yData = theData.map(p => p[1]);
 
-    const labels = yData.map(p => p.toFixed(2)); // format Y values to 2 decimal places
+    // Einzelne Balken mit individuellen Farben erstellen
+    const colors = ['#FFE135', '#FFD700', '#FFA500', '#FF8C00', '#FF7F50'];
 
+    for (let i = 0; i < theData.length; i++) {
+        const [x, y, label] = theData[i];  // Hier extrahieren wir auch das Label
+        const colorIndex = Math.floor((y / maxY) * (colors.length - 1));
+        const color = colors[colorIndex];
 
-    const chart = board.create('chart', yData, {
-        // bar expects one dimensional Y-Value Array
+        // Balken erstellen
+        board.create('polygon', [
+            [x - 0.3, 0],
+            [x + 0.3, 0],
+            [x + 0.3, y],
+            [x - 0.3, y]
+        ], {
+            fillColor: color,
+            strokeColor: '#D2691E',
+            strokeWidth: 1,
+            fillOpacity: 0.8
+        });
 
-        chartStyle: 'bar',
-        x : xData,
-        width: 0.8,
-        labels: labels,
-        fillColor: '#DF4917',
-        label: {
-            fontSize: 12,
-            display: 'internal',
+        // Wert-Label über dem Balken
+        board.create('text', [x, y + maxY * 0.02, y.toFixed(2)], {
+            fontSize: 9,
             anchorX: 'middle',
-            rotate: 0
-        }
-    });
-
+            fontWeight: 'bold'
+        });
+    }
 
     return board;
 }

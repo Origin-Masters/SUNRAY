@@ -1,13 +1,18 @@
-
-
 const API_URL_PREFIX = 'https://re.jrc.ec.europa.eu/api/';
 import {consumeResponse} from "../sunposition/sun-nasa-jpl.js";
 
-
 const CORS_ANYWHERE = 'https://sunray.jpl-proxy.workers.dev';
 
-
-// Fetch all daily radiation values for a given month in one call
+/**
+ * Fetches all daily radiation values for a given month and year from the NASA POWER API.
+ * @param {number} lat The latitude for the location.
+ * @param {number} lon The longitude for the location.
+ * @param {number} month The month of the year (1-12).
+ * @param {number} year The year.
+ * @returns {Promise<Array<[number, number, string]>>} A promise that resolves to an array of tuples,
+ * where each tuple contains the day of the month, the daily average radiation in kWh/m²/day, and the formatted date label.
+ * Returns an empty array if an error occurs.
+ */
 export async function getMonthlyRadiation(lat, lon, month, year) {
     const mm = String(month).padStart(2, '0');
     const daysInMonth = new Date(year, month, 0).getDate();
@@ -21,24 +26,32 @@ export async function getMonthlyRadiation(lat, lon, month, year) {
         const json = await res.json();
 
         const dailyValues = json.properties.parameter.ALLSKY_SFC_SW_DWN;
-
-        // Convert API object into your [day, average] format and filter out invalid data
-        return Object.entries(dailyValues)
+        const result = Object.entries(dailyValues)
             .filter(([, value]) => value !== -999)
             .map(([date, value]) => {
                 const day = parseInt(date.slice(-2), 10);
-                return [day, value]; // value is already daily average in kWh/m²/day
+                // ✅ Hier das dritte Label hinzufügen: DD.MM Format
+                const dayLabel = `${String(day).padStart(2, '0')}.${mm}`;  // "01.09", "02.09", etc.
+                return [day, value, dayLabel]; // ✅ Jetzt 3 Werte: [Tag, Wert, "01.09"]
             });
+        console.log(result);
+        return result;
     } catch (err) {
         console.error(`Error fetching monthly radiation:`, err);
         return [];
     }
 }
 
-
-
+/**
+ * Fetches the monthly climatology (long-term average) of solar radiation for a given location from the NASA POWER API.
+ * @param {number} lat The latitude for the location.
+ * @param {number} lon The longitude for the location.
+ * @returns {Promise<Array<[number, number, string]>|null>} A promise that resolves to an array of tuples,
+ * where each tuple contains the month number (1-12), the average radiation value in kWh/m²/day, and the month's abbreviation.
+ * Returns null if an error occurs.
+ */
 export async function getYearlyRadiation(lat, lon) {
-    const url = `https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=ALLSKY_SFC_SW_DWN&community=RE&longitude=${lon}&latitude=${lat}&format=JSON`;
+    const url = `https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=ALLSKY_SFC_SW_DWn&community=RE&longitude=${lon}&latitude=${lat}&format=JSON`;
     const CORS_ANYWHERE = 'https://sunray.jpl-proxy.workers.dev';
 
     try {
@@ -54,14 +67,24 @@ export async function getYearlyRadiation(lat, lon) {
                 result.push([i + 1, radiation[m], m]);
             }
         });
+        console.log(result);
         return result; // [[1, 0.85, 'JAN'], ...]
     } catch (error) {
         console.error("Failed to fetch solar radiation data:", error);
         return null;
     }
 }
-// Holt von PVGIS CSV-Strahlungsdaten für gegebene Koordinaten und Tag
-// Gibt ein Objekt mit durchschnittlicher Sonnenstrahlung (kW/m²) pro Stunde zurück
+
+/**
+ * Fetches typical hourly radiation data for a specific month from the PVGIS API.
+ * @param {number} lat The latitude for the location.
+ * @param {number} lon The longitude for the location.
+ * @param {number} month The month for which to fetch the data (1-12).
+ * @param {number} hour_start The starting hour of the day to include in the results (0-23).
+ * @param {number} hours_end The ending hour of the day to include in the results (0-23).
+ * @returns {Promise<Array<[number, number, string]>>} A promise that resolves to an array of tuples,
+ * where each tuple contains the hour as a number, the global irradiance on a fixed plane in W/m², and the hour as a string.
+ */
 export async function getDailyRadiation(lat, lon,month,hour_start, hours_end) {
     const urlParam = {
         lat: lat,
@@ -106,14 +129,6 @@ export async function getDailyRadiation(lat, lon,month,hour_start, hours_end) {
             isInDataBlock = true;
         }
     }
+    console.log(result);
     return result;
 }
-
-
-
-//ausgabe beispiel:{
-//   "08": 0.14,
-//   "09": 0.28,
-//   "10": 0.42,
-//   ...
-// }
