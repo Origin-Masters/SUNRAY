@@ -18,11 +18,11 @@
       </div>
     </router-link>
 
-    <router-link to="/landscapes" class="slice-link">
+    <router-link to="/moonpath" class="slice-link">
       <div class="slice" id="slice3">
         <div class="content">
-          <h2>Landscapes</h2>
-          <p>Explore breathtaking, sunlit landscapes.</p>
+          <h2>Moon Path</h2>
+          <p>Track the moon's path at your location</p>
         </div>
       </div>
     </router-link>
@@ -72,7 +72,7 @@
 
 #slice1 { background-image: url('../assets/images/Sonnenenergie.jpg'); }
 #slice2 { background-image: url('../assets/images/solarpath.jpg'); }
-#slice3 { background-image: url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90oy1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80'); }
+#slice3 { background-image: url('../assets/images/moonPath.jpg'); }
 
 .slice::before {
   content: "";

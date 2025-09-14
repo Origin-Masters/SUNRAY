@@ -13,7 +13,7 @@ const props = defineProps({
   chartType: {
     type: String,
     required: true,
-    validator: (value) => ['sunpath', 'sunenergy'].includes(value),
+    validator: (value) => ['path', 'sunenergy'].includes(value),
   },
   chartData: {
     type: Array,
@@ -22,7 +22,7 @@ const props = defineProps({
 })
 
 function drawChart(data) {
-  if (props.chartType === 'sunpath') {
+  if (props.chartType === 'path') {
     drawSunPathChart(data)
   } else if (props.chartType === 'sunenergy') {
     drawEnergyChart(data)

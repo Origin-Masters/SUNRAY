@@ -12,6 +12,7 @@
         <li><router-link to="/">Home</router-link></li>
         <li><router-link to="/sunpath">Sun Path</router-link></li>
         <li><router-link to="/sunenergy">Sun Energy</router-link></li>
+        <li><router-link to="/moonpath">Moon Path</router-link></li>
       </ul>
     </nav>
 
