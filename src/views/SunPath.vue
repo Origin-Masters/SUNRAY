@@ -7,7 +7,7 @@
       <SunPositionForm />
     </ControlsPanel>
 
-    <GraphPanel chart-type="sunpath" :chart-data="chartData" />
+    <GraphPanel chart-type="path" :chart-data="chartData" />
   </main>
 </template>
 
