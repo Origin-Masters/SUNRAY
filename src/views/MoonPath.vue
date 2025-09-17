@@ -4,7 +4,6 @@
     <ControlsPanel>
       <SearchLocation @location-updated="onLocationUpdate" />
       <TimeRange @time-updated="onTimeUpdate" />
-      <SunPositionForm @form-updated="onFormUpdate" />
     </ControlsPanel>
 
     <GraphPanel chart-type="path" :chart-data="chartData" />
@@ -16,7 +15,6 @@ import { ref } from 'vue'
 import ControlsPanel from '../components/ControlsPanel.vue'
 import SearchLocation from '../components/SearchLocation.vue'
 import TimeRange from '../components/TimeRange.vue'
-import SunPositionForm from '../components/SunPositionCalc.vue'
 import GraphPanel from '../components/GraphPanel.vue'
 import { useToasts } from '../shared/useToasts.js'
 import { getMoonPathData } from "../moonpath/moonService.js"
@@ -40,10 +38,6 @@ function onTimeUpdate({ fromTime, toTime }) {
   from.value = fromTime
   to.value = toTime
   fetchData()
-}
-
-function onFormUpdate({ elevation, azimuth }) {
-  fetchData(elevation, azimuth)
 }
 
 async function fetchData(elevation, azimuth) {
