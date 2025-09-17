@@ -1,59 +1,83 @@
 import { ref } from 'vue'
 import { handleDetectLocation, handleAddressSearch } from './locationService.js'
+import { useToasts } from './useToasts.js'
 
 /**
- * Custom Vue composable for handling location data.
- * Provides reactive address, latitude, and longitude values,
- * along with methods to detect the user's current location
- * or search for a location by address.
- *
- * @returns {Object} An object containing reactive location data and methods.
- * @property {Ref<string>} address - Reactive string representing the current address or coordinates.
- * @property {Ref<string>} lat - Reactive string representing the latitude of the location.
- * @property {Ref<string>} lon - Reactive string representing the longitude of the location.
- * @property {Function} onDetect - Function to detect the user's current location.
- * @property {Function} onSearch - Function to search for a location by the address string.
+ * @description Composable for handling location detection and search functionality.
+ * @returns {{
+ *   address: import('vue').Ref<string>,
+ *   lat: import('vue').Ref<string>,
+ *   lon: import('vue').Ref<string>,
+ *   isLoading: import('vue').Ref<boolean>,
+ *   onDetect: () => Promise<boolean>,
+ *   onSearch: () => Promise<boolean>
+ * }}
  */
 export function useLocation() {
-    /** @type {Ref<string>} */
     const address = ref('')
-
-    /** @type {Ref<string>} */
     const lat = ref('')
-
-    /** @type {Ref<string>} */
     const lon = ref('')
+    const isLoading = ref(false)
+
+    const { warning } = useToasts()
 
     /**
-     * Detects the user's current location using handleDetectLocation.
-     * Updates the reactive `lat`, `lon`, and `address` values with the result.
-     *
-     * @async
-     * @returns {Promise<void>}
+     * @description Detects the user's current geolocation, updates the latitude, longitude, and address fields.
+     * @returns {Promise<boolean>} A promise that resolves to true on success, or false on failure.
      */
     async function onDetect() {
-        const result = await handleDetectLocation()
-        if (result) {
-            lat.value = result.lat.toFixed(6)
-            lon.value = result.lon.toFixed(6)
-            address.value = `${lat.value}, ${lon.value}`
+        isLoading.value = true
+        try {
+            const result = await handleDetectLocation()
+            if (result) {
+                lat.value = result.lat.toFixed(6)
+                lon.value = result.lon.toFixed(6)
+                address.value = `${lat.value}, ${lon.value}`
+                return true // Success
+            }
+            return false // No result
+        } catch (err) {
+            console.error('Location detection failed:', err)
+            return false // Error
+        } finally {
+            isLoading.value = false
         }
     }
 
     /**
-     * Searches for a location based on the current `address` value
-     * using handleAddressSearch. Updates `lat` and `lon` if a result is found.
-     *
-     * @async
-     * @returns {Promise<void>}
+     * @description Searches for a location based on the provided address string.
+     * It updates the latitude and longitude.
+     * @returns {Promise<boolean>} A promise that resolves to true on success, or false if the input is empty or an error occurs.
      */
     async function onSearch() {
-        const result = await handleAddressSearch(address.value)
-        if (result) {
-            lat.value = result.lat.toFixed(6)
-            lon.value = result.lon.toFixed(6)
+        if (!address.value.trim()) {
+            warning('Please enter an address before searching.')
+            return false // No input
+        }
+
+        isLoading.value = true
+        try {
+            const result = await handleAddressSearch(address.value)
+            if (result) {
+                lat.value = result.lat.toFixed(6)
+                lon.value = result.lon.toFixed(6)
+                return true // Success
+            }
+            return false // No result
+        } catch (err) {
+            console.error('Address search failed:', err)
+            return false // Error
+        } finally {
+            isLoading.value = false
         }
     }
 
-    return { address, lat, lon, onDetect, onSearch }
+    return {
+        address,
+        lat,
+        lon,
+        isLoading,
+        onDetect,
+        onSearch
+    }
 }

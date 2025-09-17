@@ -18,6 +18,7 @@ import SearchLocation from '../components/SearchLocation.vue'
 import TimeRange from '../components/TimeRange.vue'
 import GraphPanel from '../components/GraphPanel.vue'
 import Modes from '../components/Mode.vue'
+import { useToasts } from '../shared/useToasts.js'
 
 import { getDailyRadiation, getMonthlyRadiation, getYearlyRadiation } from '../sunenergy/pvgisService.js'
 
@@ -28,6 +29,9 @@ const to = ref('20:00')
 const mode = ref('Day')
 
 const chartData = ref([])
+const isLoading = ref(false)
+
+const { success, error, warning } = useToasts()
 
 function onLocationUpdate({ latitude, longitude }) {
   lat.value = latitude
@@ -48,10 +52,11 @@ function onModeChange(newMode) {
 
 async function fetchData() {
   if (!lat.value || !lon.value) {
-    console.warn('Location not set yet')
+    warning('Please set a location first before loading energy data')
     return
   }
 
+  isLoading.value = true
   const today = new Date()
   let data = []
 
@@ -82,9 +87,21 @@ async function fetchData() {
     }
 
     chartData.value = data
+
+    if (data && data.length > 0) {
+      success(`${mode.value} energy data loaded successfully (${data.length} data points)`)
+    } else {
+      warning(`${mode.value} data loaded but no data points found`)
+    }
+
   } catch (err) {
     console.error('Fehler beim Laden der Daten:', err)
     chartData.value = []
+
+    const errorMessage = err.message || 'Unknown error occurred'
+    error(`Failed to load ${mode.value.toLowerCase()} energy data: ${errorMessage}`)
+  } finally {
+    isLoading.value = false
   }
 }
 </script>

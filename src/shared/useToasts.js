@@ -8,7 +8,7 @@ export function useToasts() {
     function show(message, options = {}) {
         const {
             type = 'info',
-            duration = 5000,
+            duration = 3000,
             persistent = false
         } = options
 

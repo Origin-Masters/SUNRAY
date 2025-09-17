@@ -1,32 +1,34 @@
 <template>
-  <input type="checkbox" id="panel-toggle" class="panel-toggle-checkbox">
-  <main class="main-content-area">
-    <ControlsPanel>
-      <SearchLocation @location-updated="onLocationUpdate" />
-      <TimeRange @time-updated="onTimeUpdate" />
-      <SunPositionForm />
-    </ControlsPanel>
+<input type="checkbox" id="panel-toggle" class="panel-toggle-checkbox">
+<main class="main-content-area">
+<ControlsPanel>
+  <SearchLocation @location-updated="onLocationUpdate" />
+  <TimeRange @time-updated="onTimeUpdate" />
+  <SunPositionForm @form-updated="onFormUpdate" />
+</ControlsPanel>
 
-    <GraphPanel chart-type="path" :chart-data="chartData" />
-  </main>
+<GraphPanel chart-type="path" :chart-data="chartData" />
+</main>
 </template>
 
 <script setup>
-import {ref} from 'vue'
+import { ref } from 'vue'
 import ControlsPanel from '../components/ControlsPanel.vue'
 import SearchLocation from '../components/SearchLocation.vue'
 import TimeRange from '../components/TimeRange.vue'
 import SunPositionForm from '../components/SunPositionCalc.vue'
 import GraphPanel from '../components/GraphPanel.vue'
+import { useToasts } from '../shared/useToasts.js'
+import { getSunPathData } from '../sunposition/sunService.js'
 
-import {getSunPathData} from '../sunposition/sunService.js'
-
+const { success, error, warning } = useToasts()
 
 const lat = ref(null)
 const lon = ref(null)
 const from = ref('06:00')
 const to = ref('20:00')
 const chartData = ref([])
+const isLoading = ref(false)
 
 function onLocationUpdate({ latitude, longitude }) {
   lat.value = latitude
@@ -40,17 +42,42 @@ function onTimeUpdate({ fromTime, toTime }) {
   fetchData()
 }
 
-async function fetchData() {
+function onFormUpdate({ elevation, azimuth }) {
+  fetchData(elevation, azimuth)
+}
+
+async function fetchData(elevation, azimuth) {
   if (!lat.value || !lon.value) {
-    console.warn('Location not set yet')
+    warning('Please set a location first before calculating sun path')
+    return
+  }
+  if (from.value >= to.value) {
+    warning('Start time must be before end time')
     return
   }
 
+  isLoading.value = true
   try {
-    chartData.value = await getSunPathData(lat.value, lon.value, from.value, to.value)
+    const data = await getSunPathData(
+        lat.value,
+        lon.value,
+        from.value,
+        to.value,
+        elevation,
+        azimuth
+    )
+    chartData.value = data
+    if (data.length > 0) {
+      success(`Sun path data loaded (${data.length} points)`)
+    } else {
+      warning('No sun path points available for this range')
+    }
   } catch (err) {
-    console.error('Fehler beim Laden der SunPath-Daten:', err)
+    console.error('Error loading sun path data:', err)
     chartData.value = []
+    error(`Failed to load sun path: ${err.message || 'Unknown error'}`)
+  } finally {
+    isLoading.value = false
   }
 }
 </script>

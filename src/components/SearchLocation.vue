@@ -41,17 +41,26 @@ const { success } = useToasts()
 const { address, lat, lon, isLoading, onDetect, onSearch } = useLocation()
 
 async function onSearchClicked() {
-  await onSearch()
-  if (lat.value && lon.value) {
-    emit('location-updated', { latitude: parseFloat(lat.value), longitude: parseFloat(lon.value) })
+  const searchSuccess = await onSearch()
+
+  if (searchSuccess) {
+    emit('location-updated', {
+      latitude: parseFloat(lat.value),
+      longitude: parseFloat(lon.value)
+    })
     success('Location updated successfully!')
   }
 }
 
 async function onDetectClicked() {
-  await onDetect()
-  if (lat.value && lon.value) {
-    emit('location-updated', { latitude: parseFloat(lat.value), longitude: parseFloat(lon.value) })
+  const detectSuccess = await onDetect()
+
+  if (detectSuccess) {
+    emit('location-updated', {
+      latitude: parseFloat(lat.value),
+      longitude: parseFloat(lon.value)
+    })
+    success('Location detected successfully!')
   }
 }
 </script>
