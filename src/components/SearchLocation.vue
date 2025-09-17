@@ -2,10 +2,27 @@
   <section class="input-section location-section">
     <div class="input-group">
       <h2 class="section-title">Location</h2>
-      <input v-model="address" type="text" placeholder="Enter address or city" />
+      <input
+          v-model="address"
+          type="text"
+          placeholder="Enter address or city"
+          :disabled="isLoading"
+      />
       <div class="button-group">
-        <button class="btn" @click="onSearchClicked">Search</button>
-        <button class="btn" @click="onDetectClicked">Use my location</button>
+        <button
+            class="btn"
+            @click="onSearchClicked"
+            :disabled="isLoading"
+        >
+          {{ isLoading ? 'Searching...' : 'Search' }}
+        </button>
+        <button
+            class="btn"
+            @click="onDetectClicked"
+            :disabled="isLoading"
+        >
+          {{ isLoading ? 'Detecting...' : 'Use my location' }}
+        </button>
       </div>
       <div class="coordinates-display">
         Lat: <span>{{ lat }}</span>, Lon: <span>{{ lon }}</span>
@@ -16,15 +33,18 @@
 
 <script setup>
 import { useLocation } from '../shared/useLocation.js'
+import { useToasts } from '../shared/useToasts.js'
 
 const emit = defineEmits(['location-updated'])
+const { success } = useToasts()
 
-const { address, lat, lon, onDetect, onSearch } = useLocation()
+const { address, lat, lon, isLoading, onDetect, onSearch } = useLocation()
 
 async function onSearchClicked() {
   await onSearch()
   if (lat.value && lon.value) {
     emit('location-updated', { latitude: parseFloat(lat.value), longitude: parseFloat(lon.value) })
+    success('Location updated successfully!')
   }
 }
 

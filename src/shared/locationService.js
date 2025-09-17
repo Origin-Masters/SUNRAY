@@ -1,4 +1,4 @@
-import { showUserError, clearUserError } from './uiService.js'
+import { useToasts } from './useToasts.js'
 
 const API_ENDPOINT = "https://nominatim.openstreetmap.org"
 
@@ -13,9 +13,10 @@ const API_ENDPOINT = "https://nominatim.openstreetmap.org"
  * An object containing the detected latitude, longitude, and formatted address, or null if detection fails.
  */
 export async function handleDetectLocation() {
-    clearUserError()
+    const { error, success } = useToasts()
+
     if (!navigator.geolocation) {
-        showUserError("Geolocation is not supported by this browser.")
+        error("Geolocation is not supported by this browser.")
         return null
     }
 
@@ -33,14 +34,17 @@ export async function handleDetectLocation() {
                 }
             )
         })
+
+        success("Location detected successfully!")
+
         return {
             lat: position.coords.latitude,
             lon: position.coords.longitude,
             address: `${position.coords.latitude.toFixed(6)}, ${position.coords.longitude.toFixed(6)}`
         }
-    } catch (error) {
-        console.error("Geolocation error:", error)
-        showUserError("Could not get location. Please grant permission or enter an address manually.")
+    } catch (err) {
+        console.error("Geolocation error:", err)
+        error("Could not get location. Please grant permission or enter an address manually.")
         return null
     }
 }
@@ -57,31 +61,37 @@ export async function handleDetectLocation() {
  * An object containing the latitude, longitude, and address if found, or null if the search fails.
  */
 export async function handleAddressSearch(address) {
-    clearUserError()
+    const { error, success } = useToasts()
+
     if (!address) {
-        showUserError("Please enter an address to search.")
+        error("Please enter an address to search.")
         return null
     }
 
     try {
         const url = `${API_ENDPOINT}?format=json&q=${encodeURIComponent(address)}`
         const response = await fetch(url)
-        if (!response.ok) throw new Error(`API request failed with status ${response.status}`)
+
+        if (!response.ok) {
+            throw new Error(`API request failed with status ${response.status}`)
+        }
 
         const data = await response.json()
+
         if (data && data.length > 0) {
+            success(`Location found: ${address}`)
             return {
                 lat: parseFloat(data[0].lat),
                 lon: parseFloat(data[0].lon),
                 address: address
             }
         } else {
-            showUserError("Location not found. Please try a different search term.")
+            error("Location not found. Please try a different search term.")
             return null
         }
-    } catch (error) {
-        console.error("Error finding location:", error)
-        showUserError("Could not search for location. Please check your network connection.")
+    } catch (err) {
+        console.error("Error finding location:", err)
+        error("Could not search for location. Please check your network connection.")
         return null
     }
 }
