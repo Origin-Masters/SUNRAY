@@ -336,7 +336,7 @@ benutzt werden, aus welchen Quellen diese stammen, sowie welche Ergebnisse Sie l
 
 \section{Implementierung}
 Hier wird die konkrete Umsetzung des Sunray Projekts beschrieben.
-Das \textit{SUNRAY} Projekt wurde in \texttt{JavaScript } und \texttt{html} umgesetzt.
+Das \textit{SUNRAY} Projekt wurde in \texttt{JavaScript} und \texttt{html} umgesetzt.
 
 
 \subsection{Projektstruktur}
@@ -400,30 +400,22 @@ Der Ablauf lässt sich in vier Schritte gliedern:
    Innerhalb von \texttt{sunposition/jpl.js} werden die Felder via \\
    \verb|parseSunposition({azi, alt})| geliefert. 
 
-  \item \textbf{Berechnung}
+  \item \textbf{Berechnung - vgl. Formeln \ref{eq:degToRad} - \ref{eq:yCoordinate}} \ \\
     \verb|toRad(deg)| rechnet Werte in Bogenmaß um :
-    \[
-    \theta_\text{rad} = \theta_\text{deg} \cdot \frac{\pi}{180}  
-    \]
 
     Der Azimut wird für das später zu visualisierende 2D Koordinatensystem gedreht :
-    \textit{\textbf{x}} nach Osten, \textit{\textbf{y}} nach Norden):
-    \[
-      A' = 90^\circ - A,\quad
-      h_\text{rad}=h\frac{\pi}{180},\quad
-      A'_\text{rad}=A'\frac{\pi}{180}.
-    \]
+    \textit{\textbf{x}} nach Osten, \textit{\textbf{y}} nach Norden.
 
     Die Projektion auf den Einheitskreis wird mit \\
-    \verb|convertCoordination({azimuth, altitude})| durchgeführt:
-
-    \[
-    s=\cos(h_\text{rad}),\qquad
-    x=s\cos(A'_\text{rad}),\qquad
-    y=s\sin(A'_\text{rad}).
-    \]
+    \verb|convertCoordination({azimuth, altitude})| durchgeführt.
 
     Die Rückgabe der Funktion lautet: \verb|{ x, y }|.
+
+  \paragraph{Warum diese Umrechnung auf 2D?} \ \\
+  \textit{JSXGraph} rendert ausschließlich in der Zeichenebene.
+  Der behandelte Azimut \(A\) und Höhe \(h\) sind jedoch Winkel im Horizontsystem einer Kugel.
+  Für die Darstellung wird das System daher auf den Einheitskreis projiziert.
+
 
   \item \textbf{Visualisierung} \ \\
   \texttt{sunposition/circle.js} nutzt \textit{JSXGraph}, um die Punkte \textit{\textbf{(x,y)}}
