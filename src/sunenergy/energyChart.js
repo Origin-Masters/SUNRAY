@@ -2,7 +2,7 @@
  * Default data used for the chart if no other data is provided.
  * @type {Array<[number, number, string]>}
  */
-const sampleData = [
+export const sampleData = [
     [6, 0.02, '06:00'], [7, 0.10, '07:00'], [8, 0.25, '08:00'],
     [9, 0.45, '09:00'], [10, 0.65, '10:00'], [11, 0.80, '11:00'],
     [12, 0.90, '12:00'], [13, 0.95, '13:00'], [14, 0.88, '14:00'],
@@ -15,7 +15,7 @@ const sampleData = [
  * @param {Array<[number, number, string]>} eventCoordinates - The data points for the chart.
  * @returns {{theData: Array<[number, number, string]>, minX: number, maxX: number, maxY: number}}
  */
-function prepareChartData(eventCoordinates) {
+export function prepareChartData(eventCoordinates) {
     const hasData = Array.isArray(eventCoordinates) && eventCoordinates.length > 0;
     const theData = hasData ? eventCoordinates : sampleData;
 
@@ -35,7 +35,7 @@ function prepareChartData(eventCoordinates) {
  * @param {number} maxY - The maximum Y value in the dataset.
  * @returns {number} The calculated step size for the Y-axis.
  */
-function calculateYStep(maxY) {
+export function calculateYStep(maxY) {
     if (maxY <= 1) return 0.2;
     if (maxY <= 5) return 0.5;
     if (maxY <= 10) return 1;
@@ -52,7 +52,7 @@ function calculateYStep(maxY) {
  * @param {number} yStep - The step size for the Y-axis grid.
  * @returns {JXG.Board} The initialized JSXGraph board.
  */
-function initChartBoard(minX, maxX, adjustedMaxY, yStep) {
+export function initChartBoard(minX, maxX, adjustedMaxY, yStep) {
     const xPadding = (maxX - minX) * 0.15;
     return JXG.JSXGraph.initBoard('box', {
         boundingbox: [
@@ -78,7 +78,7 @@ function initChartBoard(minX, maxX, adjustedMaxY, yStep) {
  * @param {number} adjustedMaxY - The adjusted maximum Y value.
  * @param {number} yStep - The step size for the Y-axis.
  */
-function drawAxesAndGrid(board, minX, maxX, adjustedMaxY, yStep) {
+export function drawAxesAndGrid(board, minX, maxX, adjustedMaxY, yStep) {
     const xPadding = (maxX - minX) * 0.15;
 
     // Draw horizontal grid lines with dynamic steps
@@ -102,44 +102,30 @@ function drawAxesAndGrid(board, minX, maxX, adjustedMaxY, yStep) {
  * @param {number} adjustedMaxY - The adjusted maximum Y value.
  * @param {number} yStep - The step size for the Y-axis.
  */
-function drawLabelsAndTitles(board, theData, minX, maxX, adjustedMaxY, yStep) {
+export function drawLabelsAndTitles(board, theData, minX, maxX, adjustedMaxY, yStep) {
     const xPadding = (maxX - minX) * 0.15;
-
-// Problem : MONTHLY && YEARLY give us values in : kW * h * m^(-2) * d^(-1).
-// And Daily gives us values in :  * m^(-2)
-
-    const maxVal   = Math.max(...theData.map(p => p[1] || 0));
-    const isHourly = maxVal > 20; // TODO: QUICK FIX !!   big => W/m², small => kWh/m²/day
-    const unitLabel = isHourly ? 'W/m²' : 'kWh/m²/day';
-    const yTitle    = isHourly ? 'Irradiance (W/m²)' : 'Energy (kWh/m²/day)';
-
 
     // X-axis labels from data
     for (const [x, , label] of theData) {
         board.create('text', [x, -0.08 * adjustedMaxY, label], {
-            fontSize: 10,
-            anchorX: 'middle',
-            color: '#333',
-            fontWeight: 'bold'
+            fontSize: 10, anchorX: 'middle', color: '#333', fontWeight: 'bold'
         });
     }
 
     // Y-axis scale with dynamic steps
     for (let i = 0; i <= adjustedMaxY; i += yStep) {
         board.create('point', [minX - xPadding, i], {
-            size: 0, name: i.toFixed(2) + ' ' + unitLabel,
+            size: 0, name: i.toFixed(2) + ' kWh',
             label: { offset: [-10, 0], fontSize: 10, anchorX: 'right' }
         });
     }
 
     // Axis titles
     board.create('text', [maxX + xPadding * 0.5, -0.05 * adjustedMaxY, 'Time Period'], {
-        fontSize: 14, fontWeight: 'bold',
-        anchorX: 'middle'
+        fontSize: 14, fontWeight: 'bold', anchorX: 'middle'
     });
-    board.create('text', [minX - xPadding * 0.8, adjustedMaxY * 0.55, yTitle], {
-        fontSize: 14, fontWeight: 'bold',
-        anchorX: 'middle', rotate: 90
+    board.create('text', [minX - xPadding * 1.5, adjustedMaxY * 0.55, 'Energy Yield'], {
+        fontSize: 14, fontWeight: 'bold', anchorX: 'middle', rotate: 90
     });
 
     // Main title
@@ -155,7 +141,7 @@ function drawLabelsAndTitles(board, theData, minX, maxX, adjustedMaxY, yStep) {
  * @param {number} maxY - The original maximum Y value for color calculation.
  * @param {number} adjustedMaxY - The adjusted maximum Y value for positioning.
  */
-function drawDataBars(board, theData, maxY, adjustedMaxY) {
+export function drawDataBars(board, theData, maxY, adjustedMaxY) {
     const colors = ['#FFE135', '#FFD700', '#FFA500', '#FF8C00', '#FF7F50'];
 
     for (const [x, y] of theData) {

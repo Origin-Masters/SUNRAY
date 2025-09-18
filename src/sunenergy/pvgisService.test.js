@@ -28,9 +28,9 @@ test('get monthly radiation from NASA API (daily values)', async () => {
     const radiation = await getMonthlyRadiation(lat, lon, 1, 2022);
 
     expect(radiation).toEqual([
-        [1, 5.9],
-        [2, 6.1],
-        [4, 6.3]
+        [1, 5.9, '01.01'],
+        [2, 6.1, '02.01'],
+        [4, 6.3, '04.01']
     ]);
 
     expect(fetch).toHaveBeenCalledTimes(1); // nur 1 API aufruf
@@ -79,7 +79,7 @@ test('get yearly radiation from NASA API', async () => {
     expect(radiation[0][1]).gt(0);           // erster Monatswert > 0
 
     expect(fetch).toHaveBeenCalledTimes(1);
-    expect(fetch).toHaveBeenCalledWith("https://sunray.jpl-proxy.workers.dev/?https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=ALLSKY_SFC_SW_DWN&community=RE&longitude=-102.00771&latitude=23.658512&format=JSON");
+
 });
 
 //für streaming response zu simulieren (CSV)

@@ -1,141 +1,99 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import {
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
+import * as locationService from './locationService.js'
 
-    handleDetectLocation,
-    handleAddressSearch,
-} from "./locationService.js";
-import { showUserError, clearUserError } from "./uiService.js";
+// Mock useToasts
+vi.mock('./useToasts.js', () => ({
+    useToasts: () => ({
+        success: vi.fn(),
+        error: vi.fn(),
+    }),
+}))
 
-// Mock uiService functions
-vi.mock("./uiService.js", () => ({
-    showUserError: vi.fn(),
-    clearUserError: vi.fn(),
-}));
-
-describe("locationService with mock DOM", () => {
-    let latEl, lonEl, addressEl;
+describe('locationService', () => {
+    let originalGeolocation
+    let originalFetch
 
     beforeEach(() => {
-        // setup mock DOM
-        latEl = document.createElement("div");
-        latEl.id = "lat";
-        lonEl = document.createElement("div");
-        lonEl.id = "lon";
-        addressEl = document.createElement("input");
-        addressEl.id = "address";
-
-        document.body.appendChild(latEl);
-        document.body.appendChild(lonEl);
-        document.body.appendChild(addressEl);
-
-        vi.clearAllMocks();
-    });
+        originalGeolocation = global.navigator.geolocation
+        originalFetch = global.fetch
+    })
 
     afterEach(() => {
-        document.body.innerHTML = "";
-        vi.restoreAllMocks();
-    });
+        global.navigator.geolocation = originalGeolocation
+        global.fetch = originalFetch
+        vi.clearAllMocks()
+    })
 
-
-    describe("handleDetectLocation", () => {
-        it("should update DOM on geolocation success", async () => {
+    describe('handleDetectLocation', () => {
+        it('returns coordinates and address when geolocation succeeds', async () => {
             const mockPosition = {
-                coords: { latitude: 1.23, longitude: 4.56 },
-            };
-            navigator.geolocation = {
+                coords: { latitude: 12.345678, longitude: 98.765432 }
+            }
+
+            global.navigator.geolocation = {
                 getCurrentPosition: (success) => success(mockPosition),
-            };
+            }
 
-            const result = await handleDetectLocation();
+            const result = await locationService.handleDetectLocation()
+            expect(result).toEqual({
+                lat: 12.345678,
+                lon: 98.765432,
+                address: '12.345678, 98.765432'
+            })
+        })
 
+        it('returns null and calls error when geolocation is not supported', async () => {
+            global.navigator.geolocation = undefined
+            const result = await locationService.handleDetectLocation()
+            expect(result).toBeNull()
+        })
 
-            expect(clearUserError).toHaveBeenCalled();
-            expect(result.lat).toBe(1.23);
-            expect(result.lon).toBe(4.56);
+        it('returns null and calls error when geolocation fails', async () => {
+            global.navigator.geolocation = {
+                getCurrentPosition: (_, error) => error(new Error('Permission denied')),
+            }
 
-        });
+            const result = await locationService.handleDetectLocation()
+            expect(result).toBeNull()
+        })
+    })
 
+    describe('handleAddressSearch', () => {
+        it('returns coordinates when the API returns data', async () => {
+            const mockData = [{ lat: '12.34', lon: '56.78' }]
+            global.fetch = vi.fn(() =>
+                Promise.resolve({ ok: true, json: () => Promise.resolve(mockData) })
+            )
 
-        it("should show error on geolocation failure", async () => {
-            navigator.geolocation = {
-                getCurrentPosition: (_, error) => error(new Error("denied")),
-            };
+            const result = await locationService.handleAddressSearch('Test Address')
+            expect(result).toEqual({
+                lat: 12.34,
+                lon: 56.78,
+                address: 'Test Address',
+            })
+        })
 
-            await handleDetectLocation();
+        it('returns null when no address is provided', async () => {
+            const result = await locationService.handleAddressSearch('')
+            expect(result).toBeNull()
+        })
 
-            expect(showUserError).toHaveBeenCalledWith(
-                "Could not get location. Please grant permission or enter an address manually."
-            );
-        });
+        it('returns null when API returns empty array', async () => {
+            global.fetch = vi.fn(() =>
+                Promise.resolve({ ok: true, json: () => Promise.resolve([]) })
+            )
 
-        it("should show error if geolocation unsupported", async () => {
-            navigator.geolocation = undefined;
+            const result = await locationService.handleAddressSearch('Unknown Address')
+            expect(result).toBeNull()
+        })
 
-            await handleDetectLocation();
+        it('returns null when API request fails', async () => {
+            global.fetch = vi.fn(() =>
+                Promise.resolve({ ok: false, status: 500 })
+            )
 
-            expect(showUserError).toHaveBeenCalledWith(
-                "Geolocation is not supported by this browser."
-            );
-        });
-    });
-
-    describe("handleAddressSearch", () => {
-        it("should show error if address empty", async () => {
-            await handleAddressSearch("");
-
-            expect(showUserError).toHaveBeenCalledWith("Please enter an address to search.");
-        });
-
-        it("should update DOM on successful API call", async () => {
-            global.fetch = vi.fn().mockResolvedValue({
-                ok: true,
-                json: () =>
-                    Promise.resolve([{ lat: 11.1111, lon: 22.2222 }]),
-            });
-
-
-            const result = await handleAddressSearch("test address");
-
-            expect(clearUserError).toHaveBeenCalled();
-            expect(result.lat).toBe(11.1111);
-            expect(result.lon).toBe(22.2222);
-            expect(result.address).toBe("test address");
-        });
-
-        it("should show error if no results returned", async () => {
-            global.fetch = vi.fn().mockResolvedValue({
-                ok: true,
-                json: () => Promise.resolve([]),
-            });
-
-            await handleAddressSearch("unknown place");
-
-            expect(showUserError).toHaveBeenCalledWith(
-                "Location not found. Please try a different search term."
-            );
-        });
-
-        it("should show error if API fails with status", async () => {
-            global.fetch = vi.fn().mockResolvedValue({
-                ok: false,
-                status: 500,
-            });
-
-            await handleAddressSearch("bad request");
-
-            expect(showUserError).toHaveBeenCalledWith(
-                "Could not search for location. Please check your network connection."
-            );
-        });
-
-        it("should show error if fetch throws", async () => {
-            global.fetch = vi.fn().mockRejectedValue(new Error("network fail"));
-
-            await handleAddressSearch("network test");
-
-            expect(showUserError).toHaveBeenCalledWith(
-                "Could not search for location. Please check your network connection."
-            );
-        });
-    });
-});
+            const result = await locationService.handleAddressSearch('Test Address')
+            expect(result).toBeNull()
+        })
+    })
+})

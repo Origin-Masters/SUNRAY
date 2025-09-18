@@ -3,7 +3,7 @@ import JXG from 'jsxgraph';
 import {convertCoordination, toRad} from "./jpl";
 
 // Sample Data: [azimuth in degrees, altitude, time string]
-const SAMPLE_DATA = [
+export const SAMPLE_DATA = [
     [105, 10, '07:44'],
     [108, 15, '08:00'],
     [120, 25, '10:00'],
@@ -19,7 +19,7 @@ const SAMPLE_DATA = [
  * @param {JXG.Board} board - The JSXGraph board instance.
  * @param {Array<Array<number|string>>} sunData - The sun position data.
  */
-function drawSunPath(board, sunData) {
+export function drawSunPath(board, sunData) {
     const sunPositions = [];
     for (const data of sunData) {
         const {x, y} = convertCoordination({azimuth: data[0], altitude: data[1]});
@@ -55,7 +55,7 @@ function drawSunPath(board, sunData) {
  * Draws concentric circles for altitude levels.
  * @param {JXG.Board} board - The JSXGraph board instance.
  */
-function drawAltitudeCircles(board) {
+export function drawAltitudeCircles(board) {
     const altitudes = [10, 20, 30, 40, 50, 60, 70, 80];
     const altRadius = (altitude) => Math.cos(toRad(altitude));
 
@@ -80,7 +80,7 @@ function drawAltitudeCircles(board) {
  * Draws compass direction labels (N, E, S, W).
  * @param {JXG.Board} board - The JSXGraph board instance.
  */
-function drawCompassLabels(board) {
+export function drawCompassLabels(board) {
     const labelStyle = {fontSize: 18, cssStyle: 'font-weight: bold', fixed: true};
     board.create('text', [0, 1.15, 'N'], labelStyle);
     board.create('text', [1.2, 0.05, 'E'], labelStyle);
@@ -92,7 +92,7 @@ function drawCompassLabels(board) {
  * Draws tick marks and labels for azimuth angles.
  * @param {JXG.Board} board - The JSXGraph board instance.
  */
-function drawAzimuthTicks(board) {
+export function drawAzimuthTicks(board) {
     // Draw tick marks and angle labels every 15 degrees
     for (let angle = 0; angle < 360; angle += 15) {
         const rad = toRad(angle);
@@ -129,7 +129,7 @@ function drawAzimuthTicks(board) {
  * Draws reference lines and markers from the center for azimuth.
  * @param {JXG.Board} board - The JSXGraph board instance.
  */
-function drawAzimuthReferenceLines(board) {
+export function drawAzimuthReferenceLines(board) {
     // Draw a small marker and a line from the center every 5 degrees
     for (let angle = 0; angle < 360; angle += 5) {
         const rad = toRad(angle);
