@@ -165,7 +165,7 @@ async function fetchData() {
   margin-top: 80px; /* Platz für das fixe Menü */
 }
 
-@media (max-width: 768px) {
+@media (max-width: 992px) {
   .main-content-area {
     flex-direction: column;
     padding: 0;

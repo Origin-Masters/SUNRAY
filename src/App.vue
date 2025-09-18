@@ -98,7 +98,7 @@ import ToastContainer from "./components/ToastContainer.vue";
 /* ==========================================================================
    Responsive (Menu only)
    ========================================================================== */
-@media (max-width: 768px) {
+@media (max-width: 992px) {
   body, html { overflow-y: auto; }
 
   .menu {

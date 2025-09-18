@@ -93,7 +93,7 @@ defineProps({
 }
 
 /* Responsive Adjustments */
-@media (max-width: 768px) {
+@media (max-width: 992px) {
   .slice-link {
     flex: none;
     width: 100%;

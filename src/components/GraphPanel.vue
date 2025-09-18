@@ -83,7 +83,7 @@ watch(
   overflow: hidden;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 992px) {
   .graph-panel {
     position: absolute;
     top: 0;

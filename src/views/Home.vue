@@ -89,7 +89,7 @@ const slices = [
 }
 
 /* Responsive Adjustments */
-@media (max-width: 768px) {
+@media (max-width: 992px) {
   .search-container {
     flex-direction: column;
     height: auto;

@@ -41,7 +41,7 @@
   height: 100%;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 992px) {
   .controls-panel {
     position: fixed;
     bottom: 0;
