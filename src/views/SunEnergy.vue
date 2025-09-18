@@ -1,3 +1,4 @@
+text
 <template>
   <input type="checkbox" id="panel-toggle" class="panel-toggle-checkbox">
   <main class="main-content-area">
@@ -6,20 +7,22 @@
       <TimeRange @time-updated="onTimeUpdate" />
       <Modes @mode-changed="onModeChange" />
     </ControlsPanel>
-
-    <GraphPanel chart-type="sunenergy" :chart-data="chartData" />
+    <GraphPanel
+        chart-type="sunenergy"
+        :chart-data="chartData"
+        :chart-labels="chartLabels"
+    />
   </main>
 </template>
 
 <script setup>
-import { ref, watch } from 'vue'
+import { ref, computed } from 'vue'
 import ControlsPanel from '../components/ControlsPanel.vue'
 import SearchLocation from '../components/SearchLocation.vue'
 import TimeRange from '../components/TimeRange.vue'
 import GraphPanel from '../components/GraphPanel.vue'
 import Modes from '../components/Mode.vue'
 import { useToasts } from '../shared/useToasts.js'
-
 import { getDailyRadiation, getMonthlyRadiation, getYearlyRadiation } from '../sunenergy/pvgisService.js'
 
 const lat = ref(null)
@@ -27,11 +30,43 @@ const lon = ref(null)
 const from = ref('06:00')
 const to = ref('20:00')
 const mode = ref('Day')
-
 const chartData = ref([])
 const isLoading = ref(false)
 
 const { success, error, warning } = useToasts()
+
+const chartLabels = computed(() => {
+  switch (mode.value.toLowerCase()) {
+    case 'day':
+      return {
+        unitLabel: ' W/m²',
+        yTitle: 'Irradiance (W/m²)',
+        xTitle: 'Time of Day',
+        mainTitle: 'Daily Solar Irradiance'
+      }
+    case 'month':
+      return {
+        unitLabel: ' kWh/m²/day',
+        yTitle: 'Daily Energy (kWh/m²/day)',
+        xTitle: 'Days of Month',
+        mainTitle: 'Monthly Solar Energy'
+      }
+    case 'year':
+      return {
+        unitLabel: ' kWh/m²/day',
+        yTitle: 'Monthly Average (kWh/m²/day)',
+        xTitle: 'Months',
+        mainTitle: 'Yearly Solar Energy Overview'
+      }
+    default:
+      return {
+        unitLabel: ' kWh',
+        yTitle: 'Energy Yield',
+        xTitle: 'Time Period',
+        mainTitle: 'Solar Energy Generation'
+      }
+  }
+})
 
 function onLocationUpdate({ latitude, longitude }) {
   lat.value = latitude
@@ -71,7 +106,6 @@ async function fetchData() {
             to.value.split(':')[0]
         )
         break
-
       case 'month':
         data = await getMonthlyRadiation(
             lat.value,
@@ -80,7 +114,6 @@ async function fetchData() {
             today.getFullYear()
         )
         break
-
       case 'year':
         data = await getYearlyRadiation(lat.value, lon.value)
         break
@@ -105,6 +138,7 @@ async function fetchData() {
   }
 }
 </script>
+
 
 <style scoped>
 .panel-toggle-checkbox {

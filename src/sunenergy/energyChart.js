@@ -18,15 +18,12 @@ export const sampleData = [
 export function prepareChartData(eventCoordinates) {
     const hasData = Array.isArray(eventCoordinates) && eventCoordinates.length > 0;
     const theData = hasData ? eventCoordinates : sampleData;
-
     let minX = Number.MAX_VALUE, maxX = Number.MIN_VALUE, maxY = 0;
-
     for (const point of theData) {
         minX = Math.min(minX, point[0]);
         maxX = Math.max(maxX, point[0]);
         maxY = Math.max(maxY, point[1]);
     }
-
     return { theData, minX, maxX, maxY };
 }
 
@@ -80,14 +77,12 @@ export function initChartBoard(minX, maxX, adjustedMaxY, yStep) {
  */
 export function drawAxesAndGrid(board, minX, maxX, adjustedMaxY, yStep) {
     const xPadding = (maxX - minX) * 0.15;
-
     // Draw horizontal grid lines with dynamic steps
     for (let i = 0; i <= adjustedMaxY; i += yStep) {
         board.create('line', [[minX - xPadding, i], [maxX + xPadding, i]], {
             strokeColor: '#E5E5E5', strokeWidth: 0.5, dash: 1
         });
     }
-
     // Draw axes
     board.create('line', [[minX - xPadding, 0], [maxX + xPadding, 0]], { strokeColor: '#333', strokeWidth: 2 });
     board.create('line', [[minX - xPadding, 0], [minX - xPadding, adjustedMaxY * 1.1]], { strokeColor: '#333', strokeWidth: 2 });
@@ -101,8 +96,12 @@ export function drawAxesAndGrid(board, minX, maxX, adjustedMaxY, yStep) {
  * @param {number} maxX - The maximum X value.
  * @param {number} adjustedMaxY - The adjusted maximum Y value.
  * @param {number} yStep - The step size for the Y-axis.
+ * @param {string} unitLabel - The unit label for Y-axis values (e.g., ' kWh', 'W/m²').
+ * @param {string} yTitle - The title for the Y-axis.
+ * @param {string} xTitle - The title for the X-axis.
+ * @param {string} mainTitle - The main chart title.
  */
-export function drawLabelsAndTitles(board, theData, minX, maxX, adjustedMaxY, yStep) {
+export function drawLabelsAndTitles(board, theData, minX, maxX, adjustedMaxY, yStep, unitLabel, yTitle, xTitle, mainTitle) {
     const xPadding = (maxX - minX) * 0.15;
 
     // X-axis labels from data
@@ -115,21 +114,21 @@ export function drawLabelsAndTitles(board, theData, minX, maxX, adjustedMaxY, yS
     // Y-axis scale with dynamic steps
     for (let i = 0; i <= adjustedMaxY; i += yStep) {
         board.create('point', [minX - xPadding, i], {
-            size: 0, name: i.toFixed(2) + ' kWh',
+            size: 0, name: i.toFixed(2) + unitLabel,
             label: { offset: [-10, 0], fontSize: 10, anchorX: 'right' }
         });
     }
 
     // Axis titles
-    board.create('text', [maxX + xPadding * 0.5, -0.05 * adjustedMaxY, 'Time Period'], {
+    board.create('text', [maxX + xPadding * 0.5, -0.05 * adjustedMaxY, xTitle], {
         fontSize: 14, fontWeight: 'bold', anchorX: 'middle'
     });
-    board.create('text', [minX - xPadding * 1.5, adjustedMaxY * 0.55, 'Energy Yield'], {
+    board.create('text', [minX - xPadding * 1.5, adjustedMaxY * 0.55, yTitle], {
         fontSize: 14, fontWeight: 'bold', anchorX: 'middle', rotate: 90
     });
 
     // Main title
-    board.create('text', [(minX + maxX) / 2, adjustedMaxY * 1.2, 'Solar Energy Generation'], {
+    board.create('text', [(minX + maxX) / 2, adjustedMaxY * 1.2, mainTitle], {
         fontSize: 18, fontWeight: 'bold', anchorX: 'middle'
     });
 }
@@ -143,18 +142,15 @@ export function drawLabelsAndTitles(board, theData, minX, maxX, adjustedMaxY, yS
  */
 export function drawDataBars(board, theData, maxY, adjustedMaxY) {
     const colors = ['#FFE135', '#FFD700', '#FFA500', '#FF8C00', '#FF7F50'];
-
     for (const [x, y] of theData) {
         const colorIndex = Math.floor((y / maxY) * (colors.length - 1));
         const color = colors[colorIndex];
-
         // Create bar
         board.create('polygon', [
             [x - 0.3, 0], [x + 0.3, 0], [x + 0.3, y], [x - 0.3, y]
         ], {
             fillColor: color, strokeColor: '#D2691E', strokeWidth: 1, fillOpacity: 0.8
         });
-
         // Value label above the bar
         board.create('text', [x, y + adjustedMaxY * 0.02, y.toFixed(2)], {
             fontSize: 9, anchorX: 'middle', fontWeight: 'bold'
@@ -166,9 +162,22 @@ export function drawDataBars(board, theData, maxY, adjustedMaxY) {
  * Draws a complete solar energy bar chart using JSXGraph.
  * @param {Array<[number, number, string]>} eventCoordinates - An array of data points to plot.
  * Each point is a tuple: [x-value, y-value, x-label]. If not provided, sample data is used.
+ * @param {Object} labels - Optional labels configuration.
+ * @param {string} labels.unitLabel - Unit label for Y-axis values (default: ' kWh').
+ * @param {string} labels.yTitle - Title for Y-axis (default: 'Energy Yield').
+ * @param {string} labels.xTitle - Title for X-axis (default: 'Time Period').
+ * @param {string} labels.mainTitle - Main chart title (default: 'Solar Energy Generation').
  * @returns {Promise<JXG.Board>} A promise that resolves with the created JSXGraph board instance.
  */
-export async function drawEnergyDiagram(eventCoordinates) {
+export async function drawEnergyDiagram(eventCoordinates, labels = {}) {
+    // Default labels
+    const {
+        unitLabel = ' kWh',
+        yTitle = 'Energy Yield',
+        xTitle = 'Time Period',
+        mainTitle = 'Solar Energy Generation'
+    } = labels;
+
     // 1. Prepare data and calculate bounds
     const { theData, minX, maxX, maxY } = prepareChartData(eventCoordinates);
 
@@ -182,8 +191,8 @@ export async function drawEnergyDiagram(eventCoordinates) {
     // 4. Draw background elements
     drawAxesAndGrid(board, minX, maxX, adjustedMaxY, yStep);
 
-    // 5. Draw text elements
-    drawLabelsAndTitles(board, theData, minX, maxX, adjustedMaxY, yStep);
+    // 5. Draw text elements with custom labels
+    drawLabelsAndTitles(board, theData, minX, maxX, adjustedMaxY, yStep, unitLabel, yTitle, xTitle, mainTitle);
 
     // 6. Draw the data bars
     drawDataBars(board, theData, maxY, adjustedMaxY);

@@ -19,13 +19,17 @@ const props = defineProps({
     type: Array,
     default: () => [],
   },
+  chartLabels: {
+    type: Object,
+    default: () => ({})
+  }
 })
 
 function drawChart(data) {
   if (props.chartType === 'path') {
     drawSunPathChart(data)
   } else if (props.chartType === 'sunenergy') {
-    drawEnergyChart(data)
+    drawEnergyChart(data, props.chartLabels)
   }
 }
 
@@ -34,14 +38,13 @@ onMounted(() => {
 })
 
 watch(
-    () => props.chartData,
-    (newData) => {
+    () => [props.chartData, props.chartLabels],
+    ([newData, newLabels]) => {
       drawChart(newData)
     },
     { deep: true }
 )
 </script>
-
 <style scoped>
 .graph-panel {
   background-color: var(--surface-1);
