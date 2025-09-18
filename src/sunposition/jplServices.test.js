@@ -12,7 +12,6 @@ describe('jplService', () => {
     });
 
 
-    // split a CSV line into the correct fields
     it('parseCoordinate() splits a CSV line into the correct fields', () => {
         const line = '2025-05-12 01:00,0,0,123.456789,45.123456';
         expect(parseCoordinate(line)).toEqual({
