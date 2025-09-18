@@ -1,10 +1,27 @@
 # Sprints
 (umgekehrt chronologisch zu führen)
 
+## KW 35-38
+
+### Aktuellen Stand
+* vue integriert
+* Dokumentation geschrieben
+* Test Coverage erhöht
+* Projekt vorgestellt
+
+### Feedback vom Auftraggeber
+
+### Zielsetzung
+* Projekt abgeschlossen
+
 ## KW 28-35
 
 ### Aktuellen Stand
-(Vom Auftragnehmer auszufüllen)
+* Unit-Tests angepasst und erweitert.
+* drawEnergyChart-Methode aktualisiert.
+* Balkendiagramm in Sun-Energie verbessert.
+* Fetch-Optimierung für Energie-Daten umgesetzt.
+* Hintergrund-Sound standardmäßig deaktiviert.
 
 ### Feedback vom Auftraggeber
 
@@ -16,7 +33,10 @@
 * Das Konzept von auto-Deploy ist auch robust (gut umgesetzt).
 
 ### Zielsetzung
-
+* vue integrieren
+* Dokumentation schreiben
+* Test Coverage erhöhen
+* Code Refactoring
 
 
 ## KW 26-28
