@@ -22,7 +22,7 @@
       <div class="slice" id="slice3">
         <div class="content">
           <h2>Moon Path</h2>
-          <p>Track the moon's path at your location</p>
+          <p>Explore NASA WEB</p>
         </div>
       </div>
     </router-link>
