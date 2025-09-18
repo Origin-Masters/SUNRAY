@@ -101,7 +101,7 @@ async function fetchData() {
         data = await getDailyRadiation(
             lat.value,
             lon.value,
-            today.getMonth() + 1,
+            today.getMonth() ,
             from.value.split(':')[0],
             to.value.split(':')[0]
         )
@@ -110,7 +110,7 @@ async function fetchData() {
         data = await getMonthlyRadiation(
             lat.value,
             lon.value,
-            today.getMonth() + 1,
+            today.getMonth() +1,
             today.getFullYear()
         )
         break
