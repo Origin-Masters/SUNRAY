@@ -39,11 +39,11 @@ describe('GraphPanel.vue', () => {
 
     it('calls drawEnergyChart on mount when chartType is "sunenergy"', () => {
         mount(GraphPanel, {
-            props: { chartType: 'sunenergy', chartData: [1, 2, 3] },
+            props: { chartType: 'sunenergy', chartData: [1, 2, 3], chartOptions: {} },
         })
 
         expect(drawEnergyChart).toHaveBeenCalledTimes(1)
-        expect(drawEnergyChart).toHaveBeenCalledWith([1, 2, 3])
+        expect(drawEnergyChart).toHaveBeenCalledWith([1, 2, 3], {})
     })
 
     it('reacts to chartData changes', async () => {
