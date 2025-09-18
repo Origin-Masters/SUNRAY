@@ -1,4 +1,3 @@
-// tests/useLocation.test.js
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { useLocation } from './useLocation.js'
 import { handleDetectLocation, handleAddressSearch } from './locationService.js'

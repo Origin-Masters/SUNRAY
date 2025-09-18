@@ -2,7 +2,6 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { mount } from '@vue/test-utils'
 import ToastContainer from './ToastContainer.vue'
 
-// Mock the useToasts composable
 const mockRemove = vi.fn()
 vi.mock('../shared/useToasts.js', () => ({
     useToasts: () => ({

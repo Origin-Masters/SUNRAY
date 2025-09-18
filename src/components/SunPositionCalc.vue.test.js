@@ -2,7 +2,6 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { mount } from '@vue/test-utils'
 import SunPositionCalc from './SunPositionCalc.vue'
 
-// Mock dependencies
 const mockParseSunposition = vi.fn()
 const mockConvertCoordination = vi.fn()
 
