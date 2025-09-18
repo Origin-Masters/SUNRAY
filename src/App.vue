@@ -102,7 +102,7 @@ import ToastContainer from "./components/ToastContainer.vue";
   body, html { overflow-y: auto; }
 
   .menu {
-    padding: 15px 20px;
+    padding: 20px 20px;
     top: 0;
     width: 100%;
     border-radius: 0;

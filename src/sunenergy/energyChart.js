@@ -63,7 +63,6 @@ export function initChartBoard(minX, maxX, adjustedMaxY, yStep) {
         gridX: 1,
         gridY: yStep,
         showNavigation: true,
-        showCopyright: false
     });
 }
 
@@ -80,12 +79,12 @@ export function drawAxesAndGrid(board, minX, maxX, adjustedMaxY, yStep) {
     // Draw horizontal grid lines with dynamic steps
     for (let i = 0; i <= adjustedMaxY; i += yStep) {
         board.create('line', [[minX - xPadding, i], [maxX + xPadding, i]], {
-            strokeColor: '#E5E5E5', strokeWidth: 0.5, dash: 1
+            strokeColor: '#E5E5E5', strokeWidth: 0.5, dash: 1, fixed: true
         });
     }
     // Draw axes
-    board.create('line', [[minX - xPadding, 0], [maxX + xPadding, 0]], { strokeColor: '#333', strokeWidth: 2 });
-    board.create('line', [[minX - xPadding, 0], [minX - xPadding, adjustedMaxY * 1.1]], { strokeColor: '#333', strokeWidth: 2 });
+    board.create('line', [[minX - xPadding, 0], [maxX + xPadding, 0]], { strokeColor: '#333', strokeWidth: 2, fixed: true });
+    board.create('line', [[minX - xPadding, 0], [minX - xPadding, adjustedMaxY * 1.1]], { strokeColor: '#333', strokeWidth: 2, fixed: true });
 }
 
 /**
@@ -107,7 +106,7 @@ export function drawLabelsAndTitles(board, theData, minX, maxX, adjustedMaxY, yS
     // X-axis labels from data
     for (const [x, , label] of theData) {
         board.create('text', [x, -0.08 * adjustedMaxY, label], {
-            fontSize: 10, anchorX: 'middle', color: '#333', fontWeight: 'bold'
+            fontSize: 10, anchorX: 'middle', color: '#333', fontWeight: 'bold', fixed: true
         });
     }
 
@@ -115,23 +114,26 @@ export function drawLabelsAndTitles(board, theData, minX, maxX, adjustedMaxY, yS
     for (let i = 0; i <= adjustedMaxY; i += yStep) {
         board.create('point', [minX - xPadding, i], {
             size: 0, name: i.toFixed(2) + unitLabel,
-            label: { offset: [-10, 0], fontSize: 10, anchorX: 'right' }
+            label: { offset: [-10, 0], fontSize: 10, anchorX: 'right' },
+            fixed: true
         });
     }
 
     // Axis titles
     board.create('text', [maxX + xPadding * 0.5, -0.05 * adjustedMaxY, xTitle], {
-        fontSize: 14, fontWeight: 'bold', anchorX: 'middle'
+        fontSize: 14, fontWeight: 'bold', anchorX: 'middle', fixed: true
     });
     board.create('text', [minX - xPadding * 1.5, adjustedMaxY * 0.55, yTitle], {
-        fontSize: 14, fontWeight: 'bold', anchorX: 'middle', rotate: 90
+        fontSize: 14, fontWeight: 'bold', anchorX: 'middle', rotate: 90, fixed: true
     });
 
     // Main title
     board.create('text', [(minX + maxX) / 2, adjustedMaxY * 1.2, mainTitle], {
-        fontSize: 18, fontWeight: 'bold', anchorX: 'middle'
+        fontSize: 18, fontWeight: 'bold', anchorX: 'middle', fixed: true
     });
 }
+
+// In src/sunenergy/energyChart.js
 
 /**
  * Draws the data bars on the chart.
@@ -149,14 +151,19 @@ export function drawDataBars(board, theData, maxY, adjustedMaxY) {
         board.create('polygon', [
             [x - 0.3, 0], [x + 0.3, 0], [x + 0.3, y], [x - 0.3, y]
         ], {
-            fillColor: color, strokeColor: '#D2691E', strokeWidth: 1, fillOpacity: 0.8
+            fillColor: color,
+            strokeColor: '#D2691E',
+            strokeWidth: 1,
+            fillOpacity: 0.8,
+            fixed: true
         });
         // Value label above the bar
         board.create('text', [x, y + adjustedMaxY * 0.02, y.toFixed(2)], {
-            fontSize: 9, anchorX: 'middle', fontWeight: 'bold'
+            fontSize: 9, anchorX: 'middle', fontWeight: 'bold', fixed: true
         });
     }
 }
+
 
 /**
  * Draws a complete solar energy bar chart using JSXGraph.
