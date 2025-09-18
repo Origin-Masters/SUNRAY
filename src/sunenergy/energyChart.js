@@ -63,6 +63,7 @@ export function initChartBoard(minX, maxX, adjustedMaxY, yStep) {
         gridX: 1,
         gridY: yStep,
         showNavigation: true,
+        fixed: true
     });
 }
 
@@ -133,7 +134,6 @@ export function drawLabelsAndTitles(board, theData, minX, maxX, adjustedMaxY, yS
     });
 }
 
-// In src/sunenergy/energyChart.js
 
 /**
  * Draws the data bars on the chart.
