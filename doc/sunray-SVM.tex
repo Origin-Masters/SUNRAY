@@ -86,7 +86,7 @@
 \section*{Abstract}
 Sunray ist ein webbasiertes und Benutzerintuitives Projekt, welches Interessierten ermöglicht die Sonnenbahn sowie die Sonnenstrahlungsenergie abhängig 
 von an einem bestimmten Ort zu visualisieren. Es lässt sich hierbei ein Benutzerdefinierters Zeitintervall auswählen.
-Die dafür benötigten Daten werden von der \textit{NASA Jet Propulsion Lab} API und der \textit{PVGIS} API bereitgestellt. \newline
+Die dafür benötigten Daten werden von der \textit{NASA POWER} API und der \textit{PVGIS} API bereitgestellt. \newline
 Die Visualisierung wird durch die Open Source Library \textit{JSXGraph} \cite{jsxGraph} realisiert.
 Das Projekt wird mittels eines Automatischen Deployments unter \newline \textit{\url{https://markov.htwsaar.de/sunray/}} ausgeliefert, und ist Browserunabhängig. 
 
@@ -107,7 +107,7 @@ Das Projekt ist für alle Nutzer*innen gedacht, welche sich praktisch mit der As
 Durch die Nutzung von Open-Source Libraries und einer nutzerfreundlichen Oberfläche ist der benötigte Overhead gering, und 
 die Antworten präzise und schnell.
 Die Kernidee ist eine leichtgewichtige, benutzerfreundliche Darstellung ohne lokale Installation.
-Die Sonnenposition wird berechnet und für die 2D-Darstellung auf eine Ebene projiziert.
+Die Sonnenposition wird berechnet und für die 2D-Darstellung auf eine Ebene projiziert (\textit{JSXGraph}).
 
 \subsection{Grundlagen und Begriffe}
 Die einzelnen Fachbegriffe aus der Himmelsmechanik können am Anfang schwer verständlich wirken, lassen sich 
@@ -186,7 +186,7 @@ zugrunde liegenden Architektur der Anwendung.
 Es soll ein eine webbasierte, benutzerfreundliche Anwendung ohne eine vorher benötigte 
 lokale Installation entwickelt werden. \newline
 Die für das Programm benötigten Daten sollen per \textit{API} Anfragen gesammelt, sowie 
-durch ausschließlich \textit{Open-Source} Bibliotheken (\textit{NASA JPL API, JSXGraph}, etc.) verarbeitet und dargestellt werden.
+durch ausschließlich \textit{Open-Source} Bibliotheken (\textit{NASA POWER, PVGIS, JSXGraph}, etc.) verarbeitet und dargestellt werden.
 
 \subsection{Nicht-funktionale Anforderungen}
 Nicht-funktionale Anforderungen beziehen sich auf Erwartungen welche keine direkten
@@ -276,8 +276,8 @@ benutzt werden, aus welchen Quellen diese stammen, sowie welche Ergebnisse Sie l
 \paragraph{Warum zwei APIs (Auflösung \& Latenz) :} \ \\
 \textit{\textbf{PVGIS}} liefert stündlich aufgelöste Globalstrahlung 
 als modell-/satellitengestützte Werte (keine lokalen Messungen) für Tagesverläufe.
-\textbf{NASA POWER} stellt tägliche/monatliche Mittel bereit, wodurch Monats-/Jahresübersichten
-ohne lange Daily Lade Requests möglich sind.
+\textbf{NASA POWER} stellt tägliche/monatliche Mittel bereit, wodurch Monats- und Jahresübersichten
+ohne lange \textit{Daily} Lade Requests möglich sind.
 
 \paragraph{NASA Power Parameter:} \ \\
   Um Messwerte zu erhalten benutzen wir den Parameter \texttt{ALLSKY\_SFC\_SW\_DWN} unter realen
