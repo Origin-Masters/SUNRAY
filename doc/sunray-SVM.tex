@@ -315,6 +315,10 @@ ohne lange \textit{Daily} Lade Requests möglich sind.
   Endpoint \texttt{temporal/climatology/point}. \\
   Parameter \texttt{ALLSKY\_SFC\_SW\_DWN}.\\
 
+  Hierbei bekommen wir keine Daten für ein bestimmtes Jahr, sondern
+  Langzeit-Durchschnittswerte, welche auf den Jahren 1983 bis 2005 basieren.
+
+
   Das Ergebnis sieht wie folgt aus :
   \[
     \mathcal{Y} = \{ (m, E_{ \text{month}}(m)) \mid m=1, \ldots ,12\}
@@ -327,6 +331,9 @@ ohne lange \textit{Daily} Lade Requests möglich sind.
   Format : CSV. \\
   Einheit: \si[per-mode=reciprocal]{\watt\per\square\meter}.\\
   Endpoint : \texttt{DRcalc} : lokale Zeit, stündliche Globalstrahlung. \\
+
+  Hierbei bekommen wir die Werte für den gewählten Monat sowie die 
+  spezifizierten Stunden des Tages.
 
   Das Ergebnis sieht wie folgt aus :
   \[
