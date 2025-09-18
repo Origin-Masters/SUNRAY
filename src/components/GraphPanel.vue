@@ -93,6 +93,7 @@ watch(
     border-radius: 0;
     border: none;
     padding: var(--main-padding);
+    padding-bottom: 60px; /* 45px für das Panel + 15px Puffer */
     box-shadow: none;
     background: transparent;
   }

@@ -33,7 +33,7 @@ import ToastContainer from "./components/ToastContainer.vue";
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 15px 24px;
+  padding: 15px 20px;
   background-color: var(--surface-1);
   backdrop-filter: var(--backdrop-blur);
   -webkit-backdrop-filter: var(--backdrop-blur);

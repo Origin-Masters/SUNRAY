@@ -56,7 +56,7 @@
     padding: 0;
     gap: 0;
     overflow-y: hidden;
-    transform: translateY(calc(100% - 75px));
+    transform: translateY(calc(100% - 45px));
     transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
