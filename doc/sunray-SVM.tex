@@ -271,9 +271,18 @@ Die Sonnenenergie wird mit verschiednen \textit{\textbf{API}}'s abgefragt. Für 
   \item In Paare \((\text{Index},\,\text{Wert})\) abbilden, ggf. gruppieren/mitteln.
 \end{enumerate}
 
-\paragraph{Verarbeitung in jeder Funktion:}  
+\paragraph{Verarbeitung in jeder Funktion:}  \ \\
 Hier wird dem Leser visualisiert welche Funktionen bei den Abfragen der Sonnenenergie
 benutzt werden, aus welchen Quellen diese stammen, sowie welche Ergebnisse Sie liefern.
+
+\paragraph{NASA Power Parameter:} \ \\
+  Um Messwerte zu erhalten benutzen wir den Parameter \texttt{ALLSKY\_SFC\_SW\_DWN} unter realen
+  Bewölkungsbedingungen (kein wolkenfreier Idealwert) auf einer horizontalen Fläche an der Oberfläche.
+  Es handelt sich um die tatsächlich ankommende, kurzwellige Sonnenstrahlung, welche von oben nach
+  unten auf die Erdoberfläche trifft. Es handelt sich hierbei \emph{nicht} um die absorbierte Energie.
+  Wir betrachten hierbei die Summe aus einer direkter Strahlung (Sonnenstrahlen, die ohne Streuung am Boden
+  ankommen) sowie diffuser Strahlung (gestreute Strahlung durch Wolken/Atmosphäre).
+
 
 \begin{description}
   \item[\texttt{getMonthlyRadiation(lat,lon,month,year)}] \ \\
@@ -290,6 +299,8 @@ benutzt werden, aus welchen Quellen diese stammen, sowie welche Ergebnisse Sie l
       \item kurzwelliger solarer Bereich
       \item nach unten gerichtet
     \end{itemize}
+
+  
 
     Das Ergebnis nach dem Filtern sieht wie folgt aus: 
       % Das ist die Menge der Werte Paare
@@ -400,7 +411,7 @@ Der Ablauf lässt sich in vier Schritte gliedern:
    Innerhalb von \texttt{sunposition/jpl.js} werden die Felder via \\
    \verb|parseSunposition({azi, alt})| geliefert. 
 
-  \item \textbf{Berechnung - vgl. Formeln \ref{eq:degToRad} - \ref{eq:yCoordinate}} \ \\
+  \item \textbf{Berechnung (vgl. Formeln \ref{eq:degToRad} - \ref{eq:yCoordinate})} \ \\
     \verb|toRad(deg)| rechnet Werte in Bogenmaß um :
 
     Der Azimut wird für das später zu visualisierende 2D Koordinatensystem gedreht :

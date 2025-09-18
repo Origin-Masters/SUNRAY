@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.24 (MiKTeX 22.1) (preloaded format=pdflatex 2024.12.11)  18 SEP 2025 13:09
+This is pdfTeX, Version 3.141592653-2.6-1.40.24 (MiKTeX 22.1) (preloaded format=pdflatex 2024.12.11)  18 SEP 2025 14:57
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -664,12 +664,12 @@ Package siunitx Info: Option "per-mode = reciprocal" has been deprecated in
 (siunitx)             Use "per-mode = power" as a replacement.
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 303--310
+Underfull \hbox (badness 10000) in paragraph at lines 314--321
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 317--323
+Underfull \hbox (badness 10000) in paragraph at lines 328--334
 
  []
 
@@ -679,32 +679,32 @@ Underfull \hbox (badness 10000) in paragraph at lines 317--323
 
 [6]
 LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <14.4> not available
-(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 389.
+(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 400.
 
 
 [7]
 
 [8]
-<./graphics/sunray-home.png, id=235, 1453.43pt x 825.0825pt>
+<./graphics/sunray-home.png, id=233, 1453.43pt x 825.0825pt>
 File: ./graphics/sunray-home.png Graphic file (type png)
 <use ./graphics/sunray-home.png>
-Package pdftex.def Info: ./graphics/sunray-home.png  used on input line 481.
+Package pdftex.def Info: ./graphics/sunray-home.png  used on input line 492.
 (pdftex.def)             Requested size: 341.43437pt x 193.81888pt.
-<./graphics/sunPath-karachi.png, id=236, 1150.2975pt x 796.9775pt>
+<./graphics/sunPath-karachi.png, id=234, 1150.2975pt x 796.9775pt>
 File: ./graphics/sunPath-karachi.png Graphic file (type png)
 <use ./graphics/sunPath-karachi.png>
-Package pdftex.def Info: ./graphics/sunPath-karachi.png  used on input line 488.
+Package pdftex.def Info: ./graphics/sunPath-karachi.png  used on input line 499.
 (pdftex.def)             Requested size: 341.43437pt x 236.55347pt.
-<./graphics/sunEnergy-karachi.png, id=237, 1145.27875pt x 800.9925pt>
+<./graphics/sunEnergy-karachi.png, id=235, 1145.27875pt x 800.9925pt>
 File: ./graphics/sunEnergy-karachi.png Graphic file (type png)
 <use ./graphics/sunEnergy-karachi.png>
-Package pdftex.def Info: ./graphics/sunEnergy-karachi.png  used on input line 495.
+Package pdftex.def Info: ./graphics/sunEnergy-karachi.png  used on input line 506.
 (pdftex.def)             Requested size: 341.43437pt x 238.79628pt.
 
 
-[9 <./graphics/sunray-home.png> <./graphics/sunPath-karachi.png>]
+[9 <./graphics/sunray-home.png>]
 
-[10 <./graphics/sunEnergy-karachi.png>]
+[10 <./graphics/sunPath-karachi.png> <./graphics/sunEnergy-karachi.png>]
 
 [11
 
@@ -742,17 +742,17 @@ Package rerunfilecheck Info: File `sunray-SVM.out' has not changed.
 (rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
  ) 
 Here is how much of TeX's memory you used:
- 21943 strings out of 473682
- 443954 string characters out of 5707353
+ 21945 strings out of 473682
+ 443978 string characters out of 5707353
  948107 words of memory out of 5000000
  44662 multiletter control sequences out of 15000+600000
  576063 words of font info for 74 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  108i,10n,107p,10982b,1257s stack positions out of 10000i,1000n,20000p,200000b,200000s
  </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecsx2488.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ectt1440.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecbx1200.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecrm0800.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/tcrm1200.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecbi1200.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecti1095.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecrm1095.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecsx1440.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ectt1200.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecsx1200.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecit1200.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecti1200.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecrm1200.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecsx1728.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecrm1728.pk> </Users/michalroziel/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecbx1728.pk></Users/michalroziel/Library/Application Support/MiKTeX/texmfs/install/fonts/type1/public/amsfonts/cm/cmex10.pfb></Users/michalroziel/Library/Application Support/MiKTeX/texmfs/install/fonts/type1/public/amsfonts/cm/cmmi12.pfb></Users/michalroziel/Library/Application Support/MiKTeX/texmfs/install/fonts/type1/public/amsfonts/cm/cmmi8.pfb></Users/michalroziel/Library/Application Support/MiKTeX/texmfs/install/fonts/type1/public/amsfonts/cm/cmr12.pfb></Users/michalroziel/Library/Application Support/MiKTeX/texmfs/install/fonts/type1/public/amsfonts/cm/cmr8.pfb></Users/michalroziel/Library/Application Support/MiKTeX/texmfs/install/fonts/type1/public/amsfonts/cm/cmsy10.pfb></Users/michalroziel/Library/Application Support/MiKTeX/texmfs/install/fonts/type1/public/amsfonts/cm/cmsy8.pfb>
-Output written on sunray-SVM.pdf (18 pages, 8055873 bytes).
+Output written on sunray-SVM.pdf (18 pages, 8057581 bytes).
 PDF statistics:
- 1055 PDF objects out of 1200 (max. 8388607)
- 109 named destinations out of 1000 (max. 500000)
+ 1059 PDF objects out of 1200 (max. 8388607)
+ 111 named destinations out of 1000 (max. 500000)
  415 words of extra memory for PDF output out of 10000 (max. 10000000)
 
