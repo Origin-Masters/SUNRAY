@@ -7,6 +7,7 @@ const routes = [
     { path: '/', name: 'Home', component: Home },
     { path: '/sunpath', name: 'SunPath', component: SunPath },
     { path: '/sunenergy', name: 'SunEnergy', component: SunEnergy},
+    {path: '/nasa', name: 'NasaRedirect', beforeEnter() {window.location.href = 'https://eyes.nasa.gov/apps/solar-system/#/home'},},
     { path: '/:pathMatch(.*)*', redirect: '/' }, // catch-all redirect to home
 ]
 

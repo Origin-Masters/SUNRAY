@@ -1,42 +1,45 @@
 <template>
   <main class="search-container">
-    <router-link to="/sunenergy" class="slice-link">
-      <div class="slice" id="slice1">
-        <div class="content">
-          <h2>Solar Energy</h2>
-          <p>Discover the potential of solar energy.</p>
-        </div>
-      </div>
-    </router-link>
-
-    <router-link to="/sunpath" class="slice-link">
-      <div class="slice" id="slice2">
-        <div class="content">
-          <h2>Sun Path</h2>
-          <p>Track the sun's path at your location.</p>
-        </div>
-      </div>
-    </router-link>
-
-    <router-link to="/moonpath" class="slice-link">
-      <div class="slice" id="slice3">
-        <div class="content">
-          <h2>Moon Path</h2>
-          <p>Explore NASA WEB</p>
-        </div>
-      </div>
-    </router-link>
+    <SliceComponent
+        v-for="slice in slices"
+        :key="slice.id"
+        :route="slice.route"
+        :title="slice.title"
+        :description="slice.description"
+        :background-image="slice.backgroundImage"
+    />
   </main>
 </template>
 
 <script setup>
+import SliceComponent from '../components/SliceComponent.vue'
+
+const slices = [
+  {
+    id: 1,
+    route: '/sunenergy',
+    title: 'Solar Energy',
+    description: 'Discover the potential of solar energy.',
+    backgroundImage: new URL('../assets/images/Sonnenenergie.jpg', import.meta.url).href
+  },
+  {
+    id: 2,
+    route: '/sunpath',
+    title: 'Sun Path',
+    description: 'Track the sun\'s path at your location.',
+    backgroundImage: new URL('../assets/images/solarpath.jpg', import.meta.url).href
+  },
+  {
+    id: 3,
+    route: '/nasa',
+    title: 'Gateway to outer space',
+    description: 'Step through to NASA\'s portal and explore the Solar System in detail.',
+    backgroundImage: new URL('../assets/images/nasa.jpg', import.meta.url).href
+  }
+]
 </script>
 
 <style scoped>
-/* ==========================================================================
-   Slice Section (Search Container & Slices)
-   ========================================================================== */
-
 .search-container {
   display: flex;
   height: 100vh;
@@ -45,140 +48,81 @@
   box-sizing: border-box;
 }
 
-.slice-link {
-  flex: 1;
-  text-decoration: none;
-  color: inherit;
-  display: flex;
-  margin: 0 5px;
-  border-radius: var(--border-radius);
-  overflow: hidden;
-  transition: flex var(--transition-slow);
+/* Hover Effects - Diese müssen in der Parent-Komponente bleiben */
+.search-container:hover :deep(.slice-link:not(:hover)) {
+  flex: 0.5;
 }
 
-.slice {
-  width: 100%;
-  height: 100%;
-  background-size: cover;
-  background-position: center;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  box-shadow: 0 4px 20px var(--shadow-color);
-  transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+.search-container:hover :deep(.slice-link:not(:hover) .slice::before) {
+  background-color: var(--slice-overlay-inactive-color);
 }
 
-#slice1 { background-image: url('../assets/images/Sonnenenergie.jpg'); }
-#slice2 { background-image: url('../assets/images/solarpath.jpg'); }
-#slice3 { background-image: url('../assets/images/moonPath.jpg'); }
-
-.slice::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 40%);
-  transition: background-color var(--transition-slow);
-  z-index: 1;
+.search-container:hover :deep(.slice-link:not(:hover) .content) {
+  transform: scale(0.9);
+  opacity: 0.7;
 }
 
-.slice .content {
-  position: relative;
-  z-index: 2;
-  padding: 20px;
-  transition: transform var(--transition-slow), opacity var(--transition-slow);
-  width: 100%;
+.search-container :deep(.slice-link:hover) {
+  flex: 3;
 }
 
-.slice .content h2 {
-  font-size: 2.5em;
-  margin-bottom: 5px;
-  text-shadow: 0 2px 10px rgba(0,0,0,0.8);
-  font-weight: 700;
-  color: var(--text-primary);
-  transition: color 0.5s ease-in-out 0.2s;
+.search-container :deep(.slice-link:hover .slice) {
+  box-shadow: 0 0 30px var(--accent-primary-glow);
 }
 
-.slice .content p {
-  font-size: 1.1em;
-  text-shadow: 0 1px 8px rgba(0,0,0,0.7);
-  font-weight: 400;
-  opacity: 0;
-  transform: translateY(20px);
-  color: var(--text-primary);
-  transition: opacity 0.4s ease 0.2s, transform 0.4s ease 0.2s, color 0.4s ease 0.2s;
+.search-container :deep(.slice-link:hover .slice::before) {
+  background-color: var(--slice-overlay-hover-color);
 }
 
-/* Hover Effects */
-.search-container:hover .slice-link:not(:hover) { flex: 0.5; }
-.search-container:hover .slice-link:not(:hover) .slice::before { background-color: var(--slice-overlay-inactive-color); }
-.search-container:hover .slice-link:not(:hover) .content { transform: scale(0.9); opacity: 0.7; }
+.search-container :deep(.slice-link:hover .content) {
+  transform: scale(1.05);
+}
 
-.slice-link:hover { flex: 3; }
-.slice-link:hover .slice { box-shadow: 0 0 30px var(--accent-primary-glow); }
-.slice-link:hover .slice::before { background-color: var(--slice-overlay-hover-color); }
-.slice-link:hover .content { transform: scale(1.05); }
-.slice-link:hover .content h2 { color: var(--text-accent); }
-.slice-link:hover .content p {
+.search-container :deep(.slice-link:hover .content h2) {
+  color: var(--text-accent);
+}
+
+.search-container :deep(.slice-link:hover .content p) {
   opacity: 1;
   transform: translateY(0);
   color: var(--text-light);
 }
 
-/* ==========================================================================
-   Responsive Adjustments for Slices
-   ========================================================================== */
+/* Responsive Adjustments */
 @media (max-width: 768px) {
   .search-container {
     flex-direction: column;
     height: auto;
     padding: 80px 10px 10px;
   }
-  .slice-link {
-    flex: none;
-    width: 100%;
-    height: 30vh;
-    margin: 8px 0;
-    transition: none;
-  }
-  .slice .content p {
-    opacity: 1;
-    transform: translateY(0);
-    transition: none;
-  }
-  .slice .content h2 { font-size: 2em; }
-  .slice .content p { font-size: 1em; }
 
-  .search-container:hover .slice-link:not(:hover),
-  .slice-link:hover {
+  .search-container:hover :deep(.slice-link:not(:hover)),
+  .search-container :deep(.slice-link:hover) {
     flex: none;
   }
-  .search-container:hover .slice-link:not(:hover) .content,
-  .slice-link:hover .content {
+
+  .search-container:hover :deep(.slice-link:not(:hover) .content),
+  .search-container :deep(.slice-link:hover .content) {
     transform: none;
     opacity: 1;
   }
-  .slice-link:hover .slice {
+
+  .search-container :deep(.slice-link:hover .slice) {
     box-shadow: 0 4px 20px var(--shadow-color);
   }
-  .slice-link:hover .slice::before {
+
+  .search-container :deep(.slice-link:hover .slice::before) {
     background-color: transparent;
   }
-  .slice-link:hover .content p {
+
+  .search-container :deep(.slice-link:hover .content p) {
     opacity: 1;
     transform: none;
     color: var(--text-primary);
   }
-  .slice-link:hover .content h2 {
+
+  .search-container :deep(.slice-link:hover .content h2) {
     color: var(--text-primary);
   }
 }
-
-@media (max-width: 480px) {
-  .slice-link { height: 25vh; }
-  .slice .content h2 { font-size: 1.6em; }
-  .slice .content p { font-size: 0.9em; }
-}
-
 </style>

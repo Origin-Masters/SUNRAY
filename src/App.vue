@@ -12,7 +12,7 @@
         <li><router-link to="/">Home</router-link></li>
         <li><router-link to="/sunpath">Sun Path</router-link></li>
         <li><router-link to="/sunenergy">Sun Energy</router-link></li>
-        <li><router-link to="/">Explore NASA WEB</router-link></li>
+        <li><router-link to="/nasa">Nasa Portal</router-link></li>
       </ul>
     </nav>
 
