@@ -105,27 +105,41 @@ function drawAxesAndGrid(board, minX, maxX, adjustedMaxY, yStep) {
 function drawLabelsAndTitles(board, theData, minX, maxX, adjustedMaxY, yStep) {
     const xPadding = (maxX - minX) * 0.15;
 
+// Problem : MONTHLY && YEARLY give us values in : kW * h * m^(-2) * d^(-1).
+// And Daily gives us values in :  * m^(-2)
+
+    const maxVal   = Math.max(...theData.map(p => p[1] || 0));
+    const isHourly = maxVal > 20; // TODO: QUICK FIX !!   big => W/m², small => kWh/m²/day
+    const unitLabel = isHourly ? 'W/m²' : 'kWh/m²/day';
+    const yTitle    = isHourly ? 'Irradiance (W/m²)' : 'Energy (kWh/m²/day)';
+
+
     // X-axis labels from data
     for (const [x, , label] of theData) {
         board.create('text', [x, -0.08 * adjustedMaxY, label], {
-            fontSize: 10, anchorX: 'middle', color: '#333', fontWeight: 'bold'
+            fontSize: 10,
+            anchorX: 'middle',
+            color: '#333',
+            fontWeight: 'bold'
         });
     }
 
     // Y-axis scale with dynamic steps
     for (let i = 0; i <= adjustedMaxY; i += yStep) {
         board.create('point', [minX - xPadding, i], {
-            size: 0, name: i.toFixed(2) + ' kWh',
+            size: 0, name: i.toFixed(2) + ' ' + unitLabel,
             label: { offset: [-10, 0], fontSize: 10, anchorX: 'right' }
         });
     }
 
     // Axis titles
     board.create('text', [maxX + xPadding * 0.5, -0.05 * adjustedMaxY, 'Time Period'], {
-        fontSize: 14, fontWeight: 'bold', anchorX: 'middle'
+        fontSize: 14, fontWeight: 'bold',
+        anchorX: 'middle'
     });
-    board.create('text', [minX - xPadding * 1.5, adjustedMaxY * 0.55, 'Energy Yield'], {
-        fontSize: 14, fontWeight: 'bold', anchorX: 'middle', rotate: 90
+    board.create('text', [minX - xPadding * 0.8, adjustedMaxY * 0.55, yTitle], {
+        fontSize: 14, fontWeight: 'bold',
+        anchorX: 'middle', rotate: 90
     });
 
     // Main title

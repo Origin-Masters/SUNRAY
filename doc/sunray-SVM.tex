@@ -330,22 +330,7 @@ benutzt werden, aus welchen Quellen diese stammen, sowie welche Ergebnisse Sie l
   G(h)\text{: Globalstrahlung (CSV, Spalte 2) }.
   \]
 
-\item[\texttt{getHourlyRadiation(lon,lat,date,h\_start,h\_end)}] \ \\
-  Quelle: \textbf{PVGIS} \texttt{seriescalc}.\\
-  Zeitraum: spezifisches Datum, Stunden \(h\in[h_{\min},h_{\max}]\). \\
-  Format: CSV \\
-  Einheit: \si[per-mode=reciprocal]{\watt\per\square\meter}.\\
-  Endpoint: \texttt{seriescalc} : Mittelwert je Stunde aus mehreren Messpunkten \(G(i)\)
-  
-\noindent$G(i)$ = Globalstrahlung („Global irradiance on a fixed plane“). \\
-$N_h$ = Anzahl der Einträge pro Stunde $h$
-
-\begin{align}
-\overline G(h) &:= \frac{1}{N_h}\sum_{i\in h} G(i), \, somit \; gilt :\\
-\mathcal H &= \bigl[(h_{\min},\,\overline G(h_{\min})),\;\ldots,\;(h_{\max},\,\overline G(h_{\max}))\bigr].
-\end{align}
-
-
+% CUT get HOURLY RADIATION
 
 \end{description}
 
