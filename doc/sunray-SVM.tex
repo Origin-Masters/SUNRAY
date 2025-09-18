@@ -86,7 +86,7 @@
 \section*{Abstract}
 Sunray ist ein webbasiertes und Benutzerintuitives Projekt, welches Interessierten ermöglicht die Sonnenbahn sowie die Sonnenstrahlungsenergie abhängig 
 von an einem bestimmten Ort zu visualisieren. Es lässt sich hierbei ein Benutzerdefinierters Zeitintervall auswählen.
-Die dafür benötigten Daten werden von der \textit{NASA Jet Propulsion Lab} API bereitgestellt. \newline
+Die dafür benötigten Daten werden von der \textit{NASA Jet Propulsion Lab} API und der \textit{PVGIS} API bereitgestellt. \newline
 Die Visualisierung wird durch die Open Source Library \textit{JSXGraph} \cite{jsxGraph} realisiert.
 Das Projekt wird mittels eines Automatischen Deployments unter \newline \textit{\url{https://markov.htwsaar.de/sunray/}} ausgeliefert, und ist Browserunabhängig. 
 
@@ -104,12 +104,10 @@ Das Projekt wird mittels eines Automatischen Deployments unter \newline \textit{
 % Hier beginnt das erste Kapitel
 \section{Einleitung}
 Das Projekt ist für alle Nutzer*innen gedacht, welche sich praktisch mit der Astronomie unserer Sonne auseinander setzen möchten.
-Oftmals ist der Zugang zu der Benutzer-relativen Position der Sonne sowie zu Informationen über der von Ihr ausgestrahlten Energie
-erst nach der Überwindung einer Paywall innerhalb von Astronomie-Software möglich, dies grenzt das Projekt \textit{SUNRAY} ab.
 Durch die Nutzung von Open-Source Libraries und einer nutzerfreundlichen Oberfläche ist der benötigte Overhead gering, und 
 die Antworten präzise und schnell.
-
-
+Die Kernidee ist eine leichtgewichtige, benutzerfreundliche Darstellung ohne lokale Installation.
+Die Sonnenposition wird berechnet und für die 2D-Darstellung auf eine Ebene projiziert.
 
 \subsection{Grundlagen und Begriffe}
 Die einzelnen Fachbegriffe aus der Himmelsmechanik können am Anfang schwer verständlich wirken, lassen sich 
@@ -165,7 +163,7 @@ Der \textit{Zenitwinkel} wird mit \textit{\textbf{z}} notiert und beschreibt den
 
 \section{Anforderungen und Ziele}
 Hier möchten wir die an unsere Webanwendung gestellten Anforderungen auflisten.
-Diese lassen sich in funktionale, technische, sowie qualitative einordnen.
+Diese lassen sich in funktionale, technische, sowie nicht-funktionale einordnen.
 
 \subsection{Funktionale Anforderungen}
 Funktionale Anforderungen beziehen sich auf praktische Erwartungen, welche unser
@@ -190,8 +188,8 @@ lokale Installation entwickelt werden. \newline
 Die für das Programm benötigten Daten sollen per \textit{API} Anfragen gesammelt, sowie 
 durch ausschließlich \textit{Open-Source} Bibliotheken (\textit{NASA JPL API, JSXGraph}, etc.) verarbeitet und dargestellt werden.
 
-\subsection{Qualitative Anforderungen}
-Qualitative, oder auch bekannt als nicht-funktionale Anforderungen beziehen sich auf Erwartungen welche keine direkten
+\subsection{Nicht-funktionale Anforderungen}
+Nicht-funktionale Anforderungen beziehen sich auf Erwartungen welche keine direkten
 Auswirkungen auf die praktische Nutzung der Anwendung haben.    
 Dies beinhaltet etwa die Dokumentation der Software (wie diese), aber auch Aspekte wie ein
 automatisiertes Deployment und einen Wartbaren, modularen Aufbau des Projekts.
@@ -275,6 +273,12 @@ Die Sonnenenergie wird mit verschiednen \textit{\textbf{API}}'s abgefragt. Für 
 Hier wird dem Leser visualisiert welche Funktionen bei den Abfragen der Sonnenenergie
 benutzt werden, aus welchen Quellen diese stammen, sowie welche Ergebnisse Sie liefern.
 
+\paragraph{Warum zwei APIs (Auflösung \& Latenz) :} \ \\
+\textit{\textbf{PVGIS}} liefert stündlich aufgelöste Globalstrahlung 
+als modell-/satellitengestützte Werte (keine lokalen Messungen) für Tagesverläufe.
+\textbf{NASA POWER} stellt tägliche/monatliche Mittel bereit, wodurch Monats-/Jahresübersichten
+ohne lange Daily Lade Requests möglich sind.
+
 \paragraph{NASA Power Parameter:} \ \\
   Um Messwerte zu erhalten benutzen wir den Parameter \texttt{ALLSKY\_SFC\_SW\_DWN} unter realen
   Bewölkungsbedingungen (kein wolkenfreier Idealwert) auf einer horizontalen Fläche an der Oberfläche.
@@ -282,6 +286,7 @@ benutzt werden, aus welchen Quellen diese stammen, sowie welche Ergebnisse Sie l
   unten auf die Erdoberfläche trifft. Es handelt sich hierbei \emph{nicht} um die absorbierte Energie.
   Wir betrachten hierbei die Summe aus einer direkter Strahlung (Sonnenstrahlen, die ohne Streuung am Boden
   ankommen) sowie diffuser Strahlung (gestreute Strahlung durch Wolken/Atmosphäre).
+  Die verarbeiteten Daten sind satellitengestützt und keine lokalen Sensormessungen. 
 
 
 \begin{description}
@@ -292,15 +297,6 @@ benutzt werden, aus welchen Quellen diese stammen, sowie welche Ergebnisse Sie l
     Einheit: \si[per-mode=reciprocal]{\kilo\watt\hour\per\square\metre\per\day}. \\
     Endpoint: \texttt{temporal/daily/point}. \\
     Parameter: ``\texttt{ALLSKY\_SFC\_SW\_DWN}'' :
-
-    \begin{itemize}
-      \item Mit Bewölkung
-      \item an der Oberfläche
-      \item kurzwelliger solarer Bereich
-      \item nach unten gerichtet
-    \end{itemize}
-
-  
 
     Das Ergebnis nach dem Filtern sieht wie folgt aus: 
       % Das ist die Menge der Werte Paare
