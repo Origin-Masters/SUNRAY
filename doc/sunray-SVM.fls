@@ -279,13 +279,13 @@ INPUT /Users/michalroziel/Library/Application Support/MiKTeX/texmfs/install/font
 INPUT /Users/michalroziel/Library/Application Support/MiKTeX/texmfs/install/fonts/tfm/jknappen/ec/ecrm0600.tfm
 INPUT /Users/michalroziel/Library/Application Support/MiKTeX/texmfs/install/fonts/tfm/jknappen/ec/ecbx1200.tfm
 INPUT /Users/michalroziel/Library/Application Support/MiKTeX/texmfs/install/fonts/tfm/jknappen/ec/ectt1440.tfm
-INPUT ./graphics/sunray-home.png
-INPUT ./graphics/sunray-home.png
-INPUT ./graphics/sunray-home.png
-INPUT ./graphics/sunray-home.png
-INPUT ./graphics/sunray-home.png
-INPUT ./graphics/sunray-home.png
-INPUT ./graphics/sunray-home.png
+INPUT ./graphics/our-home.png
+INPUT ./graphics/our-home.png
+INPUT ./graphics/our-home.png
+INPUT ./graphics/our-home.png
+INPUT ./graphics/our-home.png
+INPUT ./graphics/our-home.png
+INPUT ./graphics/our-home.png
 INPUT ./graphics/sunPath-karachi.png
 INPUT ./graphics/sunPath-karachi.png
 INPUT ./graphics/sunPath-karachi.png
