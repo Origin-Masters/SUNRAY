@@ -30,13 +30,13 @@ Visualisierung gut erläutern.
 
 <figure id="fig:vergleich" data-latex-placement="ht">
 <figure id="fig:zenith-height">
-<img src="./doc/graphics/zenith-height.png" style="height:6cm" />
+<img src="./doc/graphics/zenith-height.png" style="height:10cm" />
 <p><span class="citation" data-cites="sunLightFig"></span> <span
 id="fig:zenith-height" data-label="fig:zenith-height"></span></p>
 <figcaption><em>Zenit, Azimut, Höhe</em></figcaption>
 </figure>
 <figure id="fig:himmelskugel">
-<img src="./doc/graphics/himmelsKugel.png" style="height:6cm" />
+<img src="./doc/graphics/himmelsKugel.png" style="height:10cm" />
 <figcaption><em>Orientierung am Himmel</em> <span class="citation"
 data-cites="leifiphysik"></span></figcaption>
 </figure>
